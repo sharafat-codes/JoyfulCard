@@ -24,6 +24,9 @@ import { BirthdayRetro } from "@/modules/cards/templates/birthday-retro";
 import { CardDarkFloral } from "@/modules/cards/templates/card-dark-floral";
 import { CardMarble } from "@/modules/cards/templates/card-marble";
 import { CardStringLights } from "@/modules/cards/templates/card-string-lights";
+import { CardNikah } from "@/modules/cards/templates/card-nikah";
+import { CardShaadi } from "@/modules/cards/templates/card-shaadi";
+import { CardSuzani } from "@/modules/cards/templates/card-suzani";
 import { playCardMusic } from "@/modules/cards/music";
 
 const TEMPLATES: Record<TemplateId, React.ComponentType<{ data: CardData; fireKey?: number }>> = {
@@ -44,6 +47,9 @@ const TEMPLATES: Record<TemplateId, React.ComponentType<{ data: CardData; fireKe
   darkfloral: CardDarkFloral,
   marble: CardMarble,
   stringlights: CardStringLights,
+  nikah: CardNikah,
+  shaadi: CardShaadi,
+  suzani: CardSuzani,
 };
 
 /**
@@ -117,7 +123,10 @@ export function CardStage({ data, cta = true, interactive = true, sound = true }
   }
 
   return (
-    <div className="absolute inset-0" style={{ containerType: "inline-size" }}>
+    <div className="absolute inset-0 jc-stage" style={{ containerType: "inline-size" }}>
+      {/* Urdu, Arabic and Persian text lays out right-to-left on its own: each
+         block takes its direction from its first strong character. */}
+      <style>{".jc-stage h1,.jc-stage p,.jc-stage div{unicode-bidi:plaintext}"}</style>
       <Template data={data} fireKey={fireKey} />
 
       {opened && musicGate && (

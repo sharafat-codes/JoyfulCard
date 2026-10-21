@@ -29,6 +29,9 @@ const META: Record<TemplateId, { style: DesignStyle; blurb: string }> = {
   editorial: { style: "modern", blurb: "Magazine-style type on white." },
   luxe: { style: "luxury", blurb: "Black and gold foil." },
   neon: { style: "modern", blurb: "Glowing neon on dark." },
+  nikah: { style: "cultural", blurb: "Ivory and emerald with a gold mihrab arch that draws itself in." },
+  shaadi: { style: "cultural", blurb: "Crimson and gold, marigold garlands — Barat and Walima." },
+  suzani: { style: "cultural", blurb: "Uzbek suzani embroidery: rust sun-flowers and indigo vines." },
 };
 
 export type Design = {

@@ -7,7 +7,7 @@ import { LockIcon } from "lucide-react";
 import { DESIGNS, DESIGN_STYLES, previewCard, type DesignStyle } from "@/modules/marketing/designs";
 import { FEATURED_OCCASIONS } from "@/modules/marketing/occasions";
 import { DesignTile } from "@/modules/cards/components/design-tile";
-import type { Occasion } from "@/modules/cards/types";
+import { OCCASIONS, type Occasion } from "@/modules/cards/types";
 import { cn } from "@/lib/utils";
 
 type Tier = "all" | "free" | "premium";
@@ -40,16 +40,21 @@ export function DesignGallery() {
   const [tier, setTier] = React.useState<Tier>("all");
 
   React.useEffect(() => {
-    const o = new URLSearchParams(window.location.search).get("occasion");
+    const q = new URLSearchParams(window.location.search);
+    const o = q.get("occasion");
     if (o && FEATURED_OCCASIONS.some((f) => f.id === o)) setOccasion(o as Occasion);
+    const st = q.get("style");
+    if (st && DESIGN_STYLES.some((d) => d.id === st)) setStyle(st as DesignStyle);
   }, []);
 
+  // With an occasion chosen, follow that occasion’s own order (its best designs first).
+  const order = occasion === "all" ? null : (OCCASIONS[occasion].templates as string[]);
   const shown = DESIGNS.filter(
     (d) =>
       (occasion === "all" || d.occasions.includes(occasion)) &&
       (style === "all" || d.style === style) &&
       (tier === "all" || (tier === "free" ? !d.pro : d.pro)),
-  );
+  ).sort((a, b) => (order ? order.indexOf(a.id) - order.indexOf(b.id) : 0));
 
   return (
     <div>
