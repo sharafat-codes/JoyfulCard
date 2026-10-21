@@ -1,0 +1,212 @@
+// JoyfulCard — Prisma schema (MySQL).
+//
+// Better Auth core models + the invitation product. Phase 1 carries over the
+// card tables from OhoTool one-to-one so the share links, RSVP and open
+// tracking code port without changes.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+// ─── Enums ──────────────────────────────────────────────────────────────────
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum PlanTier {
+  FREE
+  PRO
+}
+
+// ─── Better Auth core models ─────────────────────────────────────────────────
+
+model User {
+  id            String  @id
+  name          String
+  email         String  @unique
+  emailVerified Boolean @default(false)
+  image         String? @db.Text
+
+  role Role     @default(USER)
+  plan PlanTier @default(FREE)
+
+  // Opt-in (default) for product/marketing email. Transactional email ignores it.
+  marketingEmails Boolean @default(true)
+
+  // One-time pass expiry. Null = free, or a lifetime grant.
+  proUntil DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  sessions      Session[]
+  accounts      Account[]
+  cards         Card[]
+  payments      Payment[]
+  passReminders PassReminder[]
+
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String   @unique
+  ipAddress String?
+  userAgent String?  @db.Text
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id         String @id
+  accountId  String
+  providerId String
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  accessToken           String?   @db.Text
+  refreshToken          String?   @db.Text
+  idToken               String?   @db.Text
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?   @db.Text
+  password              String?   @db.Text
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String   @db.Text
+  expiresAt  DateTime
+
+  createdAt DateTime? @default(now())
+  updatedAt DateTime? @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
+}
+
+// ─── Billing ─────────────────────────────────────────────────────────────────
+
+model Payment {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  provider  String   @default("paddle")
+  reference String   @unique // provider transaction / order id
+  orderId   String?
+  amount    Int
+  currency  String
+  status    String   @default("paid")
+  plan      PlanTier @default(PRO)
+
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@map("payment")
+}
+
+// One row per pass-expiry reminder email, keyed on the expiry it warned about,
+// so a re-run of the daily job never sends it twice.
+model PassReminder {
+  id       String   @id @default(cuid())
+  userId   String
+  proUntil DateTime
+  sentAt   DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, proUntil])
+  @@map("pass_reminder")
+}
+
+// ─── Cards & invitations ─────────────────────────────────────────────────────
+
+model Card {
+  id       String  @id @default(cuid())
+  // Nullable: an anonymous creator can mint a tracked card (short link + open
+  // notifications) without an account. Owned cards (dashboard) set userId.
+  userId   String?
+  title    String?
+  occasion String  @default("wedding")
+  data     String  @db.LongText // JSON.stringify(CardData)
+
+  shortCode    String?   @unique
+  views        Int       @default(0)
+  lastOpenedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user     User?       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  watchers CardWatch[]
+  rsvps    Rsvp[]
+
+  @@index([userId, createdAt])
+  @@map("card")
+}
+
+// A guest's reply to an invitation. Public — guests aren't accounts.
+model Rsvp {
+  id        String   @id @default(cuid())
+  cardId    String
+  name      String
+  attending Boolean
+  guests    Int      @default(1)
+  message   String?  @db.Text
+  createdAt DateTime @default(now())
+
+  card Card @relation(fields: [cardId], references: [id], onDelete: Cascade)
+
+  @@index([cardId])
+  @@map("rsvp")
+}
+
+// Someone who asked to be emailed when a specific card is opened.
+model CardWatch {
+  id        String   @id @default(cuid())
+  cardId    String
+  email     String
+  notified  Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  card Card @relation(fields: [cardId], references: [id], onDelete: Cascade)
+
+  @@unique([cardId, email])
+  @@index([cardId])
+  @@map("card_watch")
+}
+
+// Email list for people without an account (captured while sharing a card).
+model Subscriber {
+  id               String   @id @default(cuid())
+  email            String   @unique
+  source           String?
+  consentMarketing Boolean  @default(false)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@map("subscriber")
+}

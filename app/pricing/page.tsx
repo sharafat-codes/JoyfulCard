@@ -1,0 +1,62 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { CheckIcon } from "lucide-react";
+
+import { SiteHeader } from "@/modules/marketing/components/site-header";
+import { SiteFooter } from "@/modules/marketing/components/site-footer";
+import { Button } from "@/components/ui/button";
+
+export const metadata: Metadata = {
+  title: "Premium",
+  description: "Free designs for every occasion. Premium unlocks every design, the invitation website, video download, no watermark and RSVP guest lists.",
+  alternates: { canonical: "/pricing" },
+};
+
+const FREE = ["Free designs for every occasion", "Photo, music and effects", "Share as one link", "Event details and map"];
+const PREMIUM = [
+  "Every premium design",
+  "Invitation website — countdown, schedule, gallery, your own music",
+  "RSVP guest list with CSV export — yours to keep",
+  "No watermark",
+  "Image and video (MP4) download for WhatsApp status",
+];
+
+// Checkout opens once the payment provider approves the domain; until then
+// Premium is described and the button leads to sign-up.
+export default function PricingPage() {
+  return (
+    <>
+      <SiteHeader />
+      <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-12 sm:px-6">
+        <div className="mb-10 text-center">
+          <h1 className="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">Pay for the event, not every month</h1>
+          <p className="mt-3 text-muted-foreground">One Premium pass covers your whole celebration. Nothing renews.</p>
+        </div>
+        <div className="grid gap-5 md:grid-cols-2">
+          <section className="rounded-2xl border border-border bg-card p-6">
+            <h2 className="font-heading text-xl font-semibold">Free</h2>
+            <p className="mt-1 text-sm text-muted-foreground">Make and share a card with a small JoyfulCard credit.</p>
+            <ul className="mt-5 space-y-2 text-sm">
+              {FREE.map((f) => (
+                <li key={f} className="flex gap-2"><CheckIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />{f}</li>
+              ))}
+            </ul>
+            <Button variant="outline" className="mt-6 w-full" render={<Link href="/create" />}>Start free</Button>
+          </section>
+          <section className="rounded-2xl border-2 border-primary bg-card p-6 shadow-[0_20px_60px_-30px_var(--primary)]">
+            <h2 className="font-heading text-xl font-semibold">Premium pass</h2>
+            <p className="mt-1 text-sm text-muted-foreground">Everything for one event.</p>
+            <ul className="mt-5 space-y-2 text-sm">
+              {PREMIUM.map((f) => (
+                <li key={f} className="flex gap-2"><CheckIcon className="mt-0.5 size-4 shrink-0 text-primary" />{f}</li>
+              ))}
+            </ul>
+            <Button className="mt-6 w-full" render={<Link href="/signup?redirect=/dashboard/billing" />}>Get Premium</Button>
+            <p className="mt-3 text-center text-xs text-muted-foreground">Checkout opens soon — create your account now and your cards are ready.</p>
+          </section>
+        </div>
+      </main>
+      <SiteFooter />
+    </>
+  );
+}
