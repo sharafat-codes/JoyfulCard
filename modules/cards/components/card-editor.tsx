@@ -5,7 +5,7 @@ import {
   CopyIcon, CheckIcon, ExternalLinkIcon, ImagePlusIcon, XIcon, SparklesIcon, DownloadIcon, LockIcon,
   TypeIcon, PaletteIcon, ImageIcon, CrownIcon, PartyPopperIcon, HeartIcon, StarIcon, FilmIcon, SaveIcon,
   Share2Icon,
-  CalendarDaysIcon,
+  CalendarDaysIcon, PrinterIcon,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -151,6 +151,7 @@ export function CardEditor({ occasion = "birthday", initialCard, cardId, initial
   const [photoError, setPhotoError] = React.useState("");
   const [videoBusy, setVideoBusy] = React.useState(false);
   const [imageBusy, setImageBusy] = React.useState(false);
+  const [pdfBusy, setPdfBusy] = React.useState(false);
   const [videoPct, setVideoPct] = React.useState(0);
   const [savedId, setSavedId] = React.useState<string | undefined>(cardId);
   const [shortCode, setShortCode] = React.useState<string | undefined>(initialShortCode);
@@ -426,6 +427,22 @@ ${await trackedUrl()}`;
       setPhotoError("Sorry — couldn't render the image. Please try again.");
     } finally {
       setImageBusy(false);
+    }
+  }
+
+  async function downloadPdf() {
+    if (pdfBusy) return;
+    setPdfBusy(true);
+    setPhotoError("");
+    try {
+      const { exportCardPdf } = await import("@/modules/cards/pdf");
+      const { cardFileBase } = await import("@/modules/cards/capture");
+      const card = normalizeCard(data);
+      saveBlob(await exportCardPdf(card), `${cardFileBase(card)}.pdf`);
+    } catch {
+      setPhotoError("Sorry — couldn't build the PDF. Please try again.");
+    } finally {
+      setPdfBusy(false);
     }
   }
 
@@ -890,15 +907,18 @@ ${await trackedUrl()}`;
                   <Button variant="outline" disabled={videoBusy || imageBusy} onClick={downloadVideo}>
                     <FilmIcon className="size-4" /> {videoBusy ? `Rendering… ${videoPct}%` : "Video (MP4)"}
                   </Button>
+                  <Button variant="outline" disabled={pdfBusy || imageBusy || videoBusy} onClick={downloadPdf}>
+                    <PrinterIcon className="size-4" /> {pdfBusy ? "Building…" : "Print PDF (5×7 in)"}
+                  </Button>
                 </div>
-                <p className="text-xs text-muted-foreground">Both exports draw your card at full size first, so they take a few seconds. The first video render also loads a small engine (~30 MB).</p>
+                <p className="text-xs text-muted-foreground">Exports draw your card at full size first, so they take a few seconds. The PDF is a 5×7 in card with bleed, ready for a print shop. The first video render also loads a small engine (~30 MB).</p>
               </div>
             ) : (
               <Button variant="outline" onClick={startUpgrade} disabled={paying} className="self-start">
                 <DownloadIcon className="size-4" />
                 {sellPass
                   ? `Remove watermark & download — ${priceLabel}`
-                  : "Download image & video"}
+                  : "Download image, video & print PDF"}
               </Button>
             )}
           </div>
