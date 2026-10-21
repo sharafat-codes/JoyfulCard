@@ -4,7 +4,8 @@ import { ArrowRightIcon, PlusIcon } from "lucide-react";
 
 import { requireUser } from "@/lib/dal";
 import { prisma } from "@/lib/prisma";
-import { normalizeCard, resolveTheme, OCCASIONS, type CardData } from "@/modules/cards/types";
+import { normalizeCard, OCCASIONS, type CardData } from "@/modules/cards/types";
+import { DesignTile } from "@/modules/cards/components/design-tile";
 import { cardShareUrl } from "@/modules/cards/share";
 import { SITE_URL } from "@/lib/site";
 import { Button } from "@/components/ui/button";
@@ -46,7 +47,7 @@ export default async function CardsPage() {
       title: r.title || `${OCCASIONS[data.occasion].label} card`,
       occasion: data.occasion,
       updatedAt: r.updatedAt,
-      theme: resolveTheme(data),
+      data,
       views: r.views,
       lastOpenedAt: r.lastOpenedAt,
       url: r.shortCode ? `${SITE_URL}/c/${r.shortCode}` : cardShareUrl(SITE_URL, data),
@@ -57,36 +58,33 @@ export default async function CardsPage() {
     <div className="mx-auto w-full max-w-5xl">
       <div className="mb-6 flex items-start justify-between gap-4">
         <div>
-          <h1 className="font-heading text-2xl font-semibold tracking-tight">My Cards</h1>
+          <h1 className="font-heading text-2xl font-semibold tracking-tight">My invitations</h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Your saved cards &amp; invitations. Re-open one to edit, or share its link again.
+            Everything you have saved. Re-open one to edit, see who replied, or share its link again.
           </p>
         </div>
         <Button render={<Link href="/create" />} className="shrink-0">
-          <PlusIcon className="size-4" /> New card
+          <PlusIcon className="size-4" /> New invitation
         </Button>
       </div>
 
       {cards.length === 0 ? (
         <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-border bg-card p-10 text-center">
-          <p className="text-sm text-muted-foreground">You haven&apos;t saved any cards yet.</p>
+          <p className="text-sm text-muted-foreground">You haven&apos;t saved any invitations yet.</p>
           <Button render={<Link href="/create" />}>
-            Create your first card <ArrowRightIcon className="size-4" />
+            Create your first invitation <ArrowRightIcon className="size-4" />
           </Button>
         </div>
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2">
           {cards.map((c) => (
-            <div key={c.id} className="overflow-hidden rounded-2xl border border-border bg-card">
-              <div
-                className="relative flex h-28 items-center justify-center text-center"
-                style={{ background: `linear-gradient(135deg, ${c.theme.bg1}, ${c.theme.bg2})` }}
-              >
-                <span className="px-3 text-sm font-semibold text-white drop-shadow" style={{ color: "#fff" }}>
-                  {OCCASIONS[c.occasion].eyebrow}
-                </span>
+            <div key={c.id} className="flex gap-4 overflow-hidden rounded-2xl border border-border bg-card p-3">
+              {/* The real design, live and small — a host with several
+                 invitations tells them apart by look, not by title. */}
+              <div className="w-24 shrink-0">
+                <DesignTile card={c.data} className="rounded-xl" />
               </div>
-              <div className="p-3">
+              <div className="min-w-0 flex-1">
                 <div className="truncate font-medium">{c.title}</div>
                 <div className="mt-0.5 text-xs text-muted-foreground">
                   {OCCASIONS[c.occasion].label} · {c.updatedAt.toLocaleDateString()}
