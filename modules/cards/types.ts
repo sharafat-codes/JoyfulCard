@@ -286,6 +286,8 @@ export type CardData = {
   event?: CardEvent;
   /** Collect RSVPs on the shared card (only works on saved cards with a short link). */
   rsvp?: boolean;
+  /** Meal choices offered on the RSVP form (empty = no meal question). */
+  rsvpMeals?: string[];
   /**
    * Pro: turns the card into a scrolling invitation website. The animated card
    * stays as the opening; these sections render beneath it. Photos and music are
@@ -527,6 +529,9 @@ export function normalizeCard(input: Partial<CardData> | null | undefined): Card
     // Greetings have nothing to attend: no event block, no RSVP.
     event: isEventOccasion(occasion) ? cleanEvent(d.event) : undefined,
     rsvp: isEventOccasion(occasion) && Boolean(d.rsvp),
+    rsvpMeals: Array.isArray(d.rsvpMeals)
+      ? d.rsvpMeals.map((m) => String(m).trim().slice(0, 40)).filter(Boolean).slice(0, 6)
+      : undefined,
     // Only invitation occasions get a website; the section is dropped elsewhere.
     site: SITE_OCCASIONS.includes(occasion) ? cleanSite(d.site, cleanEvent(d.event)) : undefined,
   };

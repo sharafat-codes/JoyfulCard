@@ -140,7 +140,7 @@ export function CardSite({ card, code }: { card: CardData; code?: string }) {
           <Section eyebrow="RSVP" accent={t.accent} icon={UsersIcon}>
             {/* The form is built for a white sheet, so it always sits on one. */}
             <div className="rounded-3xl bg-white p-5 text-neutral-900 shadow-xl sm:p-6 [&_.border-t]:border-0 [&_.border-t]:pt-0">
-              <RsvpForm code={code} accent={t.accent} tone="light" />
+              <RsvpForm code={code} meals={card.rsvpMeals} accent={t.accent} tone="light" />
             </div>
           </Section>
         )}

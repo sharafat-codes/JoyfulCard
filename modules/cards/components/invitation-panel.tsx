@@ -61,12 +61,15 @@ export function mapUrl(card: CardData): string {
  * with the dark variants left in, a dark-mode phone got black inputs on that
  * white sheet with dark text in them: an RSVP form nobody could read.
  */
-export function RsvpForm({ code, accent, tone = "auto" }: { code: string; accent: string; tone?: "auto" | "light" }) {
+export function RsvpForm({ code, accent, tone = "auto", meals = [] }: { code: string; accent: string; tone?: "auto" | "light"; meals?: string[] }) {
   const dk = (cls: string) => (tone === "light" ? "" : " " + cls);
   const [name, setName] = React.useState("");
   const [attending, setAttending] = React.useState<"yes" | "no">("yes");
   const [guests, setGuests] = React.useState("1");
   const [message, setMessage] = React.useState("");
+  const [phone, setPhone] = React.useState("");
+  const [meal, setMeal] = React.useState("");
+  const [companions, setCompanions] = React.useState("");
   const [status, setStatus] = React.useState<"idle" | "sending" | "done" | "error">("idle");
   const [error, setError] = React.useState("");
 
@@ -83,6 +86,9 @@ export function RsvpForm({ code, accent, tone = "auto" }: { code: string; accent
       attending: attending === "yes",
       guests: Number(guests) || 1,
       message,
+      phone,
+      meal,
+      companions,
     });
     if (res.ok) setStatus("done");
     else {
@@ -108,7 +114,8 @@ export function RsvpForm({ code, accent, tone = "auto" }: { code: string; accent
   return (
     <div className={"flex flex-col gap-2.5 border-t border-neutral-200 pt-4" + dk("dark:border-neutral-800")}>
       <p className="text-sm font-semibold">Will you attend?</p>
-      <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" maxLength={80} className={field} />
+      <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" maxLength={80} className={field} autoComplete="name" />
+      <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="Phone / WhatsApp (optional)" maxLength={24} inputMode="tel" autoComplete="tel" className={field} />
       <div className={"inline-flex rounded-lg bg-neutral-100 p-1" + dk("dark:bg-neutral-800")}>
         {(["yes", "no"] as const).map((v) => (
           <button
@@ -125,6 +132,20 @@ export function RsvpForm({ code, accent, tone = "auto" }: { code: string; accent
         <label className="flex items-center justify-between gap-2 text-sm">
           <span className={"text-neutral-600" + dk("dark:text-neutral-300")}>Number of guests (incl. you)</span>
           <input type="number" min={1} max={20} value={guests} onChange={(e) => setGuests(e.target.value)} className={field + " w-20"} />
+        </label>
+      )}
+      {attending === "yes" && (Number(guests) || 1) > 1 && (
+        <input value={companions} onChange={(e) => setCompanions(e.target.value)} placeholder="Names of the guests coming with you" maxLength={300} className={field} />
+      )}
+      {attending === "yes" && meals.length > 0 && (
+        <label className="flex flex-col gap-1 text-sm">
+          <span className={"text-neutral-600" + dk("dark:text-neutral-300")}>Meal preference</span>
+          <select value={meal} onChange={(e) => setMeal(e.target.value)} className={field}>
+            <option value="">Choose…</option>
+            {meals.map((m) => (
+              <option key={m} value={m}>{m}</option>
+            ))}
+          </select>
         </label>
       )}
       <textarea value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Message (optional)" maxLength={300} rows={2} className={field + " resize-none"} />
@@ -222,7 +243,7 @@ export function InvitationPanel({ card, code }: { card: CardData; code?: string 
                 </div>
               )}
 
-              {hasRsvp && code && <RsvpForm code={code} accent={theme.accent} />}
+              {hasRsvp && code && <RsvpForm code={code} meals={card.rsvpMeals} accent={theme.accent} />}
             </div>
           </div>
         </div>

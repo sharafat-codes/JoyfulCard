@@ -176,6 +176,11 @@ model Rsvp {
   attending Boolean
   guests    Int      @default(1)
   message   String?  @db.Text
+  // Optional extras the host can ask for: a phone number to reach the guest,
+  // a meal choice from the host's list, and the names of who they bring.
+  phone      String?
+  meal       String?
+  companions String? @db.Text
   createdAt DateTime @default(now())
 
   card Card @relation(fields: [cardId], references: [id], onDelete: Cascade)

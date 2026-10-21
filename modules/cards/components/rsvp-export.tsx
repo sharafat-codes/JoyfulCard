@@ -9,6 +9,9 @@ export type RsvpRow = {
   attending: boolean;
   guests: number;
   message: string | null;
+  phone?: string | null;
+  meal?: string | null;
+  companions?: string | null;
   createdAt: string;
 };
 
@@ -18,7 +21,7 @@ function csvCell(v: string) {
 
 export function RsvpExport({ rows, filename }: { rows: RsvpRow[]; filename: string }) {
   function download() {
-    const header = ["Name", "Attending", "Guests", "Message", "Date"];
+    const header = ["Name", "Attending", "Guests", "Companions", "Meal", "Phone", "Message", "Date"];
     const lines = [header.join(",")];
     for (const r of rows) {
       lines.push(
@@ -26,6 +29,9 @@ export function RsvpExport({ rows, filename }: { rows: RsvpRow[]; filename: stri
           csvCell(r.name),
           r.attending ? "Yes" : "No",
           String(r.guests),
+          csvCell(r.companions ?? ""),
+          csvCell(r.meal ?? ""),
+          csvCell(r.phone ?? ""),
           csvCell(r.message ?? ""),
           csvCell(new Date(r.createdAt).toLocaleString()),
         ].join(","),

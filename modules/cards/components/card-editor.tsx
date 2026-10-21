@@ -682,6 +682,19 @@ ${await trackedUrl()}`;
             checked={!!data.rsvp}
             onChange={(v) => set("rsvp", v)}
           />
+          {data.rsvp && (
+            <Field label="Meal choices (optional)">
+              <input
+                defaultValue={(data.rsvpMeals ?? []).join(", ")}
+                onChange={(e) => set("rsvpMeals", e.target.value.split(",").map((m) => m.trim()).filter(Boolean).slice(0, 6))}
+                placeholder="e.g. Chicken, Beef, Vegetarian"
+                className={inputCls}
+              />
+              <p className="mt-1 text-xs text-muted-foreground">
+                Guests pick one when they reply; leave empty to skip the question. Guests are also asked for a phone number and the names of anyone they bring.
+              </p>
+            </Field>
+          )}
         </Section>
         )}
 

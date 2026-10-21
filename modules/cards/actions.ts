@@ -21,6 +21,9 @@ export async function submitRsvp(input: {
   attending: boolean;
   guests?: number;
   message?: string;
+  phone?: string;
+  meal?: string;
+  companions?: string;
 }): Promise<{ ok: true } | { ok: false; error: string }> {
   const name = (input.name ?? "").toString().trim().slice(0, 80);
   if (!name) return { ok: false, error: "Please enter your name." };
@@ -34,9 +37,12 @@ export async function submitRsvp(input: {
   const attending = Boolean(input.attending);
   const guests = attending ? Math.min(20, Math.max(1, Math.floor(Number(input.guests) || 1))) : 0;
   const message = (input.message ?? "").toString().trim().slice(0, 300) || null;
+  const phone = (input.phone ?? "").toString().replace(/[^\d+ ()-]/g, "").trim().slice(0, 24) || null;
+  const meal = attending ? (input.meal ?? "").toString().trim().slice(0, 40) || null : null;
+  const companions = attending && guests > 1 ? (input.companions ?? "").toString().trim().slice(0, 300) || null : null;
 
   try {
-    await prisma.rsvp.create({ data: { cardId: card.id, name, attending, guests, message } });
+    await prisma.rsvp.create({ data: { cardId: card.id, name, attending, guests, message, phone, meal, companions } });
   } catch {
     return { ok: false, error: "Sorry — couldn't record your RSVP. Please try again." };
   }
@@ -49,7 +55,7 @@ export async function submitRsvp(input: {
       heading: `${name} ${attending ? "is coming 🎉" : "can't make it"}`,
       body: `${name} responded to your invitation${card.title ? ` (${card.title})` : ""}${
         attending ? ` and is bringing ${guests} guest${guests === 1 ? "" : "s"}` : ""
-      }.${message ? ` They wrote: "${message}"` : ""}`,
+      }.${meal ? ` Meal: ${meal}.` : ""}${companions ? ` With: ${companions}.` : ""}${phone ? ` Phone: ${phone}.` : ""}${message ? ` They wrote: "${message}"` : ""}`,
       buttonLabel: "See all RSVPs",
       buttonUrl: `${SITE_URL}/dashboard/cards/${card.id}`,
       footnote: "You're receiving this because you turned on RSVPs for a card on JoyfulCard.",

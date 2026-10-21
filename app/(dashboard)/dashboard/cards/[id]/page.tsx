@@ -65,7 +65,7 @@ export default async function EditCardPage({ params }: { params: Promise<{ id: s
             </h2>
             {hasPaid && hasRsvps && (
               <RsvpExport
-                rows={rsvps.map((r) => ({ name: r.name, attending: r.attending, guests: r.guests, message: r.message, createdAt: r.createdAt.toISOString() }))}
+                rows={rsvps.map((r) => ({ name: r.name, attending: r.attending, guests: r.guests, message: r.message, phone: r.phone, meal: r.meal, companions: r.companions, createdAt: r.createdAt.toISOString() }))}
                 filename={`rsvps-${row.shortCode ?? row.id}.csv`}
               />
             )}
@@ -89,6 +89,8 @@ export default async function EditCardPage({ params }: { params: Promise<{ id: s
                     <th className="py-2 pr-3 font-medium">Name</th>
                     <th className="py-2 pr-3 font-medium">Going</th>
                     <th className="py-2 pr-3 font-medium">Guests</th>
+                    <th className="py-2 pr-3 font-medium">Meal</th>
+                    <th className="py-2 pr-3 font-medium">Phone</th>
                     <th className="py-2 pr-3 font-medium">Message</th>
                     <th className="py-2 font-medium">When</th>
                   </tr>
@@ -100,7 +102,16 @@ export default async function EditCardPage({ params }: { params: Promise<{ id: s
                       <td className="py-2 pr-3">
                         {r.attending ? <CheckIcon className="size-4 text-emerald-600" /> : <XIcon className="size-4 text-muted-foreground" />}
                       </td>
-                      <td className="py-2 pr-3 tabular-nums">{r.attending ? r.guests : "—"}</td>
+                      <td className="py-2 pr-3 tabular-nums">
+                        {r.attending ? r.guests : "—"}
+                        {r.companions && <div className="max-w-[12rem] truncate text-xs text-muted-foreground" title={r.companions}>{r.companions}</div>}
+                      </td>
+                      <td className="py-2 pr-3 text-muted-foreground">{r.meal || "—"}</td>
+                      <td className="whitespace-nowrap py-2 pr-3 text-muted-foreground">
+                        {r.phone ? (
+                          <a className="hover:underline" href={`https://wa.me/${r.phone.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer">{r.phone}</a>
+                        ) : "—"}
+                      </td>
                       <td className="max-w-[16rem] truncate py-2 pr-3 text-muted-foreground">{r.message || "—"}</td>
                       <td className="whitespace-nowrap py-2 text-xs text-muted-foreground">{r.createdAt.toLocaleDateString()}</td>
                     </tr>
