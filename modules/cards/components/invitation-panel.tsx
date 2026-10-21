@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 
 import { OCCASIONS, resolveTheme, type CardData } from "@/modules/cards/types";
+import { eyebrowFor } from "@/modules/cards/i18n";
 import { submitRsvp } from "@/modules/cards/actions";
 
 export function fmtDate(date?: string) {
@@ -193,7 +194,7 @@ export function InvitationPanel({ card, code }: { card: CardData; code?: string 
             <div className="px-5 py-4 text-white" style={{ background: `linear-gradient(135deg, ${theme.bg1}, ${theme.bg2})` }}>
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <div className="text-xs uppercase tracking-wide opacity-80">{OCCASIONS[card.occasion].eyebrow}</div>
+                  <div className="text-xs uppercase tracking-wide opacity-80">{eyebrowFor(card, OCCASIONS[card.occasion].eyebrow)}</div>
                   <h2 className="font-heading text-lg font-semibold">{card.to}</h2>
                 </div>
                 <button type="button" onClick={() => setOpen(false)} aria-label="Close" className="rounded-full bg-white/20 p-1 hover:bg-white/30">

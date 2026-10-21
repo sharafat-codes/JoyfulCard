@@ -4,6 +4,7 @@ import * as React from "react";
 
 import { resolveTheme, OCCASIONS, elemStyle, type CardData } from "@/modules/cards/types";
 import { Confetti } from "@/modules/cards/components/confetti";
+import { eyebrowFor } from "@/modules/cards/i18n";
 
 // Veins drawn rather than generated: a noise filter would be at the mercy of
 // each browser's feTurbulence, and these need to look the same in the exported
@@ -56,7 +57,7 @@ export function CardMarble({ data, fireKey = 0 }: { data: CardData; fireKey?: nu
 
       <div className="mb-content">
         {data.photo && <img src={data.photo} alt="" className="mb-photo" />}
-        <div className="mb-eyebrow"><span style={elemStyle(data, "eyebrow")}>{occ.eyebrow}</span></div>
+        <div className="mb-eyebrow"><span style={elemStyle(data, "eyebrow")}>{eyebrowFor(data, occ.eyebrow)}</span></div>
         <h1 className="mb-name"><span style={elemStyle(data, "name")}>{data.to}</span></h1>
         <div className="mb-rule"><span className="mb-dot" /></div>
         <p className="mb-msg"><span style={elemStyle(data, "message")}>{data.message}</span></p>

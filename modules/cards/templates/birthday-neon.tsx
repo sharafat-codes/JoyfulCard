@@ -4,6 +4,7 @@ import * as React from "react";
 
 import { resolveTheme, OCCASIONS, elemStyle, type CardData } from "@/modules/cards/types";
 import { Confetti } from "@/modules/cards/components/confetti";
+import { eyebrowFor } from "@/modules/cards/i18n";
 
 export function BirthdayNeon({ data, fireKey = 0 }: { data: CardData; fireKey?: number }) {
   const t = resolveTheme(data);
@@ -19,7 +20,7 @@ export function BirthdayNeon({ data, fireKey = 0 }: { data: CardData; fireKey?: 
 
       <div className="bn-content">
         {data.photo && <img src={data.photo} alt="" className="bn-photo" />}
-        <div className="bn-eyebrow"><span style={elemStyle(data, "eyebrow")}>{occ.eyebrow}</span></div>
+        <div className="bn-eyebrow"><span style={elemStyle(data, "eyebrow")}>{eyebrowFor(data, occ.eyebrow)}</span></div>
         <h1 className="bn-name"><span style={elemStyle(data, "name")}>{data.to}</span></h1>
         <p className="bn-msg"><span style={elemStyle(data, "message")}>{data.message}</span></p>
         {data.from.trim() && <div className="bn-from"><span style={elemStyle(data, "from")}>— {data.from}</span></div>}

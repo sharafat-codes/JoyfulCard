@@ -4,6 +4,7 @@ import * as React from "react";
 
 import { resolveTheme, OCCASIONS, elemStyle, type CardData } from "@/modules/cards/types";
 import { Confetti } from "@/modules/cards/components/confetti";
+import { eyebrowFor } from "@/modules/cards/i18n";
 
 // A bloom built from three rings of petals, each ring rotated off the last so
 // the petals interleave the way they do on a garden rose.
@@ -95,7 +96,7 @@ export function CardDarkFloral({ data, fireKey = 0 }: { data: CardData; fireKey?
 
       <div className="df-content">
         {data.photo && <img src={data.photo} alt="" className="df-photo" />}
-        <div className="df-eyebrow"><span style={elemStyle(data, "eyebrow")}>{occ.eyebrow}</span></div>
+        <div className="df-eyebrow"><span style={elemStyle(data, "eyebrow")}>{eyebrowFor(data, occ.eyebrow)}</span></div>
         <h1 className="df-name"><span style={elemStyle(data, "name")}>{data.to}</span></h1>
         <div className="df-rule"><span className="df-dot" /></div>
         <p className="df-msg"><span style={elemStyle(data, "message")}>{data.message}</span></p>

@@ -4,6 +4,7 @@ import * as React from "react";
 
 import { resolveTheme, OCCASIONS, elemStyle, type CardData } from "@/modules/cards/types";
 import { Confetti } from "@/modules/cards/components/confetti";
+import { eyebrowFor } from "@/modules/cards/i18n";
 
 /**
  * Editorial — cream paper, one very large serif line, and almost nothing else.
@@ -25,7 +26,7 @@ export function CardEditorial({ data, fireKey = 0 }: { data: CardData; fireKey?:
 
       <div className="ed-content">
         {data.photo && <img src={data.photo} alt="" className="ed-photo" />}
-        <div className="ed-eyebrow"><span style={elemStyle(data, "eyebrow")}>{occ.eyebrow}</span></div>
+        <div className="ed-eyebrow"><span style={elemStyle(data, "eyebrow")}>{eyebrowFor(data, occ.eyebrow)}</span></div>
         <h1 className="ed-name"><span style={elemStyle(data, "name")}>{data.to}</span></h1>
         <div className="ed-rule" />
         <p className="ed-msg"><span style={elemStyle(data, "message")}>{data.message}</span></p>

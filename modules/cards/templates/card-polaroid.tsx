@@ -4,6 +4,7 @@ import * as React from "react";
 
 import { resolveTheme, OCCASIONS, elemStyle, type CardData } from "@/modules/cards/types";
 import { Confetti } from "@/modules/cards/components/confetti";
+import { eyebrowFor } from "@/modules/cards/i18n";
 
 /**
  * Polaroid — a taped instant photo on kraft paper.
@@ -30,13 +31,13 @@ export function CardPolaroid({ data, fireKey = 0 }: { data: CardData; fireKey?: 
             {data.photo ? (
               <img src={data.photo} alt="" className="pl-photo" />
             ) : (
-              <div className="pl-fallback"><span style={elemStyle(data, "eyebrow")}>{occ.eyebrow}</span></div>
+              <div className="pl-fallback"><span style={elemStyle(data, "eyebrow")}>{eyebrowFor(data, occ.eyebrow)}</span></div>
             )}
           </div>
           <div className="pl-caption"><span style={elemStyle(data, "name")}>{data.to}</span></div>
         </div>
 
-        {data.photo && <div className="pl-eyebrow"><span style={elemStyle(data, "eyebrow")}>{occ.eyebrow}</span></div>}
+        {data.photo && <div className="pl-eyebrow"><span style={elemStyle(data, "eyebrow")}>{eyebrowFor(data, occ.eyebrow)}</span></div>}
         <p className="pl-msg"><span style={elemStyle(data, "message")}>{data.message}</span></p>
         {data.from.trim() && <div className="pl-from"><span style={elemStyle(data, "from")}>{data.from}</span></div>}
       </div>

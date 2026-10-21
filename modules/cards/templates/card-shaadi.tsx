@@ -4,6 +4,7 @@ import * as React from "react";
 
 import { resolveTheme, OCCASIONS, elemStyle, type CardData } from "@/modules/cards/types";
 import { Confetti } from "@/modules/cards/components/confetti";
+import { eyebrowFor } from "@/modules/cards/i18n";
 
 // Marigold strings hanging from the top edge, like the doorway at a Barat.
 // Lengths are fixed so the server and client render the same garlands.
@@ -63,7 +64,7 @@ export function CardShaadi({ data, fireKey = 0 }: { data: CardData; fireKey?: nu
 
       <div className="sh-content">
         {data.photo && <img src={data.photo} alt="" className="sh-photo" />}
-        <div className="sh-eyebrow"><span style={elemStyle(data, "eyebrow")}>{occ.eyebrow}</span></div>
+        <div className="sh-eyebrow"><span style={elemStyle(data, "eyebrow")}>{eyebrowFor(data, occ.eyebrow)}</span></div>
         <h1 className="sh-name"><span style={elemStyle(data, "name")}>{data.to}</span></h1>
         <div className="sh-rule">❧</div>
         <p className="sh-msg"><span style={elemStyle(data, "message")}>{data.message}</span></p>

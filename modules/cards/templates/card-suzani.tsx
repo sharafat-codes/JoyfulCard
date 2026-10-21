@@ -4,6 +4,7 @@ import * as React from "react";
 
 import { resolveTheme, OCCASIONS, elemStyle, type CardData } from "@/modules/cards/types";
 import { Confetti } from "@/modules/cards/components/confetti";
+import { eyebrowFor } from "@/modules/cards/i18n";
 
 // A suzani medallion — the embroidered sun-flower that covers Uzbek and Tajik
 // wedding textiles. Petal angles are whole numbers so the SVG serialises
@@ -71,7 +72,7 @@ export function CardSuzani({ data, fireKey = 0 }: { data: CardData; fireKey?: nu
 
       <div className="sz-content">
         {data.photo && <img src={data.photo} alt="" className="sz-photo" />}
-        <div className="sz-eyebrow"><span style={elemStyle(data, "eyebrow")}>{occ.eyebrow}</span></div>
+        <div className="sz-eyebrow"><span style={elemStyle(data, "eyebrow")}>{eyebrowFor(data, occ.eyebrow)}</span></div>
         <h1 className="sz-name"><span style={elemStyle(data, "name")}>{data.to}</span></h1>
         <div className="sz-rule"><i /><b /><i /></div>
         <p className="sz-msg"><span style={elemStyle(data, "message")}>{data.message}</span></p>

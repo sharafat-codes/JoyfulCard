@@ -280,6 +280,8 @@ export type CardData = {
   custom?: { bg1: string; bg2: string; accent: string };
   /** Pro: hide the "Made with JoyfulCard" watermark on the shared card. */
   noWatermark?: boolean;
+  /** Language of the fixed words a design prints (see modules/cards/i18n.ts). */
+  lang?: "en" | "ur" | "ar" | "hi" | "ru" | "uz";
   /** Pro: per-element text styling (font, size, color, bold, italic). */
   styles?: CardStyles;
   /** Optional event details for invitations (date/time/venue) — rides in the link. */
@@ -525,6 +527,7 @@ export function normalizeCard(input: Partial<CardData> | null | undefined): Card
     effect,
     custom,
     noWatermark: Boolean(d.noWatermark),
+    lang: d.lang && ["ur", "ar", "hi", "ru", "uz"].includes(d.lang) ? d.lang : undefined,
     styles: cleanStyles(d.styles),
     // Greetings have nothing to attend: no event block, no RSVP.
     event: isEventOccasion(occasion) ? cleanEvent(d.event) : undefined,

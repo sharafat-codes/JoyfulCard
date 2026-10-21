@@ -4,6 +4,7 @@ import * as React from "react";
 
 import { resolveTheme, OCCASIONS, elemStyle, type CardData } from "@/modules/cards/types";
 import { Confetti } from "@/modules/cards/components/confetti";
+import { eyebrowFor } from "@/modules/cards/i18n";
 
 // Two swags of bulbs. Each bulb sits on the curve below, so the maths stays in
 // one place and the wire and the lamps cannot drift apart.
@@ -68,7 +69,7 @@ export function CardStringLights({ data, fireKey = 0 }: { data: CardData; fireKe
 
       <div className="sl-content">
         {data.photo && <img src={data.photo} alt="" className="sl-photo" />}
-        <div className="sl-eyebrow"><span style={elemStyle(data, "eyebrow")}>{occ.eyebrow}</span></div>
+        <div className="sl-eyebrow"><span style={elemStyle(data, "eyebrow")}>{eyebrowFor(data, occ.eyebrow)}</span></div>
         <h1 className="sl-name"><span style={elemStyle(data, "name")}>{data.to}</span></h1>
         <div className="sl-rule" />
         <p className="sl-msg"><span style={elemStyle(data, "message")}>{data.message}</span></p>

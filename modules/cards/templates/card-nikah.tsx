@@ -4,6 +4,7 @@ import * as React from "react";
 
 import { resolveTheme, OCCASIONS, elemStyle, type CardData } from "@/modules/cards/types";
 import { Confetti } from "@/modules/cards/components/confetti";
+import { eyebrowFor } from "@/modules/cards/i18n";
 
 // An eight-point star lattice — the girih pattern on mosque tiles and on the
 // borders of Nikah invitations across Pakistan, the Gulf and Central Asia.
@@ -63,7 +64,7 @@ export function CardNikah({ data, fireKey = 0 }: { data: CardData; fireKey?: num
       <div className="nk-content">
         <Crescent />
         {data.photo && <img src={data.photo} alt="" className="nk-photo" />}
-        <div className="nk-eyebrow"><span style={elemStyle(data, "eyebrow")}>{occ.eyebrow}</span></div>
+        <div className="nk-eyebrow"><span style={elemStyle(data, "eyebrow")}>{eyebrowFor(data, occ.eyebrow)}</span></div>
         <h1 className="nk-name"><span style={elemStyle(data, "name")}>{data.to}</span></h1>
         <div className="nk-rule"><i /><b /><i /></div>
         <p className="nk-msg"><span style={elemStyle(data, "message")}>{data.message}</span></p>

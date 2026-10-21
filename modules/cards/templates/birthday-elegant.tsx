@@ -4,6 +4,7 @@ import * as React from "react";
 
 import { resolveTheme, OCCASIONS, elemStyle, type CardData } from "@/modules/cards/types";
 import { Confetti } from "@/modules/cards/components/confetti";
+import { eyebrowFor } from "@/modules/cards/i18n";
 
 const SPARKLES = [
   { left: "12%", top: "22%", delay: "0s" },
@@ -31,7 +32,7 @@ export function BirthdayElegant({ data, fireKey = 0 }: { data: CardData; fireKey
 
       <div className="be-content">
         {data.photo && <img src={data.photo} alt="" className="be-photo" />}
-        <div className="be-eyebrow"><span style={elemStyle(data, "eyebrow")}>{occ.eyebrow}</span></div>
+        <div className="be-eyebrow"><span style={elemStyle(data, "eyebrow")}>{eyebrowFor(data, occ.eyebrow)}</span></div>
         <h1 className="be-name"><span style={elemStyle(data, "name")}>{data.to}</span></h1>
         <div className="be-rule" />
         <p className="be-msg"><span style={elemStyle(data, "message")}>{data.message}</span></p>

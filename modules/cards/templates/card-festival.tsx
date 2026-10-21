@@ -4,6 +4,7 @@ import * as React from "react";
 
 import { resolveTheme, OCCASIONS, elemStyle, type CardData } from "@/modules/cards/types";
 import { Confetti } from "@/modules/cards/components/confetti";
+import { eyebrowFor } from "@/modules/cards/i18n";
 
 // Deterministic positions (no Math.random) to avoid hydration mismatch.
 const STARS = [
@@ -90,7 +91,7 @@ export function CardFestival({ data, fireKey = 0 }: { data: CardData; fireKey?: 
       <div className="cf-frame" />
       <div className="cf-content">
         {data.photo && <img src={data.photo} alt="" className="cf-photo" />}
-        <div className="cf-eyebrow"><span style={elemStyle(data, "eyebrow")}>{occ.eyebrow}</span></div>
+        <div className="cf-eyebrow"><span style={elemStyle(data, "eyebrow")}>{eyebrowFor(data, occ.eyebrow)}</span></div>
         <h1 className="cf-name"><span style={elemStyle(data, "name")}>{data.to}</span></h1>
         <div className="cf-rule"><span className="cf-orn">{isEid ? "☾" : isChristmas ? "❄" : "✦"}</span></div>
         <p className="cf-msg"><span style={elemStyle(data, "message")}>{data.message}</span></p>

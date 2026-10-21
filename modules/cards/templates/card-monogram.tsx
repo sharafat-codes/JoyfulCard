@@ -4,6 +4,7 @@ import * as React from "react";
 
 import { resolveTheme, OCCASIONS, elemStyle, type CardData } from "@/modules/cards/types";
 import { Confetti } from "@/modules/cards/components/confetti";
+import { eyebrowFor } from "@/modules/cards/i18n";
 
 /**
  * Two initials from the card's subject: "Aisha & Bilal" → A B, "Sarah Khan" →
@@ -56,7 +57,7 @@ export function CardMonogram({ data, fireKey = 0 }: { data: CardData; fireKey?: 
           </div>
         )}
 
-        <div className="mg-eyebrow"><span style={elemStyle(data, "eyebrow")}>{occ.eyebrow}</span></div>
+        <div className="mg-eyebrow"><span style={elemStyle(data, "eyebrow")}>{eyebrowFor(data, occ.eyebrow)}</span></div>
         <h1 className="mg-name"><span style={elemStyle(data, "name")}>{data.to}</span></h1>
         <div className="mg-rule"><span className="mg-dot" /></div>
         <p className="mg-msg"><span style={elemStyle(data, "message")}>{data.message}</span></p>

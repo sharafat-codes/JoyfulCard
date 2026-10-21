@@ -4,6 +4,7 @@ import * as React from "react";
 
 import { resolveTheme, OCCASIONS, elemStyle, type CardData } from "@/modules/cards/types";
 import { Confetti } from "@/modules/cards/components/confetti";
+import { eyebrowFor } from "@/modules/cards/i18n";
 
 const PETALS = Array.from({ length: 16 }, (_, i) => i * 22.5);
 
@@ -74,7 +75,7 @@ export function CardMehndi({ data, fireKey = 0 }: { data: CardData; fireKey?: nu
         {data.photo && <img src={data.photo} alt="" className="mh-photo" />}
         <div className="mh-eyebrow">
           <span className="mh-orn">۞</span>
-          <span style={elemStyle(data, "eyebrow")}>{occ.eyebrow}</span>
+          <span style={elemStyle(data, "eyebrow")}>{eyebrowFor(data, occ.eyebrow)}</span>
           <span className="mh-orn">۞</span>
         </div>
         <h1 className="mh-name"><span style={elemStyle(data, "name")}>{data.to}</span></h1>

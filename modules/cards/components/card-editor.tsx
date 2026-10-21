@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { CardStage } from "@/modules/cards/components/card-stage";
 import { PreviewJump } from "@/modules/cards/components/preview-jump";
+import { CARD_LANGS } from "@/modules/cards/i18n";
 import {
   CARD_THEMES, CARD_TEMPLATES, CARD_FONTS, OCCASIONS, defaultCard, normalizeCard, resolveTheme,
   SITE_OCCASIONS, SITE_LIMITS, isEventOccasion,
@@ -539,6 +540,14 @@ ${await trackedUrl()}`;
 
         {/* Content */}
         <Section icon={TypeIcon} label="Content">
+          <Field label="Card language">
+            <select value={data.lang ?? "en"} onChange={(e) => set("lang", e.target.value === "en" ? undefined : (e.target.value as CardData["lang"]))} className={inputCls}>
+              {CARD_LANGS.map((l) => (
+                <option key={l.id} value={l.id}>{l.label}</option>
+              ))}
+            </select>
+            <p className="mt-1 text-xs text-muted-foreground">Sets the heading the design prints (e.g. “You’re invited”). Write your names and message in any language.</p>
+          </Field>
           <Field label={occ.toLabel}>
             <input value={data.to} maxLength={60} onChange={(e) => set("to", e.target.value)} placeholder={occ.toPlaceholder} className={inputCls} />
           </Field>

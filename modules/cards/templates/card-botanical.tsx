@@ -4,6 +4,7 @@ import * as React from "react";
 
 import { resolveTheme, OCCASIONS, elemStyle, type CardData } from "@/modules/cards/types";
 import { Confetti } from "@/modules/cards/components/confetti";
+import { eyebrowFor } from "@/modules/cards/i18n";
 
 // Leaves hand-placed along the stem curve below, alternating sides and tapering
 // toward the tip. Coordinates are in the sprig's 120×200 viewBox.
@@ -64,7 +65,7 @@ export function CardBotanical({ data, fireKey = 0 }: { data: CardData; fireKey?:
 
       <div className="bt-content">
         {data.photo && <img src={data.photo} alt="" className="bt-photo" />}
-        <div className="bt-eyebrow"><span style={elemStyle(data, "eyebrow")}>{occ.eyebrow}</span></div>
+        <div className="bt-eyebrow"><span style={elemStyle(data, "eyebrow")}>{eyebrowFor(data, occ.eyebrow)}</span></div>
         <h1 className="bt-name"><span style={elemStyle(data, "name")}>{data.to}</span></h1>
         <div className="bt-rule"><span className="bt-leaf">❧</span></div>
         <p className="bt-msg"><span style={elemStyle(data, "message")}>{data.message}</span></p>

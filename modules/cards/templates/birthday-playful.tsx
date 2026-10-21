@@ -4,6 +4,7 @@ import * as React from "react";
 
 import { resolveTheme, OCCASIONS, elemStyle, type CardData } from "@/modules/cards/types";
 import { Confetti } from "@/modules/cards/components/confetti";
+import { eyebrowFor } from "@/modules/cards/i18n";
 
 const RAIN = [
   { emoji: "🎈", left: "8%", delay: "0s", dur: "7s" },
@@ -34,7 +35,7 @@ export function BirthdayPlayful({ data, fireKey = 0 }: { data: CardData; fireKey
 
       <div className="bp-content">
         {data.photo && <img src={data.photo} alt="" className="bp-photo" />}
-        <div className="bp-eyebrow">🥳 <span style={elemStyle(data, "eyebrow")}>{occ.eyebrow}</span></div>
+        <div className="bp-eyebrow">🥳 <span style={elemStyle(data, "eyebrow")}>{eyebrowFor(data, occ.eyebrow)}</span></div>
         <h1 className="bp-name"><span style={elemStyle(data, "name")}>{data.to}</span></h1>
         <p className="bp-msg"><span style={elemStyle(data, "message")}>{data.message}</span></p>
         {data.from.trim() && <div className="bp-from">🎈 <span style={elemStyle(data, "from")}>{data.from}</span></div>}

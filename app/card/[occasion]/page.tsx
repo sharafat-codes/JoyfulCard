@@ -8,6 +8,7 @@ import { CardStage } from "@/modules/cards/components/card-stage";
 import { InvitationPanel } from "@/modules/cards/components/invitation-panel";
 import { CardSite } from "@/modules/cards/components/card-site";
 import { SITE_URL } from "@/lib/site";
+import { eyebrowFor } from "@/modules/cards/i18n";
 
 type SearchParams = Promise<{ d?: string }>;
 
@@ -18,7 +19,7 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
   const title = occ.title(card.to);
   const description = card.message.slice(0, 150);
   const image = ogImageUrl({
-    eyebrow: occ.eyebrow,
+    eyebrow: eyebrowFor(card, occ.eyebrow),
     title: occ.title(card.to),
     subtitle: card.from ? `From ${card.from} — tap to open 🎉` : "Tap to open 🎉",
   });

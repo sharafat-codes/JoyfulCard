@@ -4,6 +4,7 @@ import * as React from "react";
 
 import { resolveTheme, OCCASIONS, elemStyle, type CardData } from "@/modules/cards/types";
 import { Confetti } from "@/modules/cards/components/confetti";
+import { eyebrowFor } from "@/modules/cards/i18n";
 
 const CANDLES = [74, 100, 126];
 const SPRINKLES = [
@@ -84,7 +85,7 @@ export function BirthdayWish({ data, fireKey = 0 }: { data: CardData; fireKey?: 
 
       <div className="wi-content">
         {data.photo && <img src={data.photo} alt="" className="wi-photo" />}
-        <div className="wi-eyebrow"><span style={elemStyle(data, "eyebrow")}>{occ.eyebrow}</span></div>
+        <div className="wi-eyebrow"><span style={elemStyle(data, "eyebrow")}>{eyebrowFor(data, occ.eyebrow)}</span></div>
         <h1 className="wi-name"><span style={elemStyle(data, "name")}>{data.to}</span></h1>
         <p className="wi-msg"><span style={elemStyle(data, "message")}>{data.message}</span></p>
         {data.from.trim() && <div className="wi-from"><span style={elemStyle(data, "from")}>— {data.from}</span></div>}

@@ -4,6 +4,7 @@ import * as React from "react";
 
 import { resolveTheme, OCCASIONS, elemStyle, type CardData } from "@/modules/cards/types";
 import { Confetti } from "@/modules/cards/components/confetti";
+import { eyebrowFor } from "@/modules/cards/i18n";
 
 const STARBURSTS = [
   { left: "9%", top: "16%", size: 30, delay: "0s" },
@@ -37,7 +38,7 @@ export function BirthdayRetro({ data, fireKey = 0 }: { data: CardData; fireKey?:
 
       <div className="rt-content">
         {data.photo && <img src={data.photo} alt="" className="rt-photo" />}
-        <div className="rt-eyebrow"><span style={elemStyle(data, "eyebrow")}>{occ.eyebrow}</span></div>
+        <div className="rt-eyebrow"><span style={elemStyle(data, "eyebrow")}>{eyebrowFor(data, occ.eyebrow)}</span></div>
         <h1 className="rt-name"><span style={elemStyle(data, "name")}>{data.to}</span></h1>
         <p className="rt-msg"><span style={elemStyle(data, "message")}>{data.message}</span></p>
         {data.from.trim() && <div className="rt-from"><span style={elemStyle(data, "from")}>{data.from}</span></div>}
