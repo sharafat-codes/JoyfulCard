@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 
 import * as React from "react";
 import {
@@ -168,7 +169,7 @@ export function CardSite({ card, code }: { card: CardData; code?: string }) {
           <p className="font-heading text-2xl font-semibold tracking-tight sm:text-3xl">{card.to}</p>
           {card.from.trim() && <p className="mt-1 text-sm opacity-70">with love, {card.from}</p>}
           {!card.noWatermark && (
-            <a
+            <Link
               href="/create/wedding"
               className={
                 "mt-8 inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-medium backdrop-blur-sm transition-colors " +
@@ -176,7 +177,7 @@ export function CardSite({ card, code }: { card: CardData; code?: string }) {
               }
             >
               <SparklesIcon className="size-3.5" /> Made with JoyfulCard — create your own
-            </a>
+            </Link>
           )}
         </footer>
       </div>
