@@ -36,8 +36,8 @@ export default function HomePage() {
               <Button size="lg" render={<Link href="/create" />}>
                 Create an invitation <ArrowRightIcon className="size-4" />
               </Button>
-              <Button size="lg" variant="outline" render={<Link href="/create/wedding" />}>
-                <MailOpenIcon className="size-4" /> See a wedding design
+              <Button size="lg" variant="outline" render={<Link href="/designs?occasion=wedding" />}>
+                <MailOpenIcon className="size-4" /> Browse designs
               </Button>
             </div>
             <p className="mt-4 text-xs text-muted-foreground">Free to start · No app for guests · Works inside WhatsApp</p>

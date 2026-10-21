@@ -1,0 +1,65 @@
+"use client";
+
+import * as React from "react";
+
+import { CardStage } from "@/modules/cards/components/card-stage";
+import type { CardData } from "@/modules/cards/types";
+
+// The templates size their type with container units, tuned for a phone
+// screen. A 170px gallery tile is far narrower than any phone, so the stage is
+// laid out at phone width and scaled down to fit — the preview then looks
+// exactly like the real card, only smaller.
+const STAGE_W = 360;
+const STAGE_H = 640;
+
+/**
+ * A live, animated preview of a card in a phone-shaped tile. The stage only
+ * mounts once the tile scrolls into view: seventeen animated designs at once
+ * would stall a mid-range phone, and most are below the fold.
+ */
+export function DesignTile({ card, className }: { card: CardData; className?: string }) {
+  const ref = React.useRef<HTMLDivElement>(null);
+  const [live, setLive] = React.useState(false);
+  const [scale, setScale] = React.useState(0);
+
+  React.useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    const ro = new ResizeObserver(([e]) => setScale(e.contentRect.width / STAGE_W));
+    ro.observe(el);
+
+    let io: IntersectionObserver | null = null;
+    if ("IntersectionObserver" in window) {
+      io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            setLive(true);
+            io?.disconnect();
+          }
+        },
+        { rootMargin: "200px" },
+      );
+      io.observe(el);
+    } else {
+      setLive(true);
+    }
+    return () => {
+      ro.disconnect();
+      io?.disconnect();
+    };
+  }, []);
+
+  return (
+    <div ref={ref} className={`relative aspect-[9/16] w-full overflow-hidden rounded-2xl bg-muted ${className ?? ""}`}>
+      {live && scale > 0 && (
+        <div
+          className="pointer-events-none absolute left-0 top-0"
+          style={{ width: STAGE_W, height: STAGE_H, transform: `scale(${scale})`, transformOrigin: "top left" }}
+        >
+          <CardStage data={card} cta={false} interactive={false} sound={false} />
+        </div>
+      )}
+    </div>
+  );
+}

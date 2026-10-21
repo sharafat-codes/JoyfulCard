@@ -1,0 +1,61 @@
+import { CARD_TEMPLATES, OCCASIONS, defaultCard, type CardData, type Occasion, type TemplateId } from "@/modules/cards/types";
+
+export type DesignStyle = "classic" | "modern" | "luxury" | "cultural" | "playful";
+
+export const DESIGN_STYLES: { id: DesignStyle; label: string }[] = [
+  { id: "classic", label: "Classic & elegant" },
+  { id: "modern", label: "Modern & minimal" },
+  { id: "luxury", label: "Luxury" },
+  { id: "cultural", label: "Cultural" },
+  { id: "playful", label: "Playful" },
+];
+
+/** How each template is filed in the gallery, plus a one-line sell. */
+const META: Record<TemplateId, { style: DesignStyle; blurb: string }> = {
+  classic: { style: "classic", blurb: "Balloons, confetti and a warm gradient." },
+  festival: { style: "cultural", blurb: "Lanterns, diyas, snow or fireworks — it adapts to the festival." },
+  romantic: { style: "classic", blurb: "Floating hearts and a script heading." },
+  elegant: { style: "classic", blurb: "Dark, serif and understated." },
+  playful: { style: "playful", blurb: "Bright colours and bouncy type." },
+  botanical: { style: "classic", blurb: "Soft greenery on ivory." },
+  wish: { style: "playful", blurb: "A candle to blow out." },
+  polaroid: { style: "modern", blurb: "Your photo, pinned like a print." },
+  retro: { style: "playful", blurb: "Seventies pop colours." },
+  monogram: { style: "luxury", blurb: "Gold initials on black." },
+  mehndi: { style: "cultural", blurb: "Henna patterns and deep green — made for Mehndi and Nikah." },
+  darkfloral: { style: "luxury", blurb: "Midnight blooms on a dark garden." },
+  marble: { style: "luxury", blurb: "Veined marble with gold foil." },
+  stringlights: { style: "modern", blurb: "Warm bulbs over a night sky." },
+  editorial: { style: "modern", blurb: "Magazine-style type on white." },
+  luxe: { style: "luxury", blurb: "Black and gold foil." },
+  neon: { style: "modern", blurb: "Glowing neon on dark." },
+};
+
+export type Design = {
+  id: TemplateId;
+  name: string;
+  pro: boolean;
+  style: DesignStyle;
+  blurb: string;
+  /** Occasions this design is offered for, in site order. */
+  occasions: Occasion[];
+};
+
+const OCCASION_ORDER = Object.keys(OCCASIONS) as Occasion[];
+
+export const DESIGNS: Design[] = CARD_TEMPLATES.map((t) => ({
+  id: t.id,
+  name: t.name,
+  pro: !!t.pro,
+  ...META[t.id],
+  occasions: OCCASION_ORDER.filter((o) => OCCASIONS[o].templates.includes(t.id)),
+}));
+
+/** A representative card for previewing a design — the first occasion that uses it. */
+export function previewCard(d: Design, occasion?: Occasion): CardData {
+  const occ = occasion && d.occasions.includes(occasion) ? occasion : d.occasions[0] ?? "birthday";
+  const card = defaultCard(occ);
+  card.template = d.id;
+  card.music = false;
+  return card;
+}

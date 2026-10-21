@@ -12,6 +12,7 @@ export function SiteFooter() {
           <p className="mt-2 max-w-xs text-sm text-muted-foreground">{siteConfig.tagline}</p>
         </div>
         <nav className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
+          <Link href="/designs" className="hover:text-foreground">Designs</Link>
           <Link href="/create" className="hover:text-foreground">Create</Link>
           <Link href="/pricing" className="hover:text-foreground">Premium</Link>
           <Link href="/login" className="hover:text-foreground">Log in</Link>

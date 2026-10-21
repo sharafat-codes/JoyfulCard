@@ -14,7 +14,10 @@ export function SiteHeader() {
       <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <Logo />
         <nav className="flex items-center gap-1 sm:gap-2">
-          <Button variant="ghost" size="sm" render={<Link href="/create" />}>
+          <Button variant="ghost" size="sm" render={<Link href="/designs" />}>
+            Designs
+          </Button>
+          <Button variant="ghost" size="sm" className="hidden sm:inline-flex" render={<Link href="/create" />}>
             Create
           </Button>
           <Button variant="ghost" size="sm" render={<Link href="/pricing" />}>

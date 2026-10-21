@@ -222,6 +222,16 @@ export function CardEditor({ occasion = "birthday", initialCard, cardId, initial
   const { opening: paying, open: openCheckout } = usePaddleCheckout(onPaid);
 
   // Hand the card back after sign-up or checkout.
+  // `?template=` arrives from the design gallery. Applied after mount so the
+  // page stays static; only templates this occasion offers are honoured.
+  React.useEffect(() => {
+    if (initialCard) return;
+    const t = new URLSearchParams(window.location.search).get("template");
+    if (t && (OCCASIONS[occasion].templates as string[]).includes(t)) {
+      setData((d) => ({ ...d, template: t as TemplateId }));
+    }
+  }, [initialCard, occasion]);
+
   React.useEffect(() => {
     if (initialCard) return;
     const params = new URLSearchParams(window.location.search);
