@@ -334,6 +334,14 @@ export const SITE_LIMITS = { schedule: 8, gallery: 12, contacts: 4 } as const;
 /** Occasions that can become a full invitation website. */
 export const SITE_OCCASIONS: readonly Occasion[] = ["wedding", "engagement", "save-the-date", "anniversary", "baby-shower"];
 
+/**
+ * Occasions that are invitations to something — they carry a date, venue and
+ * RSVP. The rest (Eid, Diwali, Christmas, New Year, Valentine’s) are greetings:
+ * there is nothing to attend, so the editor hides those fields for them.
+ */
+export const EVENT_OCCASIONS: readonly Occasion[] = ["wedding", "engagement", "save-the-date", "anniversary", "baby-shower", "birthday", "graduation"];
+export const isEventOccasion = (o: Occasion) => EVENT_OCCASIONS.includes(o);
+
 /** True when the card has anything to scroll down to. */
 export function hasSite(d: CardData): boolean {
   const s = d.site;
@@ -516,8 +524,9 @@ export function normalizeCard(input: Partial<CardData> | null | undefined): Card
     custom,
     noWatermark: Boolean(d.noWatermark),
     styles: cleanStyles(d.styles),
-    event: cleanEvent(d.event),
-    rsvp: Boolean(d.rsvp),
+    // Greetings have nothing to attend: no event block, no RSVP.
+    event: isEventOccasion(occasion) ? cleanEvent(d.event) : undefined,
+    rsvp: isEventOccasion(occasion) && Boolean(d.rsvp),
     // Only invitation occasions get a website; the section is dropped elsewhere.
     site: SITE_OCCASIONS.includes(occasion) ? cleanSite(d.site, cleanEvent(d.event)) : undefined,
   };

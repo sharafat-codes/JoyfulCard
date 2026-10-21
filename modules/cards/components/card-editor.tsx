@@ -23,7 +23,7 @@ import { CardStage } from "@/modules/cards/components/card-stage";
 import { PreviewJump } from "@/modules/cards/components/preview-jump";
 import {
   CARD_THEMES, CARD_TEMPLATES, CARD_FONTS, OCCASIONS, defaultCard, normalizeCard, resolveTheme,
-  SITE_OCCASIONS, SITE_LIMITS,
+  SITE_OCCASIONS, SITE_LIMITS, isEventOccasion,
   type CardData, type CardTheme, type CardEffect, type TemplateId, type Occasion,
   type StyleElement, type ElemStyle, type FontKey, type CardEvent,
   type CardSite, type SiteEvent, type SiteContact,
@@ -655,7 +655,9 @@ ${await trackedUrl()}`;
           <ToggleRow label="Play music" hint={`Plays ${MUSIC_LABEL[data.occasion]} on the shared card`} checked={!!data.music} onChange={(v) => set("music", v)} />
         </Section>
 
-        {/* Event details — turns a card into a real invitation */}
+        {/* Event details — turns a card into a real invitation. Greetings
+           (Eid, Diwali…) have nothing to attend, so they skip this. */}
+        {isEventOccasion(data.occasion) && (
         <Section icon={CalendarDaysIcon} label="Event details (optional)">
           <div className="grid grid-cols-2 gap-3">
             <Field label="Date">
@@ -681,6 +683,7 @@ ${await trackedUrl()}`;
             onChange={(v) => set("rsvp", v)}
           />
         </Section>
+        )}
 
         {/* Invitation website — the premium edition for weddings and the like. */}
         {SITE_OCCASIONS.includes(data.occasion) && (
