@@ -20,6 +20,7 @@ import {
   GlobeIcon, Trash2Icon, PlusIcon, MusicIcon, ImagesIcon, CalendarRangeIcon, PhoneIcon, TimerIcon, LoaderCircleIcon,
 } from "lucide-react";
 import { CardStage } from "@/modules/cards/components/card-stage";
+import { PreviewJump } from "@/modules/cards/components/preview-jump";
 import {
   CARD_THEMES, CARD_TEMPLATES, CARD_FONTS, OCCASIONS, defaultCard, normalizeCard, resolveTheme,
   SITE_OCCASIONS, SITE_LIMITS,
@@ -132,6 +133,14 @@ function fileToAvatar(file: File): Promise<string> {
     reader.onerror = reject;
     reader.readAsDataURL(file);
   });
+}
+
+function WhatsAppIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden="true">
+      <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 1.8a8.2 8.2 0 1 1-4.2 15.3l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8Zm-3.3 4.4c-.2 0-.5 0-.7.3-.3.3-1 1-1 2.3s1 2.7 1.1 2.9c.2.2 2 3.1 4.9 4.2 2.4.9 2.9.8 3.4.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3l-2-1c-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.4.1-.6l.4-.5.3-.5v-.5l-.9-2.1c-.2-.5-.4-.5-.6-.5h-.3Z" />
+    </svg>
+  );
 }
 
 export function CardEditor({ occasion = "birthday", initialCard, cardId, initialShortCode, advanced = false }: { occasion?: Occasion; initialCard?: CardData; cardId?: string; initialShortCode?: string; advanced?: boolean }) {
@@ -352,6 +361,30 @@ export function CardEditor({ occasion = "birthday", initialCard, cardId, initial
       } catch {
         /* clipboard blocked — the link is still shown by "Open card" */
       }
+    } finally {
+      setSharing(false);
+    }
+  }
+
+  /**
+   * Straight into WhatsApp with the message and link pre-filled. The window
+   * opens on the tap itself (popup blockers need the gesture) and gets its
+   * address once the tracked link is ready.
+   */
+  async function shareWhatsApp() {
+    if (!origin || sharing) return;
+    const w = window.open("", "_blank");
+    setSharing(true);
+    try {
+      const text = `${occ.title(data.to)}
+${data.message.slice(0, 160)}
+
+${await trackedUrl()}`;
+      const href = `https://wa.me/?text=${encodeURIComponent(text)}`;
+      if (w) w.location.href = href;
+      else window.location.href = href;
+    } catch {
+      w?.close();
     } finally {
       setSharing(false);
     }
@@ -906,7 +939,8 @@ export function CardEditor({ occasion = "birthday", initialCard, cardId, initial
       </div>
 
       {/* Sticky preview */}
-      <div className="order-1 lg:order-2">
+      <div className="order-1 lg:order-2" id="card-preview">
+        <PreviewJump targetId="card-preview" />
         <div className="lg:sticky lg:top-6">
           <div className="mx-auto w-full max-w-[280px]">
             <div className="relative aspect-[9/16] overflow-hidden rounded-[2.4rem] border-[7px] border-neutral-800 bg-neutral-900 shadow-2xl ring-1 ring-black/5">
@@ -916,11 +950,14 @@ export function CardEditor({ occasion = "birthday", initialCard, cardId, initial
           </div>
 
           <div className="mx-auto mt-5 flex w-full max-w-[280px] flex-col gap-2">
+            <Button onClick={shareWhatsApp} disabled={!origin || sharing} className="w-full bg-[#25D366] text-white hover:bg-[#1fb857]">
+              <WhatsAppIcon /> {sharing ? "Preparing link…" : "Share on WhatsApp"}
+            </Button>
             {canShare ? (
               <>
                 <Button onClick={share} disabled={!origin || sharing} className="w-full">
                   <Share2Icon className="size-4" />
-                  {sharing ? "Preparing link…" : "Share card"}
+                  {sharing ? "Preparing link…" : "Share elsewhere"}
                 </Button>
                 <Button variant="outline" onClick={copy} disabled={!origin || sharing} className="w-full">
                   {copied ? <CheckIcon className="size-4 text-emerald-500" /> : <CopyIcon className="size-4" />}
