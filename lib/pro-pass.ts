@@ -6,7 +6,7 @@
 // actually charged. If you change the price in Paddle, change it here too, or
 // the page will advertise a number the checkout does not honour.
 
-export const PASS_DAYS = Number(process.env.NEXT_PUBLIC_PADDLE_PASS_DAYS || 30);
+export const PASS_DAYS = Number(process.env.NEXT_PUBLIC_PADDLE_PASS_DAYS || 90);
 export const PASS_PRICE = (process.env.NEXT_PUBLIC_PADDLE_PASS_PRICE || "").trim();
 
 /** True once a one-time price id is configured. Everything pass-related hides until then. */

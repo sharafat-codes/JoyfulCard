@@ -874,8 +874,8 @@ ${await trackedUrl()}`;
           </div>
           {sellPass && (
             <p className="mb-3.5 text-xs text-muted-foreground">
-              One payment, no subscription — every design and every download for{" "}
-              {PASS_DAYS} days. Cards you finish stay watermark-free for good.
+              One payment for your whole event, no subscription — every design and every download.
+              Cards you finish stay watermark-free for good.
             </p>
           )}
 

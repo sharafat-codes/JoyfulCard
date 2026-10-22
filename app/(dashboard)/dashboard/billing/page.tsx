@@ -43,9 +43,9 @@ export default async function BillingPage({ searchParams }: { searchParams: Prom
           <CardDescription>
             {pro
               ? passEnds
-                ? `Your Premium pass runs until ${formatPassEnd(passEnds)}. Everything you make keeps working after it ends.`
+                ? `Premium editing and downloads are open until ${formatPassEnd(passEnds)}. Everything you make keeps working after that.`
                 : "Premium is active on your account."
-              : `One ${PASS_DAYS}-day Premium pass covers your whole event${PASS_PRICE ? ` — ${PASS_PRICE}` : ""}, one payment, nothing renews.`}
+              : `Premium for one event${PASS_PRICE ? ` — ${PASS_PRICE}` : ""}: one payment, nothing renews. Editing and downloads stay open for ${PASS_DAYS} days; your invitations keep working forever.`}
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-5">

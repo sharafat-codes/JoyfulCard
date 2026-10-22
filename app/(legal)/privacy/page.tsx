@@ -27,7 +27,7 @@ export default function PrivacyPage() {
         <li><strong>Account</strong> — your name and email address. Passwords are kept only as a one-way hash, never in plain text. If you sign in with Google, we receive your name, email and profile picture from Google.</li>
         <li><strong>Your invitations</strong> — the names, message, design choices, event details and settings of every invitation you save, plus the photos and music you upload for an invitation website.</li>
         <li><strong>Opens</strong> — for each saved invitation we count how many times it has been opened and when it was last opened. We do not record who opened it.</li>
-        <li><strong>Billing</strong> — our payment partner processes your payment and sends us the amount, currency, a transaction reference and the pass it bought. We never see your full card number.</li>
+        <li><strong>Billing</strong> — our payment partner processes your payment and sends us the amount, currency, a transaction reference and what was bought. We never see your full card number.</li>
         <li><strong>Email you give us for notifications</strong> — if you ask to be told when a card is opened, we store that email for that purpose. If you also tick the optional box, we may send occasional product updates; every such email has an unsubscribe link.</li>
       </ul>
 
@@ -49,7 +49,7 @@ export default function PrivacyPage() {
       <h2>How we use this information</h2>
       <ul>
         <li>To show your invitation to the people you share it with and to collect their replies for you.</li>
-        <li>To run your account, process payments and send account emails (verification, password reset, RSVP notifications, pass reminders).</li>
+        <li>To run your account, process payments and send account emails (verification, password reset, RSVP notifications, Premium reminders).</li>
         <li>To keep the service secure and to find and fix problems.</li>
         <li>To understand, in aggregate, which occasions and designs people use, so we know what to build next.</li>
       </ul>

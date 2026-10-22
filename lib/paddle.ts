@@ -27,7 +27,7 @@ export function getPaddle(): Paddle {
 }
 
 export const PADDLE_PASS_PRICE_ID = (process.env.NEXT_PUBLIC_PADDLE_PRICE_PRO_PASS || "").trim();
-export const PADDLE_PASS_DAYS = Number(process.env.NEXT_PUBLIC_PADDLE_PASS_DAYS || 30);
+export const PADDLE_PASS_DAYS = Number(process.env.NEXT_PUBLIC_PADDLE_PASS_DAYS || 90);
 export const isPaddlePassConfigured = Boolean(PADDLE_PASS_PRICE_ID);
 
 const DAY_MS = 24 * 60 * 60 * 1000;

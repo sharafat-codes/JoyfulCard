@@ -51,10 +51,10 @@ export function renderPassThanks(p: {
 }): { subject: string; html: string } {
   const until = `<strong>${formatPassEnd(p.proUntil)}</strong>`;
   const opening = p.extended
-    ? `Your Premium pass has been extended and now runs until ${until}. The new days were added on top of the time you had left.`
-    : `Your Premium pass is active until ${until}.`;
+    ? `Premium has been extended for your next event and now runs until ${until}. The new days were added on top of the time you had left.`
+    : `Premium is active for your event. Editing and downloads stay open until ${until} — and everything you make keeps working after that.`;
   return {
-    subject: p.extended ? "Your JoyfulCard Premium pass has been extended" : "Thank you — your JoyfulCard Premium pass is active",
+    subject: p.extended ? "JoyfulCard Premium extended for your next event" : "Thank you — JoyfulCard Premium is active for your event",
     html: renderActionEmail({
       heading: `Thank you, ${firstName(p.name)}!`,
       body:
@@ -74,18 +74,18 @@ export function renderPassThanks(p: {
 export function renderPassReminder(p: { name: string | null; proUntil: Date; now?: Date }): { subject: string; html: string } {
   const hoursLeft = (p.proUntil.getTime() - (p.now ?? new Date()).getTime()) / 36e5;
   const when = hoursLeft <= 36 ? "tomorrow" : "in 2 days";
-  const extendLabel = PASS_PRICE ? `Extend ${PASS_DAYS} days — ${PASS_PRICE}` : "Extend your pass";
+  const extendLabel = PASS_PRICE ? `Add another event — ${PASS_PRICE}` : "Add another event";
   return {
-    subject: `Your JoyfulCard Premium pass ends ${when}`,
+    subject: `Your JoyfulCard Premium editing window ends ${when}`,
     html: renderActionEmail({
-      heading: `Your Premium pass ends ${when}`,
+      heading: `Premium editing ends ${when}`,
       body:
-        `Hi ${firstName(p.name)}, your JoyfulCard Premium pass ends on <strong>${formatPassEnd(p.proUntil)}</strong>.<br/><br/>` +
+        `Hi ${firstName(p.name)}, Premium editing and downloads on JoyfulCard close on <strong>${formatPassEnd(p.proUntil)}</strong>.<br/><br/>` +
         `After that your account goes back to Free. <strong>Everything you've made stays</strong> — your cards and ` +
         `invitation websites keep working, and their links don't change. What locks is the Pro side: premium designs ` +
         `and website features when you create or edit, and watermark-free downloads. Your RSVP guest lists stay ` +
         `yours — every name and reply, now and after.<br/><br/>` +
-        `Need more time? Extending now adds ${PASS_DAYS} days on top of what you have left — you don't lose a day.`,
+        `Another event coming up, or still editing? Adding one now puts ${PASS_DAYS} more days on top of what you have left — you don't lose a day.`,
       buttonLabel: extendLabel,
       buttonUrl: `${origin}/dashboard/billing`,
       footnote:

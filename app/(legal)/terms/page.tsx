@@ -18,7 +18,7 @@ export default function TermsPage() {
 
       <p className="mt-6">
         These Terms govern your use of {siteConfig.name} at <a href={siteConfig.url}>joyfulcard.app</a> — the free invitation
-        and card maker, accounts, and the paid Premium pass. By using {siteConfig.name} you agree to them. If you do not
+        and card maker, accounts, and paid Premium. By using {siteConfig.name} you agree to them. If you do not
         agree, please do not use the service.
       </p>
 
@@ -60,16 +60,17 @@ export default function TermsPage() {
       <ul>
         <li>The free tier lets you make and share a card with a small {siteConfig.name} credit on it.</li>
         <li>
-          The <strong>Premium pass</strong> is a one-time purchase for a fixed number of days. It unlocks every design,
-          the invitation website, downloads and the full RSVP guest list. Nothing renews automatically.
+          <strong>Premium</strong> is a one-time purchase for one event. It unlocks every design, the invitation website,
+          downloads and the full RSVP guest list, with editing and downloads open for the number of days shown at
+          checkout (long enough to cover an event). Nothing renews automatically.
         </li>
         <li>Payments are processed by our payment partner, which appears on your statement and issues the receipt.</li>
         <li>
-          When a pass ends, the invitations you made keep working and their links do not change. Your RSVP guest list
-          stays yours. What locks is the Premium side of the editor for new or edited cards.
+          When that window ends, the invitations you made keep working and their links do not change. Your RSVP guest
+          list stays yours. What closes is the Premium side of the editor for new or edited cards.
         </li>
         <li>Refunds are described in our <a href="/refunds">Refund Policy</a>.</li>
-        <li>We may change prices or what Premium includes, with reasonable notice; a pass you have already bought keeps what it was sold with.</li>
+        <li>We may change prices or what Premium includes, with reasonable notice; a purchase you have already made keeps what it was sold with.</li>
       </ul>
 
       <h2>Availability and changes</h2>

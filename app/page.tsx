@@ -83,7 +83,7 @@ export default function HomePage() {
           <div className="rounded-3xl border border-border bg-card p-8 text-center sm:p-12">
             <h2 className="font-heading text-2xl font-semibold tracking-tight sm:text-3xl">Premium for the big day</h2>
             <p className="mx-auto mt-3 max-w-xl text-muted-foreground">
-              A full invitation website — countdown, schedule, photo gallery, your own music and RSVP — plus every design, no watermark and video download. One pass per event, nothing renews.
+              A full invitation website — countdown, schedule, photo gallery, your own music and RSVP — plus every design, no watermark and video download. One payment per event, nothing renews.
             </p>
             <Button size="lg" className="mt-6" render={<Link href="/pricing" />}>See Premium</Button>
           </div>

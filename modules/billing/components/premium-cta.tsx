@@ -17,7 +17,7 @@ import { Button } from "@/components/ui/button";
 export function PremiumCta({ className }: { className?: string }) {
   const { data } = useSession();
   const user = data?.user as { id?: string; email?: string; plan?: string } | undefined;
-  const label = PASS_PRICE ? `Get Premium — ${PASS_PRICE}` : "Get Premium";
+  const label = PASS_PRICE ? `Get Premium for one event — ${PASS_PRICE}` : "Get Premium for one event";
 
   if (user?.plan && isPro(user.plan)) {
     return (
