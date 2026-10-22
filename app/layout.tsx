@@ -5,6 +5,7 @@ import "./globals.css";
 
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
+import { ImpersonationBanner } from "@/components/impersonation-banner";
 import { siteConfig, SITE_URL } from "@/lib/site";
 
 // Body — legible on small screens, where invitations are opened.
@@ -52,6 +53,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
           {children}
           <Toaster />
+          {/* Renders nothing unless an admin is logged in as someone else. */}
+          <ImpersonationBanner />
         </ThemeProvider>
       </body>
     </html>
