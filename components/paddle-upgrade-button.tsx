@@ -21,7 +21,7 @@ const ENV = process.env.NEXT_PUBLIC_PADDLE_ENV === "production" ? "production" :
 export const PADDLE_PRICE_PASS = PRICE_PASS;
 
 export function isPaddleClientConfigured() {
-  return Boolean(TOKEN && PRICE_MONTHLY);
+  return Boolean(TOKEN && (PRICE_PASS || PRICE_MONTHLY));
 }
 
 type OpenArgs = {

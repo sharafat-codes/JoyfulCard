@@ -5,6 +5,8 @@ import { CheckIcon } from "lucide-react";
 import { SiteHeader } from "@/modules/marketing/components/site-header";
 import { SiteFooter } from "@/modules/marketing/components/site-footer";
 import { Button } from "@/components/ui/button";
+import { PremiumCta } from "@/modules/billing/components/premium-cta";
+import { PASS_DAYS, PASS_PRICE } from "@/lib/pro-pass";
 
 export const metadata: Metadata = {
   title: "Premium",
@@ -45,14 +47,17 @@ export default function PricingPage() {
           </section>
           <section className="rounded-2xl border-2 border-primary bg-card p-6 shadow-[0_20px_60px_-30px_var(--primary)]">
             <h2 className="font-heading text-xl font-semibold">Premium pass</h2>
-            <p className="mt-1 text-sm text-muted-foreground">Everything for one event.</p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              {PASS_PRICE ? <><span className="font-heading text-2xl font-semibold text-foreground">{PASS_PRICE}</span> · </> : null}
+              {PASS_DAYS} days, everything for one event.
+            </p>
             <ul className="mt-5 space-y-2 text-sm">
               {PREMIUM.map((f) => (
                 <li key={f} className="flex gap-2"><CheckIcon className="mt-0.5 size-4 shrink-0 text-primary" />{f}</li>
               ))}
             </ul>
-            <Button className="mt-6 w-full" render={<Link href="/signup?redirect=/dashboard/billing" />}>Get Premium</Button>
-            <p className="mt-3 text-center text-xs text-muted-foreground">Checkout opens soon — create your account now and your cards are ready.</p>
+            <PremiumCta className="mt-6 w-full" />
+            <p className="mt-3 text-center text-xs text-muted-foreground">One payment. Nothing renews. <Link href="/refunds" className="underline">14-day refund</Link>.</p>
           </section>
         </div>
       </main>
