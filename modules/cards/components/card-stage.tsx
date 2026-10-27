@@ -24,6 +24,7 @@ import { BirthdayRetro } from "@/modules/cards/templates/birthday-retro";
 import { CardDarkFloral } from "@/modules/cards/templates/card-dark-floral";
 import { CardMarble } from "@/modules/cards/templates/card-marble";
 import { CardStringLights } from "@/modules/cards/templates/card-string-lights";
+import { CardBlush } from "@/modules/cards/templates/card-blush";
 import { CardNikah } from "@/modules/cards/templates/card-nikah";
 import { CardShaadi } from "@/modules/cards/templates/card-shaadi";
 import { CardSuzani } from "@/modules/cards/templates/card-suzani";
@@ -47,6 +48,7 @@ const TEMPLATES: Record<TemplateId, React.ComponentType<{ data: CardData; fireKe
   darkfloral: CardDarkFloral,
   marble: CardMarble,
   stringlights: CardStringLights,
+  blush: CardBlush,
   nikah: CardNikah,
   shaadi: CardShaadi,
   suzani: CardSuzani,
