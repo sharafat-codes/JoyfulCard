@@ -21,7 +21,7 @@ export const OCCASION_CONTENT: Record<Occasion, OccasionContent> = {
     heading: "A wedding invitation your guests open on their phone",
     body: [
       "Most wedding invitations today arrive on WhatsApp, and a photographed card loses everything that made it beautiful. An animated invitation is made for that screen: it opens full-screen with motion and the Bridal Chorus, shows the couple's names and your message, and carries the date, venue and a map link inside it. Guests can add the event to their calendar in one tap and reply directly on the invitation.",
-      "There are sixteen wedding designs, from soft pastels and botanicals to Nikah, Shaadi and Mehndi designs and Uzbek suzani embroidery. Three are free. With Premium the invitation becomes a full website — a countdown, the schedule for every function, a photo gallery, your own music and the guest list — all behind the same link.",
+      "There are sixteen wedding designs, from soft pastels and botanicals to Nikah, Shaadi and Mehndi designs and Uzbek suzani embroidery, all free to share. With Premium the invitation becomes a full website — a countdown, the schedule for every function, a photo gallery, your own music and the guest list — all behind the same link.",
     ],
     faqs: [
       { q: "Can I include Mehndi, Nikah and Walima in one invitation?", a: "Yes. With Premium, the invitation website has a schedule where each function gets its own date, time, venue and note, so one link covers every event." },
@@ -55,7 +55,7 @@ export const OCCASION_CONTENT: Record<Occasion, OccasionContent> = {
     heading: "A birthday card or party invitation that moves",
     body: [
       "A birthday card here is a link rather than a picture: it opens with balloons, confetti or stars, the birthday person's photo in a frame, your message, and Happy Birthday playing once they tap. It is quick to make and arrives instantly wherever they already chat.",
-      "If you are throwing a party, add the date, time and place and the same card becomes an invitation, with RSVPs so you know how many to cater for. There are eight birthday designs — three free, from classic balloons to a candle to blow out and a retro poster.",
+      "If you are throwing a party, add the date, time and place and the same card becomes an invitation, with RSVPs so you know how many to cater for. There are eight birthday designs, all free, from classic balloons to a candle to blow out and a retro poster.",
     ],
     faqs: [
       { q: "Can I add a photo?", a: "Yes. The photo is resized in your browser and appears in a frame on the card." },
@@ -77,7 +77,7 @@ export const OCCASION_CONTENT: Record<Occasion, OccasionContent> = {
     heading: "An anniversary card made for two",
     body: [
       "Anniversary cards tend to be private and personal: one message, for one person, about years together. The designs lean dark and elegant, with floating hearts and Canon in D, and a photo of the two of you if you add one.",
-      "If you are marking the date with a dinner or a party for family, add the date and venue and the card becomes an invitation. There are twelve anniversary designs, three free.",
+      "If you are marking the date with a dinner or a party for family, add the date and venue and the card becomes an invitation. There are twelve anniversary designs, all free to share.",
     ],
     faqs: [
       { q: "Can I send it privately?", a: "Yes. The card is a link only you share; it is not listed anywhere and search engines do not index it." },
@@ -88,7 +88,7 @@ export const OCCASION_CONTENT: Record<Occasion, OccasionContent> = {
     heading: "Graduation cards and party invitations",
     body: [
       "Graduation is two moments: congratulating the graduate, and inviting people to celebrate. This card does both. Write a message for the graduate with their photo, or add a date and venue to invite family and friends to the party, with Pomp and Circumstance playing as it opens.",
-      "There are seven graduation designs, two free. A Premium download turns the card into an image or a short video for social media.",
+      "There are seven graduation designs, all free to share. A Premium download turns the card into an image or a short video for social media.",
     ],
     faqs: [
       { q: "Can I send it to someone abroad?", a: "Yes. It is a link, so it arrives instantly anywhere and opens in any phone browser without an app." },
@@ -98,7 +98,7 @@ export const OCCASION_CONTENT: Record<Occasion, OccasionContent> = {
     heading: "A Valentine's card that is more than a picture",
     body: [
       "A Valentine's card works best when it is personal: their name, your words, and something that feels made rather than forwarded. This one opens with floating hearts and Canon in D, and can carry a photo of the two of you.",
-      "There are nine designs, three free. The card is shared as a private link, so it reaches only the person you send it to.",
+      "There are nine designs, all free to share. The card is shared as a private link, so it reaches only the person you send it to.",
     ],
     faqs: [
       { q: "Will they see who sent it?", a: "Only if you add your name in the From field. You can leave it blank." },
@@ -108,7 +108,7 @@ export const OCCASION_CONTENT: Record<Occasion, OccasionContent> = {
     heading: "Eid Mubarak cards for family and friends",
     body: [
       "On Eid morning, greetings go out to dozens of people at once, mostly on WhatsApp. An animated Eid card stands out from the forwarded images: it opens with lanterns, a crescent moon and twinkling stars, with your message and the name of the person you are greeting, and a gentle celebration chime rather than borrowed religious music.",
-      "The wording suits both Eid al-Fitr and Eid al-Adha, and you can change it. Write in Urdu or Arabic if you like — the text lays out right-to-left on its own — and set the heading to Eid Mubarak in Urdu, Arabic or Uzbek. There are six designs, two free.",
+      "The wording suits both Eid al-Fitr and Eid al-Adha, and you can change it. Write in Urdu or Arabic if you like — the text lays out right-to-left on its own — and set the heading to Eid Mubarak in Urdu, Arabic or Uzbek. There are six designs, all free to share.",
     ],
     faqs: [
       { q: "Does it work for Eid al-Adha too?", a: "Yes. The default message is a general Eid Mubarak; edit it to mention either Eid." },
@@ -119,7 +119,7 @@ export const OCCASION_CONTENT: Record<Occasion, OccasionContent> = {
     heading: "Happy Diwali cards with diyas that flicker",
     body: [
       "A Diwali card should feel warm: marigold, light, and good wishes for the year ahead. This one opens with flickering diyas, hanging lanterns and drifting sparkles, with your message and a short celebration chime.",
-      "Write the greeting in English or Hindi — the heading can be set to Hindi too. There are six designs, two free, and a Premium download gives you an image or video for WhatsApp status.",
+      "Write the greeting in English or Hindi — the heading can be set to Hindi too. There are six designs, all free to share, and a Premium download gives you an image or video for WhatsApp status.",
     ],
     faqs: [
       { q: "Can I make it in Hindi?", a: "Yes. Write the message in Hindi and set the card language to Hindi so the heading matches." },
@@ -129,7 +129,7 @@ export const OCCASION_CONTENT: Record<Occasion, OccasionContent> = {
     heading: "Christmas cards that arrive instantly",
     body: [
       "A Christmas card here is a link that opens full-screen with falling snow, baubles and Deck the Halls, so it costs nothing to send however long your list is. Add a photo, write your message, and share it on WhatsApp, by email or anywhere else.",
-      "There are four designs, two free, and a Premium download turns the card into an image or a short video you can post or print.",
+      "There are four designs, all free to share, and a Premium download turns the card into an image or a short video you can post or print.",
     ],
     faqs: [
       { q: "Can I add a photo?", a: "Yes. Add a family photo and it appears framed on the card; it is resized in your browser before it is used." },
@@ -139,7 +139,7 @@ export const OCCASION_CONTENT: Record<Occasion, OccasionContent> = {
     heading: "New Year cards with fireworks",
     body: [
       "At midnight everyone is messaging at once. A New Year card that opens with fireworks against a midnight sky, your wishes and Auld Lang Syne gets noticed among the forwarded images.",
-      "There are four designs, two free. Write your wishes in any language, and add a photo if you like.",
+      "There are four designs, all free to share. Write your wishes in any language, and add a photo if you like.",
     ],
     faqs: [
       { q: "Can I schedule it to send at midnight?", a: "Not automatically — but the card is ready the moment you share the link, so you can send it on the stroke of midnight yourself." },

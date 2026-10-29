@@ -41,7 +41,7 @@ export function AppSidebar({ plan = "FREE" }: { plan?: string }) {
           </div>
           <p className={cn("mt-1 text-xs", plan === "FREE" ? "text-primary" : "text-muted-foreground")}>
             {plan === "FREE"
-              ? "Go Premium — every design, no watermark →"
+              ? "Go Premium — no watermark, invitation website →"
               : "Premium is active on your account."}
           </p>
         </Link>

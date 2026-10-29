@@ -38,7 +38,7 @@ export function formatPassEnd(d: Date): string {
 
 // What the pass unlocks. Kept to things that are actually Pro-gated in the code.
 const UNLOCKS =
-  "every premium design; the invitation website — countdown, schedule, photo gallery, " +
+  "the invitation website — countdown, schedule, photo gallery, " +
   "your own music and RSVP; no watermark; watermark-free image and video downloads; the full RSVP guest list with CSV export " +
   "(yours to keep, even after the pass ends); " +
   "and the print-ready PDF";
@@ -82,8 +82,7 @@ export function renderPassReminder(p: { name: string | null; proUntil: Date; now
       body:
         `Hi ${firstName(p.name)}, Premium editing and downloads on Invitify close on <strong>${formatPassEnd(p.proUntil)}</strong>.<br/><br/>` +
         `After that your account goes back to Free. <strong>Everything you've made stays</strong> — your cards and ` +
-        `invitation websites keep working, and their links don't change. What locks is the Pro side: premium designs ` +
-        `and website features when you create or edit, and watermark-free downloads. Your RSVP guest lists stay ` +
+        `invitation websites keep working, and their links don't change. What locks is the Pro side: website features when you create or edit, and watermark-free downloads. Your RSVP guest lists stay ` +
         `yours — every name and reply, now and after.<br/><br/>` +
         `Another event coming up, or still editing? Adding one now puts ${PASS_DAYS} more days on top of what you have left — you don't lose a day.`,
       buttonLabel: extendLabel,

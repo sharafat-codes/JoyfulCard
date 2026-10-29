@@ -11,15 +11,14 @@ import { ogImageUrl } from "@/lib/og";
 
 export const metadata: Metadata = {
   title: "Premium",
-  description: "Free designs for every occasion. Premium unlocks every design, the invitation website, video download, no watermark and RSVP guest lists.",
+  description: "Every design is free to share. Premium adds the invitation website, no watermark, video download and RSVP guest lists.",
   alternates: { canonical: "/pricing" },
-  openGraph: { images: [{ url: ogImageUrl({ eyebrow: "Premium", title: "Pay for the event, not every month", subtitle: "Every design, the invitation website, downloads and the RSVP guest list." }), width: 1200, height: 630 }] },
+  openGraph: { images: [{ url: ogImageUrl({ eyebrow: "Premium", title: "Pay for the event, not every month", subtitle: "The invitation website, no watermark, downloads and the RSVP guest list." }), width: 1200, height: 630 }] },
 };
 
-const FREE = ["Free designs for every occasion", "Photo, music and effects", "Share as one link", "Event details and map"];
+const FREE = ["Every design, for every occasion", "Photo, music and effects", "Share as one link", "Event details and map"];
 const PREMIUM = [
   "Unlimited invitations — Mehndi, Nikah, Walima, all of them",
-  "Every premium design",
   "Invitation website — countdown, schedule, gallery, your own music",
   "RSVP guest list with CSV export — yours to keep",
   "No watermark",

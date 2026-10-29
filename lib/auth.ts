@@ -136,7 +136,7 @@ export const auth = betterAuth({
               ],
               buttonLabel: "Create an invitation",
               buttonUrl: `${origin}/create`,
-              outro: "Premium unlocks every design, the invitation website, video download and no watermark.",
+              outro: "Every design is free to share. Premium adds the invitation website, video download and no watermark.",
             });
           } catch {
             /* welcome email is best-effort */

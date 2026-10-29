@@ -12,6 +12,9 @@ import { cn } from "@/lib/utils";
 
 type Tier = "all" | "free" | "premium";
 
+// The Free/Premium filter only means something while some design is locked.
+const HAS_PREMIUM = DESIGNS.some((d) => d.pro);
+
 function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
     <button
@@ -72,10 +75,14 @@ export function DesignGallery() {
           {DESIGN_STYLES.map((s) => (
             <Chip key={s.id} active={style === s.id} onClick={() => setStyle(s.id)}>{s.label}</Chip>
           ))}
-          <span className="mx-1 hidden h-5 w-px bg-border sm:block" />
-          <Chip active={tier === "all"} onClick={() => setTier("all")}>Free &amp; Premium</Chip>
-          <Chip active={tier === "free"} onClick={() => setTier("free")}>Free</Chip>
-          <Chip active={tier === "premium"} onClick={() => setTier("premium")}>Premium</Chip>
+          {HAS_PREMIUM && (
+            <>
+              <span className="mx-1 hidden h-5 w-px bg-border sm:block" />
+              <Chip active={tier === "all"} onClick={() => setTier("all")}>Free &amp; Premium</Chip>
+              <Chip active={tier === "free"} onClick={() => setTier("free")}>Free</Chip>
+              <Chip active={tier === "premium"} onClick={() => setTier("premium")}>Premium</Chip>
+            </>
+          )}
         </div>
       </div>
 

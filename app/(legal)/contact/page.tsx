@@ -24,7 +24,7 @@ export default function ContactPage() {
 
       <h2>Quick answers</h2>
       <h3>Is it free?</h3>
-      <p>Yes. Make and share a card for free, with a small Invitify credit on it. Premium adds every design, the invitation website, downloads and the full RSVP guest list — one payment per event, nothing renews.</p>
+      <p>Yes. Make and share a card in any design for free, with a small Invitify credit on it. Premium adds the invitation website, no watermark, downloads and the full RSVP guest list — one payment per event, nothing renews.</p>
       <h3>Do my guests need an app?</h3>
       <p>No. They tap the link on WhatsApp and the invitation opens in their browser, with music and motion.</p>
       <h3>Can I get a custom design?</h3>

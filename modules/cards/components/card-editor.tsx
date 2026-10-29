@@ -315,12 +315,6 @@ export function CardEditor({ occasion = "birthday", initialCard, cardId, initial
   }
   const cur = resolveTheme(normalizeCard(data));
   const occ = OCCASIONS[data.occasion];
-  // Premium designs open from the gallery for anyone, so people can see their
-  // own words on them. What needs Premium is sending one: sharing, saving and
-  // downloads (downloads already need it for any design).
-  const designInfo = CARD_TEMPLATES.find((t) => t.id === data.template);
-  const designLocked = !pro && !!designInfo?.pro;
-  const freeDesign = (occ.templates as TemplateId[]).find((id) => !CARD_TEMPLATES.find((t) => t.id === id)?.pro);
 
   /**
    * The link that actually gets sent to people.
@@ -881,7 +875,7 @@ ${await trackedUrl()}`;
           </div>
           {sellPass && (
             <p className="mb-3.5 text-xs text-muted-foreground">
-              One payment for your whole event, no subscription — every design and every download.
+              One payment for your whole event, no subscription — the invitation website and every download.
               Cards you finish stay watermark-free for good.
             </p>
           )}
@@ -1002,28 +996,6 @@ ${await trackedUrl()}`;
           </div>
 
           <div className="mx-auto mt-5 flex w-full max-w-[280px] flex-col gap-2">
-            {designLocked ? (
-              <div className="rounded-2xl border border-primary/30 bg-gradient-to-br from-primary/[0.08] to-transparent p-4 text-center">
-                <span className="mx-auto mb-2 grid size-8 place-items-center rounded-full bg-primary/10">
-                    <LockIcon className="size-4 text-primary" />
-                  </span>
-                <p className="text-sm font-semibold">
-                  {designInfo?.name} is a Premium design
-                </p>
-                <p className="mt-1.5 text-xs text-muted-foreground">
-                  You&apos;re previewing it free. Unlock Premium to share it, save it and download it{sellPass ? ` — ${priceLabel}, one payment for every design.` : "."}
-                </p>
-                <Button onClick={startUpgrade} disabled={paying} className="mt-3 w-full">
-                  <SparklesIcon className="size-4" /> {sellPass ? `Unlock — ${priceLabel} once` : "Unlock Premium"}
-                </Button>
-                {freeDesign && (
-                  <Button variant="ghost" onClick={() => set("template", freeDesign)} className="mt-1 w-full text-xs text-muted-foreground">
-                    Use a free design instead
-                  </Button>
-                )}
-              </div>
-            ) : (
-            <>
             <Button onClick={shareWhatsApp} disabled={!origin || sharing} className="w-full bg-[#25D366] text-white hover:bg-[#1fb857]">
               <WhatsAppIcon /> {sharing ? "Preparing link…" : "Share on WhatsApp"}
             </Button>
@@ -1099,8 +1071,6 @@ ${await trackedUrl()}`;
                 </label>
               </div>
             ) : null}
-            </>
-            )}
           </div>
         </div>
       </div>

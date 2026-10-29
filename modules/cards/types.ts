@@ -28,28 +28,32 @@ export type TemplateId =
 // NOTE: the tool explainers in modules/tools/extras.ts quote how many designs
 // each occasion offers and how many of them are Pro. Adding or moving a
 // template here makes that prose wrong — update it in the same change.
+// Every design is free to share (2026-10-29): while the site is new, a shared
+// card — seen by every guest — is worth more than a locked one. Premium sells
+// the event extras instead. `pro: true` on an entry re-locks that design in the
+// editor and marks it in the gallery.
 export const CARD_TEMPLATES: { id: TemplateId; name: string; pro?: boolean }[] = [
   { id: "classic", name: "Classic" },
   { id: "festival", name: "Festival" },
   { id: "romantic", name: "Romantic" },
-  { id: "blush", name: "Blush Garden", pro: true },
+  { id: "blush", name: "Blush Garden" },
   { id: "elegant", name: "Elegant" },
   { id: "playful", name: "Playful" },
   { id: "botanical", name: "Botanical" },
-  { id: "wish", name: "Make a Wish", pro: true },
-  { id: "polaroid", name: "Polaroid", pro: true },
-  { id: "retro", name: "Retro Pop", pro: true },
-  { id: "monogram", name: "Gold Monogram", pro: true },
-  { id: "mehndi", name: "Mehndi Nights", pro: true },
-  { id: "nikah", name: "Nikah", pro: true },
-  { id: "shaadi", name: "Shaadi", pro: true },
-  { id: "suzani", name: "To’y Suzani", pro: true },
-  { id: "darkfloral", name: "Midnight Garden", pro: true },
-  { id: "marble", name: "Marble & Gold", pro: true },
-  { id: "stringlights", name: "String Lights", pro: true },
-  { id: "editorial", name: "Editorial", pro: true },
-  { id: "luxe", name: "Golden Luxe", pro: true },
-  { id: "neon", name: "Neon Glow", pro: true },
+  { id: "wish", name: "Make a Wish" },
+  { id: "polaroid", name: "Polaroid" },
+  { id: "retro", name: "Retro Pop" },
+  { id: "monogram", name: "Gold Monogram" },
+  { id: "mehndi", name: "Mehndi Nights" },
+  { id: "nikah", name: "Nikah" },
+  { id: "shaadi", name: "Shaadi" },
+  { id: "suzani", name: "To’y Suzani" },
+  { id: "darkfloral", name: "Midnight Garden" },
+  { id: "marble", name: "Marble & Gold" },
+  { id: "stringlights", name: "String Lights" },
+  { id: "editorial", name: "Editorial" },
+  { id: "luxe", name: "Golden Luxe" },
+  { id: "neon", name: "Neon Glow" },
 ];
 
 export type CardEffect = "confetti" | "hearts" | "stars";
