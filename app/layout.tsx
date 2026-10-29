@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Inter, Playfair_Display } from "next/font/google";
+import { Inter, Outfit, Playfair_Display } from "next/font/google";
 import "./globals.css";
 
 import { ThemeProvider } from "@/components/theme-provider";
@@ -17,6 +17,9 @@ const inter = Inter({ variable: "--font-inter", subsets: ["latin", "latin-ext", 
 
 // Headings and the wordmark — the elegance the product sells.
 const playfair = Playfair_Display({ variable: "--font-playfair", subsets: ["latin", "latin-ext", "cyrillic"] });
+
+// The wordmark only — a clean geometric sans for the "Invitify" lockup.
+const outfit = Outfit({ variable: "--font-outfit", subsets: ["latin"], weight: ["600"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -47,7 +50,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${playfair.variable} h-full antialiased`}>
+    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${playfair.variable} ${outfit.variable} h-full antialiased`}>
       <body suppressHydrationWarning className="min-h-full flex flex-col">
         {/* Applies the last known sign-in state to <html> before first paint, so
            a cached page never shows "Log in" to someone who is signed in. The

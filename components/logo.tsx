@@ -4,37 +4,38 @@ import { cn } from "@/lib/utils";
 import { siteConfig } from "@/lib/site";
 
 /**
- * Invitify brand mark — an envelope flap with a heart, drawn inline so it is
- * crisp at every size and needs no asset. Colors come from lib/site.ts.
+ * Invitify brand mark — a card caught mid-open, with a sparkle escaping it.
+ * Drawn inline so it is crisp at every size and needs no asset; app/icon.svg
+ * and public/logo.png are the same drawing. Colors come from lib/site.ts.
  */
 export function LogoMark({ className }: { className?: string }) {
   const { gradientFrom, gradientTo } = siteConfig.brand;
   return (
-    <svg viewBox="0 0 32 32" aria-hidden="true" className={cn("size-7 shrink-0 select-none", className)}>
+    <svg viewBox="0 0 64 64" aria-hidden="true" className={cn("size-7 shrink-0 select-none", className)}>
       <defs>
-        <linearGradient id="jc-g" x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id="inv-g" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor={gradientFrom} />
           <stop offset="1" stopColor={gradientTo} />
         </linearGradient>
       </defs>
-      <rect x="2" y="2" width="28" height="28" rx="8" fill="url(#jc-g)" />
-      <path d="M8 12.5 16 18l8-5.5V22a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 8 22Z" fill="#fff" opacity=".95" />
-      <path d="M8 11.5A1.5 1.5 0 0 1 9.5 10h13A1.5 1.5 0 0 1 24 11.5L16 17Z" fill="#fff" opacity=".75" />
+      <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#inv-g)" />
+      <path d="M20 20 L32 24 L32 50 L20 46 Z" fill="#fff" opacity=".6" />
+      <path d="M32 24 L46 18 L46 44 L32 50 Z" fill="#fff" />
       <path
-        d="M16 15.2c-.9-1.1-2.6-1.1-3.3.1-.6 1 0 2.1 3.3 4.4 3.3-2.3 3.9-3.4 3.3-4.4-.7-1.2-2.4-1.2-3.3-.1Z"
-        fill={gradientFrom}
+        d="M47 7.5 C47.88 12.12 47.88 12.12 52.5 13 C47.88 13.88 47.88 13.88 47 18.5 C46.12 13.88 46.12 13.88 41.5 13 C46.12 12.12 46.12 12.12 47 7.5Z"
+        fill="#FDE68A"
       />
     </svg>
   );
 }
 
 const SIZES = {
-  sm: { mark: "size-6", text: "text-base" },
-  md: { mark: "size-7", text: "text-lg" },
-  lg: { mark: "size-9", text: "text-2xl" },
+  sm: { mark: "size-6", text: "text-[17px]" },
+  md: { mark: "size-7", text: "text-xl" },
+  lg: { mark: "size-9", text: "text-[28px]" },
 } as const;
 
-/** Full lockup (mark + wordmark), rendered as a link. */
+/** Full lockup (mark + wordmark), rendered as a link. The wordmark is Outfit. */
 export function Logo({
   href = "/",
   size = "md",
@@ -56,10 +57,10 @@ export function Logo({
       href={href}
       onClick={onClick}
       aria-label={`${siteConfig.name} home`}
-      className={cn("flex items-center gap-2 tracking-tight text-foreground", s.text, className)}
+      className={cn("flex items-center gap-2 text-foreground", s.text, className)}
     >
       <LogoMark className={cn(s.mark, markClassName)} />
-      {wordmark && <span className="font-heading font-semibold tracking-tight">{siteConfig.name}</span>}
+      {wordmark && <span className="font-semibold tracking-[-0.01em] [font-family:var(--font-outfit)]">{siteConfig.name}</span>}
     </Link>
   );
 }

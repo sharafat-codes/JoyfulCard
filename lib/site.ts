@@ -16,9 +16,9 @@ export const siteConfig = {
   social: {
     linkedin: "https://www.linkedin.com/in/sharafat-ali-04586028a/",
   },
-  /** Brand palette — warm rose on ivory. Logo and OG images read from here. */
+  /** Brand gradient — rose to orchid, as in the logo. Logo and OG images read from here. */
   brand: {
-    gradientFrom: "#C2410C",
-    gradientTo: "#F472B6",
+    gradientFrom: "#F43F5E",
+    gradientTo: "#A21CAF",
   },
 } as const;
