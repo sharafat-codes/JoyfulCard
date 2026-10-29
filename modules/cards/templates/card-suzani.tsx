@@ -49,7 +49,7 @@ function Vine({ className }: { className?: string }) {
 /**
  * To'y — Uzbek wedding card in the suzani style: cream linen, rust-red
  * sun-flowers, indigo vines. Built for the Central Asian hosts who found
- * JoyfulCard first. Medallions turn slowly, like the embroidery catching light.
+ * Invitify first. Medallions turn slowly, like the embroidery catching light.
  */
 export function CardSuzani({ data, fireKey = 0 }: { data: CardData; fireKey?: number }) {
   const t = resolveTheme(data);

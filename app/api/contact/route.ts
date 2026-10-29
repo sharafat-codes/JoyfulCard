@@ -37,7 +37,7 @@ export async function POST(req: Request) {
   const topic = (CONTACT_TOPICS as readonly string[]).includes(category) ? category : "Other";
 
   const html = `<div style="font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:14px;color:#111;line-height:1.6;">
-    <h2 style="margin:0 0 12px;font-size:18px;">New JoyfulCard message</h2>
+    <h2 style="margin:0 0 12px;font-size:18px;">New Invitify message</h2>
     <p style="margin:0 0 4px;"><strong>Making:</strong> ${esc(topic)}</p>
     <p style="margin:0 0 4px;"><strong>Name:</strong> ${esc(name)}</p>
     <p style="margin:0 0 4px;"><strong>Email:</strong> ${esc(email)}</p>
@@ -45,7 +45,7 @@ export async function POST(req: Request) {
     <div style="white-space:pre-wrap;border-top:1px solid #e4e4e7;margin-top:12px;padding-top:12px;" dir="auto">${esc(message)}</div>
   </div>`;
 
-  const { ok } = await sendEmail({ to, subject: `[JoyfulCard] ${topic} — ${name}`, html, replyTo: email });
+  const { ok } = await sendEmail({ to, subject: `[Invitify] ${topic} — ${name}`, html, replyTo: email });
 
   // In dev without a Resend key the message is logged (ok:false) — still succeed.
   if (!ok && process.env.RESEND_API_KEY) {

@@ -37,7 +37,7 @@ export default function PricingPage() {
         <div className="grid gap-5 md:grid-cols-2">
           <section className="rounded-2xl border border-border bg-card p-6">
             <h2 className="font-heading text-xl font-semibold">Free</h2>
-            <p className="mt-1 text-sm text-muted-foreground">Make and share a card with a small JoyfulCard credit.</p>
+            <p className="mt-1 text-sm text-muted-foreground">Make and share a card with a small Invitify credit.</p>
             <ul className="mt-5 space-y-2 text-sm">
               {FREE.map((f) => (
                 <li key={f} className="flex gap-2"><CheckIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />{f}</li>

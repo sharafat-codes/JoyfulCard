@@ -10,7 +10,7 @@ import { PASS_DAYS, PASS_PRICE } from "@/lib/pro-pass";
 // something the person paid for), so they carry no unsubscribe link.
 //
 // Replies go to CONTACT_EMAIL, a real inbox, rather than the noreply sender —
-// the thank-you explicitly asks buyers to reply with what they wish JoyfulCard
+// the thank-you explicitly asks buyers to reply with what they wish Invitify
 // did, and paying users are the best source of that there is.
 
 const origin = SITE_URL.replace(/\/$/, "");
@@ -54,13 +54,13 @@ export function renderPassThanks(p: {
     ? `Premium has been extended for your next event and now runs until ${until}. The new days were added on top of the time you had left.`
     : `Premium is active for your event. Editing and downloads stay open until ${until} — and everything you make keeps working after that.`;
   return {
-    subject: p.extended ? "JoyfulCard Premium extended for your next event" : "Thank you — JoyfulCard Premium is active for your event",
+    subject: p.extended ? "Invitify Premium extended for your next event" : "Thank you — Invitify Premium is active for your event",
     html: renderActionEmail({
       heading: `Thank you, ${firstName(p.name)}!`,
       body:
         `${opening}<br/><br/>` +
         `Everything Premium is unlocked: ${UNLOCKS}.<br/><br/>` +
-        `<strong>Is there something you need that JoyfulCard doesn't do yet?</strong> Just reply to this email and tell us. ` +
+        `<strong>Is there something you need that Invitify doesn't do yet?</strong> Just reply to this email and tell us. ` +
         `Requests from paying users go to the front of the queue — several of our designs started as one person's request.`,
       buttonLabel: "Open your dashboard",
       buttonUrl: `${origin}/dashboard`,
@@ -76,11 +76,11 @@ export function renderPassReminder(p: { name: string | null; proUntil: Date; now
   const when = hoursLeft <= 36 ? "tomorrow" : "in 2 days";
   const extendLabel = PASS_PRICE ? `Add another event — ${PASS_PRICE}` : "Add another event";
   return {
-    subject: `Your JoyfulCard Premium editing window ends ${when}`,
+    subject: `Your Invitify Premium editing window ends ${when}`,
     html: renderActionEmail({
       heading: `Premium editing ends ${when}`,
       body:
-        `Hi ${firstName(p.name)}, Premium editing and downloads on JoyfulCard close on <strong>${formatPassEnd(p.proUntil)}</strong>.<br/><br/>` +
+        `Hi ${firstName(p.name)}, Premium editing and downloads on Invitify close on <strong>${formatPassEnd(p.proUntil)}</strong>.<br/><br/>` +
         `After that your account goes back to Free. <strong>Everything you've made stays</strong> — your cards and ` +
         `invitation websites keep working, and their links don't change. What locks is the Pro side: premium designs ` +
         `and website features when you create or edit, and watermark-free downloads. Your RSVP guest lists stay ` +
@@ -90,7 +90,7 @@ export function renderPassReminder(p: { name: string | null; proUntil: Date; now
       buttonUrl: `${origin}/dashboard/billing`,
       footnote:
         "Nothing renews automatically, so if you don't need more time you can simply ignore this email. " +
-        "Something you'd like JoyfulCard to do? Just reply.",
+        "Something you'd like Invitify to do? Just reply.",
     }),
   };
 }

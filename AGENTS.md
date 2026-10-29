@@ -1,6 +1,6 @@
-# JoyfulCard
+# Invitify
 
-Premium invitation and card maker (joyfulcard.app). Next.js 16 + Prisma 7 (MySQL via `@prisma/adapter-mariadb`) + Better Auth + Tailwind 4 + shadcn on Base UI.
+Premium invitation and card maker (invitifycard.com). Next.js 16 + Prisma 7 (MySQL via `@prisma/adapter-mariadb`) + Better Auth + Tailwind 4 + shadcn on Base UI.
 
 This version of Next.js has breaking changes versus older training data — read the relevant guide in `node_modules/next/dist/docs/` before writing code. Notable: `proxy.ts` replaces middleware, `params`/`searchParams` are Promises, Prisma 7 keeps the DB URL in `prisma.config.ts`.
 

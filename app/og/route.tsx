@@ -57,7 +57,7 @@ export function GET(req: Request) {
         </div>
 
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: "26px", color: "#d6d3d1" }}>
-          <div>joyfulcard.app</div>
+          <div>invitifycard.com</div>
           <div>Tap to open</div>
         </div>
       </div>

@@ -58,7 +58,7 @@ export async function submitRsvp(input: {
       }.${meal ? ` Meal: ${meal}.` : ""}${companions ? ` With: ${companions}.` : ""}${phone ? ` Phone: ${phone}.` : ""}${message ? ` They wrote: "${message}"` : ""}`,
       buttonLabel: "See all RSVPs",
       buttonUrl: `${SITE_URL}/dashboard/cards/${card.id}`,
-      footnote: "You're receiving this because you turned on RSVPs for a card on JoyfulCard.",
+      footnote: "You're receiving this because you turned on RSVPs for a card on Invitify.",
     });
     await sendEmail({ to: hostEmail, subject: `📩 New RSVP from ${name}`, html }).catch(() => {});
   }

@@ -8,7 +8,7 @@ const globalForPrisma = globalThis as unknown as {
   prisma: PrismaClient | undefined;
 };
 
-const url = new URL(process.env.DATABASE_URL || "mysql://root:@localhost:3306/joyfulcard");
+const url = new URL(process.env.DATABASE_URL || "mysql://root:@localhost:3306/invitify");
 
 const adapter = new PrismaMariaDb({
   host: url.hostname,

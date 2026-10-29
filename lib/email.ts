@@ -3,7 +3,7 @@ import "server-only";
 import { Resend } from "resend";
 
 const apiKey = process.env.RESEND_API_KEY;
-const from = process.env.EMAIL_FROM || "JoyfulCard <onboarding@resend.dev>";
+const from = process.env.EMAIL_FROM || "Invitify <onboarding@resend.dev>";
 const resend = apiKey ? new Resend(apiKey) : null;
 
 export async function sendEmail({
@@ -28,7 +28,7 @@ export async function sendEmail({
       .replace(/\s+/g, " ")
       .trim();
     console.log(
-      `\n[JoyfulCard email — RESEND_API_KEY not set]\nTo: ${to}\nSubject: ${subject}\n${text.slice(0, 600)}\n`,
+      `\n[Invitify email — RESEND_API_KEY not set]\nTo: ${to}\nSubject: ${subject}\n${text.slice(0, 600)}\n`,
     );
     return { ok: false };
   }
@@ -43,12 +43,12 @@ export async function sendEmail({
       ...(headers ? { headers } : {}),
     });
     if (error) {
-      console.error("[JoyfulCard] Resend error:", error);
+      console.error("[Invitify] Resend error:", error);
       return { ok: false };
     }
     return { ok: true };
   } catch (e) {
-    console.error("[JoyfulCard] Email send failed:", e);
+    console.error("[Invitify] Email send failed:", e);
     return { ok: false };
   }
 }
@@ -74,7 +74,7 @@ export function renderActionEmail({
       <tr><td align="center">
         <table role="presentation" width="480" cellpadding="0" cellspacing="0" style="width:480px;max-width:100%;background:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #e4e4e7;">
           <tr><td style="padding:28px 32px 8px;">
-            <div style="font-size:18px;font-weight:700;color:#0a0a0a;">JoyfulCard</div>
+            <div style="font-size:18px;font-weight:700;color:#0a0a0a;">Invitify</div>
           </td></tr>
           <tr><td style="padding:8px 32px 0;">
             <h1 style="margin:0 0 12px;font-size:20px;line-height:1.3;color:#0a0a0a;">${heading}</h1>
@@ -84,10 +84,10 @@ export function renderActionEmail({
           </td></tr>
           <tr><td style="padding:24px 32px 28px;">
             <hr style="border:none;border-top:1px solid #e4e4e7;margin:0 0 16px;"/>
-            <p style="margin:0;font-size:12px;line-height:1.6;color:#a1a1aa;">${footnote ?? "You received this email because someone used it to sign in to JoyfulCard. If it wasn't you, you can safely ignore it."}</p>
+            <p style="margin:0;font-size:12px;line-height:1.6;color:#a1a1aa;">${footnote ?? "You received this email because someone used it to sign in to Invitify. If it wasn't you, you can safely ignore it."}</p>
           </td></tr>
         </table>
-        <p style="margin:16px 0 0;font-size:11px;color:#a1a1aa;">© JoyfulCard</p>
+        <p style="margin:16px 0 0;font-size:11px;color:#a1a1aa;">© Invitify</p>
       </td></tr>
     </table>
   </body>
@@ -133,7 +133,7 @@ export function renderMarketingEmail({
       <tr><td align="center">
         <table role="presentation" width="480" cellpadding="0" cellspacing="0" style="width:480px;max-width:100%;background:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #e4e4e7;">
           <tr><td style="padding:28px 32px 8px;">
-            <div style="font-size:18px;font-weight:700;color:#0a0a0a;">JoyfulCard</div>
+            <div style="font-size:18px;font-weight:700;color:#0a0a0a;">Invitify</div>
           </td></tr>
           <tr><td style="padding:8px 32px 0;">
             <h1 style="margin:0 0 12px;font-size:20px;line-height:1.3;color:#0a0a0a;">${heading}</h1>
@@ -144,10 +144,10 @@ export function renderMarketingEmail({
           </td></tr>
           <tr><td style="padding:24px 32px 28px;">
             <hr style="border:none;border-top:1px solid #e4e4e7;margin:0 0 16px;"/>
-            <p style="margin:0;font-size:12px;line-height:1.6;color:#a1a1aa;">You're receiving JoyfulCard updates because you have an account. <a href="${unsubscribeUrl}" style="color:#71717a;">Unsubscribe</a> anytime.</p>
+            <p style="margin:0;font-size:12px;line-height:1.6;color:#a1a1aa;">You're receiving Invitify updates because you have an account. <a href="${unsubscribeUrl}" style="color:#71717a;">Unsubscribe</a> anytime.</p>
           </td></tr>
         </table>
-        <p style="margin:16px 0 0;font-size:11px;color:#a1a1aa;">© JoyfulCard</p>
+        <p style="margin:16px 0 0;font-size:11px;color:#a1a1aa;">© Invitify</p>
       </td></tr>
     </table>
   </body>

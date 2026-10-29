@@ -4,7 +4,7 @@ import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
-  description: "The terms that govern your use of JoyfulCard.",
+  description: "The terms that govern your use of Invitify.",
   alternates: { canonical: "/terms" },
 };
 
@@ -17,7 +17,7 @@ export default function TermsPage() {
       <p className="mt-2 text-sm text-muted-foreground">Last updated: October 22, 2026</p>
 
       <p className="mt-6">
-        These Terms govern your use of {siteConfig.name} at <a href={siteConfig.url}>joyfulcard.app</a> — the free invitation
+        These Terms govern your use of {siteConfig.name} at <a href={siteConfig.url}>invitifycard.com</a> — the free invitation
         and card maker, accounts, and paid Premium. By using {siteConfig.name} you agree to them. If you do not
         agree, please do not use the service.
       </p>

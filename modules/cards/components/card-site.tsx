@@ -176,7 +176,7 @@ export function CardSite({ card, code }: { card: CardData; code?: string }) {
                 (light ? "bg-black/30 text-white hover:bg-black/45" : "bg-black/80 text-white hover:bg-black")
               }
             >
-              <SparklesIcon className="size-3.5" /> Made with JoyfulCard — create your own
+              <SparklesIcon className="size-3.5" /> Made with Invitify — create your own
             </Link>
           )}
         </footer>
@@ -193,7 +193,7 @@ export function ScrollCue({ accent, ink = "light", raised = true }: { accent: st
       href="#invitation"
       aria-label="Scroll to the invitation"
       className={
-        // Sits just above the "Made with JoyfulCard" pill when there is one, otherwise at
+        // Sits just above the "Made with Invitify" pill when there is one, otherwise at
         // the very bottom: a long message pushes the card text down, and the cue
         // was landing on top of the sign-off line.
         "absolute left-1/2 z-30 flex -translate-x-1/2 flex-col items-center gap-1 text-[11px] font-medium uppercase tracking-[0.25em] " +

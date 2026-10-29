@@ -1,4 +1,4 @@
-// JoyfulCard — Prisma schema (MySQL).
+// Invitify — Prisma schema (MySQL).
 //
 // Better Auth core models + the invitation product. Phase 1 carries over the
 // card tables from OhoTool one-to-one so the share links, RSVP and open

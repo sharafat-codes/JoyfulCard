@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 import { siteConfig } from "@/lib/site";
 
 /**
- * JoyfulCard brand mark — an envelope flap with a heart, drawn inline so it is
+ * Invitify brand mark — an envelope flap with a heart, drawn inline so it is
  * crisp at every size and needs no asset. Colors come from lib/site.ts.
  */
 export function LogoMark({ className }: { className?: string }) {

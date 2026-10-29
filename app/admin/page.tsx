@@ -96,7 +96,7 @@ export default async function AdminOverviewPage() {
     <div className="mx-auto w-full max-w-7xl">
       <div className="mb-6">
         <h1 className="font-heading text-2xl font-semibold tracking-tight">Overview</h1>
-        <p className="mt-1 text-sm text-muted-foreground">How JoyfulCard is doing, at a glance.</p>
+        <p className="mt-1 text-sm text-muted-foreground">How Invitify is doing, at a glance.</p>
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

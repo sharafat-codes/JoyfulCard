@@ -4,7 +4,7 @@ import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "What JoyfulCard stores about you and your guests, and why.",
+  description: "What Invitify stores about you and your guests, and why.",
   alternates: { canonical: "/privacy" },
 };
 
@@ -18,7 +18,7 @@ export default function PrivacyPage() {
 
       <p className="mt-6">
         This policy explains what {siteConfig.name} (&quot;we&quot;, &quot;us&quot;) stores when you make an invitation
-        at <a href={siteConfig.url}>joyfulcard.app</a>, what we store about the guests who open it, and what we do with
+        at <a href={siteConfig.url}>invitifycard.com</a>, what we store about the guests who open it, and what we do with
         it. It is written to be read, so it is short.
       </p>
 

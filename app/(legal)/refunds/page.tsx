@@ -4,7 +4,7 @@ import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Refund Policy",
-  description: "Refunds for JoyfulCard Premium.",
+  description: "Refunds for Invitify Premium.",
   alternates: { canonical: "/refunds" },
 };
 

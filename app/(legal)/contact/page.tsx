@@ -24,13 +24,13 @@ export default function ContactPage() {
 
       <h2>Quick answers</h2>
       <h3>Is it free?</h3>
-      <p>Yes. Make and share a card for free, with a small JoyfulCard credit on it. Premium adds every design, the invitation website, downloads and the full RSVP guest list — one payment per event, nothing renews.</p>
+      <p>Yes. Make and share a card for free, with a small Invitify credit on it. Premium adds every design, the invitation website, downloads and the full RSVP guest list — one payment per event, nothing renews.</p>
       <h3>Do my guests need an app?</h3>
       <p>No. They tap the link on WhatsApp and the invitation opens in their browser, with music and motion.</p>
       <h3>Can I get a custom design?</h3>
       <p>Often, yes. Several designs exist because someone asked. Send a picture of what you have in mind.</p>
       <h3>How soon will I hear back?</h3>
-      <p>JoyfulCard is run by one person, so replies can take a few hours — but every message is read.</p>
+      <p>Invitify is run by one person, so replies can take a few hours — but every message is read.</p>
     </article>
   );
 }

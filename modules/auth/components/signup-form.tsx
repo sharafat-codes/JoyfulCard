@@ -53,7 +53,7 @@ export function SignupForm({ googleEnabled = false }: { googleEnabled?: boolean 
       return;
     }
 
-    toast.success("Account created. Welcome to JoyfulCard!");
+    toast.success("Account created. Welcome to Invitify!");
     router.push(redirectTo);
     router.refresh();
   }
@@ -62,7 +62,7 @@ export function SignupForm({ googleEnabled = false }: { googleEnabled?: boolean 
     <Card>
       <CardHeader>
         <CardTitle as="h1" className="text-lg">Create your account</CardTitle>
-        <CardDescription>Start using JoyfulCard for free.</CardDescription>
+        <CardDescription>Start using Invitify for free.</CardDescription>
       </CardHeader>
       <CardContent>
         <SocialAuth enabled={googleEnabled} redirectTo={redirectTo} />

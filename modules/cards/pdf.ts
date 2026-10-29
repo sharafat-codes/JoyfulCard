@@ -30,8 +30,8 @@ export async function exportCardPdf(data: CardData): Promise<Blob> {
 
   const pdf = await PDFDocument.create();
   pdf.setTitle(`${data.to || "Card"} — invitation`);
-  pdf.setProducer("JoyfulCard");
-  pdf.setCreator("JoyfulCard");
+  pdf.setProducer("Invitify");
+  pdf.setCreator("Invitify");
 
   const pageW = (TRIM_W_IN + 2 * BLEED_IN) * PT;
   const pageH = (TRIM_H_IN + 2 * BLEED_IN) * PT;

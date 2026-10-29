@@ -279,7 +279,7 @@ export type CardData = {
   effect?: CardEffect;
   /** Pro: custom colors that override the theme. */
   custom?: { bg1: string; bg2: string; accent: string };
-  /** Pro: hide the "Made with JoyfulCard" watermark on the shared card. */
+  /** Pro: hide the "Made with Invitify" watermark on the shared card. */
   noWatermark?: boolean;
   /** Language of the fixed words a design prints (see modules/cards/i18n.ts). */
   lang?: "en" | "ur" | "ar" | "hi" | "ru" | "uz";
