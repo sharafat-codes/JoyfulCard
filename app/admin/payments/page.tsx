@@ -45,7 +45,7 @@ export default async function AdminPaymentsPage() {
                   <div className="text-xs text-muted-foreground">{p.user.email}</div>
                 </td>
                 <td className="whitespace-nowrap px-4 py-2.5 font-medium tabular-nums">{money(p.amount, p.currency)}</td>
-                <td className="px-4 py-2.5">{p.provider}</td>
+                <td className="px-4 py-2.5 capitalize">{p.provider}</td>
                 <td className="px-4 py-2.5">{p.status}</td>
                 <td className="whitespace-nowrap px-4 py-2.5 text-muted-foreground">{p.user.proUntil ? p.user.proUntil.toISOString().slice(0, 10) : "—"}</td>
                 <td className="max-w-[12rem] truncate px-4 py-2.5 font-mono text-xs text-muted-foreground" title={p.reference}>{p.reference}</td>

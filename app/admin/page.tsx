@@ -162,7 +162,7 @@ export default async function AdminOverviewPage() {
                       <span className="flex min-w-0 items-center gap-2">
                         <CreditCardIcon className="size-4 shrink-0 text-muted-foreground" />
                         <span className="truncate">{p.user.name || p.user.email}</span>
-                        <span className="text-xs text-muted-foreground">{p.provider}</span>
+                        <span className="text-xs capitalize text-muted-foreground">{p.provider}</span>
                       </span>
                       <span className="flex shrink-0 items-center gap-3">
                         <span className="font-medium tabular-nums">{money(p.amount, p.currency)}</span>

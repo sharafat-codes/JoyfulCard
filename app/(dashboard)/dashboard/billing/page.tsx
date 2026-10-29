@@ -72,7 +72,7 @@ export default async function BillingPage({ searchParams }: { searchParams: Prom
             <ul className="divide-y divide-border text-sm">
               {payments.map((p) => (
                 <li key={p.id} className="flex items-center justify-between py-2">
-                  <span className="text-muted-foreground">{p.createdAt.toISOString().slice(0, 10)} · {p.provider}</span>
+                  <span className="text-muted-foreground">{p.createdAt.toISOString().slice(0, 10)} · <span className="capitalize">{p.provider}</span></span>
                   <span className="font-medium tabular-nums">{p.currency} {(p.amount / 100).toFixed(2)}</span>
                 </li>
               ))}

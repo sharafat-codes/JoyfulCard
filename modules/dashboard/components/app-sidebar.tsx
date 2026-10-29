@@ -36,7 +36,7 @@ export function AppSidebar({ plan = "FREE" }: { plan?: string }) {
               variant="secondary"
               className={cn(plan !== "FREE" && "border-primary/30 bg-primary/10 text-primary")}
             >
-              {plan}
+              {plan === "PRO" ? "Premium" : "Free"}
             </Badge>
           </div>
           <p className={cn("mt-1 text-xs", plan === "FREE" ? "text-primary" : "text-muted-foreground")}>
