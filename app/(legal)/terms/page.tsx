@@ -66,7 +66,7 @@ export default function TermsPage() {
       <ul>
         <li>The free tier lets you make and share a card with a small {siteConfig.name} credit on it.</li>
         <li>
-          <strong>Premium</strong> is a one-time purchase for one event. It unlocks every design, the invitation website,
+          <strong>Premium</strong> is a one-time purchase for your event, with no limit on how many invitations you make. It unlocks every design, the invitation website,
           downloads and the full RSVP guest list, with editing and downloads open for the number of days shown at
           checkout (long enough to cover an event). Nothing renews automatically.
         </li>

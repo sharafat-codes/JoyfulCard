@@ -38,7 +38,7 @@ export function BillingActions({
   return (
     <div className="flex flex-col items-start gap-1.5">
       <PaddleUpgradeButton userId={userId} email={email} pass variant={pro ? "outline" : "default"}>
-        {onPass ? `Add another event — ${PASS_DAYS} more days${label}` : `Get Premium for one event${label}`}
+        {onPass ? `Add another event — ${PASS_DAYS} more days${label}` : `Get Premium${label}`}
       </PaddleUpgradeButton>
       {onPass && <p className="text-xs text-muted-foreground">Added on top of the time you have left.</p>}
     </div>

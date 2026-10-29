@@ -23,7 +23,7 @@ export default function RefundsPage() {
 
       <h2>What you are buying</h2>
       <p>
-        Premium is a <strong>one-time payment for one event</strong>. Editing and downloads stay open for the number of
+        Premium is a <strong>one-time payment for your event</strong>, with unlimited invitations. Editing and downloads stay open for the number of
         days shown at checkout; the invitations you make keep working afterwards. It does not renew and you will not be
         charged again unless you buy Premium for another event.
       </p>

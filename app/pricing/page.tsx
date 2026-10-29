@@ -18,6 +18,7 @@ export const metadata: Metadata = {
 
 const FREE = ["Free designs for every occasion", "Photo, music and effects", "Share as one link", "Event details and map"];
 const PREMIUM = [
+  "Unlimited invitations — Mehndi, Nikah, Walima, all of them",
   "Every premium design",
   "Invitation website — countdown, schedule, gallery, your own music",
   "RSVP guest list with CSV export — yours to keep",
@@ -48,10 +49,10 @@ export default function PricingPage() {
             <Button variant="outline" className="mt-6 w-full" render={<Link href="/create" />}>Start free</Button>
           </section>
           <section className="rounded-2xl border-2 border-primary bg-card p-6 shadow-[0_20px_60px_-30px_var(--primary)]">
-            <h2 className="font-heading text-xl font-semibold">Premium for one event</h2>
+            <h2 className="font-heading text-xl font-semibold">Premium for your event</h2>
             <p className="mt-1 text-sm text-muted-foreground">
               {PASS_PRICE ? <><span className="font-heading text-2xl font-semibold text-foreground">{PASS_PRICE}</span> · </> : null}
-              one payment, for the whole event.
+              one payment, as many invitations as you need.
             </p>
             <ul className="mt-5 space-y-2 text-sm">
               {PREMIUM.map((f) => (
