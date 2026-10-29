@@ -38,7 +38,7 @@ export function EmailPreferencesForm({ defaultEnabled }: { defaultEnabled: boole
       <CardHeader>
         <CardTitle>Email preferences</CardTitle>
         <CardDescription>
-          Occasional product updates, new tools, and tips. We&rsquo;ll always send essential account emails like
+          Occasional updates — new designs, features and seasonal cards. We&rsquo;ll always send essential account emails like
           password resets.
         </CardDescription>
       </CardHeader>
@@ -46,7 +46,7 @@ export function EmailPreferencesForm({ defaultEnabled }: { defaultEnabled: boole
         <div className="flex items-center justify-between gap-4">
           <div>
             <div className="text-sm font-medium">Product update emails</div>
-            <div className="text-sm text-muted-foreground">New tools, features, and the occasional tip.</div>
+            <div className="text-sm text-muted-foreground">New designs, features and seasonal cards.</div>
           </div>
           <button
             type="button"
