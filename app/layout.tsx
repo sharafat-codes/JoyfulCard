@@ -65,7 +65,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                 "@id": `${SITE_URL}/#org`,
                 name: siteConfig.name,
                 url: SITE_URL,
-                logo: `${SITE_URL}/icon.svg`,
+                // Google: logo at least 112x112px, in a Google Images format.
+                logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png`, width: 512, height: 512 },
+                description: siteConfig.description,
+                email: "sharafat.codes@gmail.com",
                 founder: { "@type": "Person", name: siteConfig.founder, sameAs: [siteConfig.social.linkedin] },
               },
               { "@type": "WebSite", "@id": `${SITE_URL}/#site`, name: siteConfig.name, url: SITE_URL, publisher: { "@id": `${SITE_URL}/#org` } },

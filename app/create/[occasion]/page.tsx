@@ -83,15 +83,11 @@ export default async function CreateOccasionPage({ params }: { params: Params })
           data={{
             "@context": "https://schema.org",
             "@graph": [
-              {
-                "@type": "WebApplication",
-                name: `${name} — Invitify`,
-                url,
-                applicationCategory: "DesignApplication",
-                operatingSystem: "Web",
-                offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-                publisher: { "@id": `${SITE_URL}/#org` },
-              },
+              // No WebApplication here: Google requires aggregateRating or review
+              // for software-app markup, and we have no genuine ones yet. Add it
+              // back with real reviews, never invented ones.
+              // FAQPage no longer earns a Google rich result (removed May 2026)
+              // but stays valid schema that Bing and AI assistants read.
               {
                 "@type": "FAQPage",
                 mainEntity: content.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
