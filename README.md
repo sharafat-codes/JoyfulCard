@@ -16,4 +16,4 @@ npm run dev
 - Build command: `npm run build` · Start: `npm start`
 - Set every variable from `.env.example`; `APP_ENV=production`, `BETTER_AUTH_URL=https://invitifycard.com`.
 - Point `UPLOAD_DIR` at a folder outside the deploy directory.
-- After each schema change: `npx prisma migrate deploy`.
+- Migrations apply automatically during `npm run build` when `DATABASE_URL` is set (scripts/migrate-on-build.mjs).
