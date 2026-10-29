@@ -4,11 +4,13 @@ import { SiteHeader } from "@/modules/marketing/components/site-header";
 import { SiteFooter } from "@/modules/marketing/components/site-footer";
 import { DesignGallery } from "@/modules/marketing/components/design-gallery";
 import { DESIGNS } from "@/modules/marketing/designs";
+import { ogImageUrl } from "@/lib/og";
 
 export const metadata: Metadata = {
   title: "Invitation designs",
   description: `${DESIGNS.length} animated invitation designs — classic, modern, luxury, cultural and playful — for weddings, engagements, birthdays and more. Previews play live.`,
   alternates: { canonical: "/designs" },
+  openGraph: { images: [{ url: ogImageUrl({ eyebrow: "Designs", title: "Animated invitation designs", subtitle: "Classic, modern, luxury, cultural and playful — every preview plays live." }), width: 1200, height: 630 }] },
 };
 
 export default function DesignsPage() {

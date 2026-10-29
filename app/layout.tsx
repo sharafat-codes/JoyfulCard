@@ -7,6 +7,10 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { ImpersonationBanner } from "@/components/impersonation-banner";
 import { siteConfig, SITE_URL } from "@/lib/site";
+import { ogImageUrl } from "@/lib/og";
+import { JsonLd } from "@/components/json-ld";
+
+const defaultOg = ogImageUrl({ eyebrow: "Invitations & cards", title: "Invitations your guests will open twice", subtitle: siteConfig.tagline });
 
 // Body — legible on small screens, where invitations are opened.
 const inter = Inter({ variable: "--font-inter", subsets: ["latin", "latin-ext", "cyrillic"] });
@@ -30,11 +34,13 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     title: `${siteConfig.name} — Animated Invitations & Cards`,
     description: siteConfig.description,
+    images: [{ url: defaultOg, width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
     title: `${siteConfig.name} — Animated Invitations & Cards`,
     description: siteConfig.description,
+    images: [defaultOg],
   },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
 };
@@ -50,6 +56,22 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Script id="auth-hint" strategy="beforeInteractive">
           {`try{var v=localStorage.getItem('oho-auth');var a=!!(v&&JSON.parse(v).authed);document.documentElement.setAttribute('data-authed',a?'1':'0');}catch(e){}`}
         </Script>
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@graph": [
+              {
+                "@type": "Organization",
+                "@id": `${SITE_URL}/#org`,
+                name: siteConfig.name,
+                url: SITE_URL,
+                logo: `${SITE_URL}/icon.svg`,
+                founder: { "@type": "Person", name: siteConfig.founder, sameAs: [siteConfig.social.linkedin] },
+              },
+              { "@type": "WebSite", "@id": `${SITE_URL}/#site`, name: siteConfig.name, url: SITE_URL, publisher: { "@id": `${SITE_URL}/#org` } },
+            ],
+          }}
+        />
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
           {children}
           <Toaster />

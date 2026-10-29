@@ -7,6 +7,9 @@ import { SiteHeader } from "@/modules/marketing/components/site-header";
 import { SiteFooter } from "@/modules/marketing/components/site-footer";
 import { FEATURED_OCCASIONS } from "@/modules/marketing/occasions";
 import { ogImageUrl } from "@/lib/og";
+import { SITE_URL } from "@/lib/site";
+import { JsonLd } from "@/components/json-ld";
+import { OCCASION_CONTENT } from "@/modules/marketing/occasion-content";
 
 type Params = Promise<{ occasion: string }>;
 
@@ -41,6 +44,9 @@ export default async function CreateOccasionPage({ params }: { params: Params })
   if (!o) notFound();
   const occ = OCCASIONS[o.id as Occasion];
   const event = isEventOccasion(o.id);
+  const content = OCCASION_CONTENT[o.id as Occasion];
+  const name = `${o.title} ${event ? "Invitation" : "Card"} Maker`;
+  const url = `${SITE_URL}/create/${o.id}`;
 
   return (
     <>
@@ -56,6 +62,51 @@ export default async function CreateOccasionPage({ params }: { params: Params })
           </p>
         </div>
         <CardEditor occasion={o.id} />
+
+        <section className="mx-auto mt-16 max-w-3xl">
+          <h2 className="font-heading text-2xl font-semibold tracking-tight">{content.heading}</h2>
+          {content.body.map((p, i) => (
+            <p key={i} className="mt-4 leading-relaxed text-muted-foreground">{p}</p>
+          ))}
+          <h2 className="mt-12 font-heading text-xl font-semibold tracking-tight">Frequently asked questions</h2>
+          <div className="mt-4 flex flex-col gap-3">
+            {content.faqs.map((f) => (
+              <details key={f.q} className="group rounded-xl border border-border bg-card p-4">
+                <summary className="cursor-pointer font-medium marker:content-none">{f.q}</summary>
+                <p className="mt-2 text-sm text-muted-foreground">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@graph": [
+              {
+                "@type": "WebApplication",
+                name: `${name} — Invitify`,
+                url,
+                applicationCategory: "DesignApplication",
+                operatingSystem: "Web",
+                offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+                publisher: { "@id": `${SITE_URL}/#org` },
+              },
+              {
+                "@type": "FAQPage",
+                mainEntity: content.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+              },
+              {
+                "@type": "BreadcrumbList",
+                itemListElement: [
+                  { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+                  { "@type": "ListItem", position: 2, name: "Create", item: `${SITE_URL}/create` },
+                  { "@type": "ListItem", position: 3, name, item: url },
+                ],
+              },
+            ],
+          }}
+        />
       </main>
       <SiteFooter />
     </>

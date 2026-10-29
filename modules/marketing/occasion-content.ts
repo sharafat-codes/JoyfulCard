@@ -1,0 +1,148 @@
+import type { Occasion } from "@/modules/cards/types";
+
+/**
+ * The written half of each maker page: what this kind of card is for, how
+ * people actually use it, and the questions they ask. Each is written for its
+ * occasion — no shared template with words swapped — because a page that is
+ * only an editor and one sentence reads as thin to search engines and to the
+ * people who land on it.
+ *
+ * Keep the facts in step with the product: design counts come from OCCASIONS
+ * in modules/cards/types.ts, the tunes from MUSIC_LABEL in modules/cards/music.ts.
+ */
+export type OccasionContent = {
+  heading: string;
+  body: string[];
+  faqs: { q: string; a: string }[];
+};
+
+export const OCCASION_CONTENT: Record<Occasion, OccasionContent> = {
+  wedding: {
+    heading: "A wedding invitation your guests open on their phone",
+    body: [
+      "Most wedding invitations today arrive on WhatsApp, and a photographed card loses everything that made it beautiful. An animated invitation is made for that screen: it opens full-screen with motion and the Bridal Chorus, shows the couple's names and your message, and carries the date, venue and a map link inside it. Guests can add the event to their calendar in one tap and reply directly on the invitation.",
+      "There are sixteen wedding designs, from soft pastels and botanicals to Nikah, Shaadi and Mehndi designs and Uzbek suzani embroidery. Three are free. With Premium the invitation becomes a full website — a countdown, the schedule for every function, a photo gallery, your own music and the guest list — all behind the same link.",
+    ],
+    faqs: [
+      { q: "Can I include Mehndi, Nikah and Walima in one invitation?", a: "Yes. With Premium, the invitation website has a schedule where each function gets its own date, time, venue and note, so one link covers every event." },
+      { q: "How do guests RSVP?", a: "Turn on RSVPs and save the invitation. Guests reply on the invitation itself with their name, whether they are coming, how many people they are bringing and, if you ask, their meal choice. Replies appear in your dashboard and are emailed to you." },
+      { q: "Can the invitation be in Urdu or Arabic?", a: "Yes. Write the names and message in any language; Urdu, Arabic and Persian lay out right-to-left automatically, and you can set the card's heading to Urdu, Arabic, Hindi, Russian or Uzbek." },
+    ],
+  },
+  engagement: {
+    heading: "Announce the engagement with a card that opens like a gift",
+    body: [
+      "An engagement card does one of two jobs: sharing the news, or inviting people to celebrate it. Both work here. Write the announcement, add a photo of the two of you, and choose a design; the card opens with the names, your words and falling hearts or confetti. If there is a party or a ring ceremony, add the date, time and venue and the card grows an event panel with a calendar button and a map.",
+      "Engagement shares the sixteen wedding designs, so the invitation you send for the engagement can match the one you later send for the wedding. RSVPs work the same way, and the full guest list with export is part of Premium.",
+    ],
+    faqs: [
+      { q: "Can I use the same design later for the wedding?", a: "Yes. Engagement, wedding and save-the-date share the same designs, so your invitations can match across every event." },
+      { q: "Do I need an account?", a: "No. You can make and share a card without signing up. An account is needed to save it, collect RSVPs and see when it was opened." },
+    ],
+  },
+  "save-the-date": {
+    heading: "Save the date, months before the invitation",
+    body: [
+      "A save-the-date goes out early — often months ahead — so guests can book travel and hold the day. It needs to be short: your names, the date, the city, and a way to put it straight into a calendar. This card does exactly that, with an optional countdown so the date stays in mind.",
+      "Because save-the-date uses the same sixteen designs as the wedding, the later invitation can look like a continuation of this one rather than a new card. You can also turn on RSVPs if you want an early idea of who plans to come.",
+    ],
+    faqs: [
+      { q: "How early should a save-the-date go out?", a: "Commonly six to eight months before the wedding, and earlier for a destination wedding or when many guests travel from abroad." },
+      { q: "Can guests add it to their calendar?", a: "Yes. Add the date and time and the card shows an Add to calendar button; with a venue or address it also shows a map link." },
+    ],
+  },
+  birthday: {
+    heading: "A birthday card or party invitation that moves",
+    body: [
+      "A birthday card here is a link rather than a picture: it opens with balloons, confetti or stars, the birthday person's photo in a frame, your message, and Happy Birthday playing once they tap. It is quick to make and arrives instantly wherever they already chat.",
+      "If you are throwing a party, add the date, time and place and the same card becomes an invitation, with RSVPs so you know how many to cater for. There are eight birthday designs — three free, from classic balloons to a candle to blow out and a retro poster.",
+    ],
+    faqs: [
+      { q: "Can I add a photo?", a: "Yes. The photo is resized in your browser and appears in a frame on the card." },
+      { q: "Is it a card or an invitation?", a: "Either. Without event details it is a birthday card; add a date and venue and it becomes a party invitation with RSVPs." },
+    ],
+  },
+  "baby-shower": {
+    heading: "Baby shower invitations, soft and simple",
+    body: [
+      "A baby shower invitation is usually sent by a friend or relative to a small circle, and what guests need is clear: when, where, who it is for, and whether to RSVP. The designs here are gentle and playful, and the card plays Twinkle, Twinkle, Little Star when it opens.",
+      "All five baby shower designs are free. Add the event details for a calendar button and map, and turn on RSVPs to see the headcount; Premium adds the full guest list, the invitation website and downloads.",
+    ],
+    faqs: [
+      { q: "Are the baby shower designs free?", a: "Yes — all five baby shower designs are free to use and share." },
+      { q: "Can I collect RSVPs?", a: "Yes. Save the invitation with RSVPs on and guests reply on the card; you see the count in your dashboard." },
+    ],
+  },
+  anniversary: {
+    heading: "An anniversary card made for two",
+    body: [
+      "Anniversary cards tend to be private and personal: one message, for one person, about years together. The designs lean dark and elegant, with floating hearts and Canon in D, and a photo of the two of you if you add one.",
+      "If you are marking the date with a dinner or a party for family, add the date and venue and the card becomes an invitation. There are twelve anniversary designs, three free.",
+    ],
+    faqs: [
+      { q: "Can I send it privately?", a: "Yes. The card is a link only you share; it is not listed anywhere and search engines do not index it." },
+      { q: "Can it invite people to an anniversary party?", a: "Yes. Add the date, time and venue and guests get a details panel with a calendar button and map, plus RSVPs if you turn them on." },
+    ],
+  },
+  graduation: {
+    heading: "Graduation cards and party invitations",
+    body: [
+      "Graduation is two moments: congratulating the graduate, and inviting people to celebrate. This card does both. Write a message for the graduate with their photo, or add a date and venue to invite family and friends to the party, with Pomp and Circumstance playing as it opens.",
+      "There are seven graduation designs, two free. A Premium download turns the card into an image or a short video for social media.",
+    ],
+    faqs: [
+      { q: "Can I send it to someone abroad?", a: "Yes. It is a link, so it arrives instantly anywhere and opens in any phone browser without an app." },
+    ],
+  },
+  valentine: {
+    heading: "A Valentine's card that is more than a picture",
+    body: [
+      "A Valentine's card works best when it is personal: their name, your words, and something that feels made rather than forwarded. This one opens with floating hearts and Canon in D, and can carry a photo of the two of you.",
+      "There are nine designs, three free. The card is shared as a private link, so it reaches only the person you send it to.",
+    ],
+    faqs: [
+      { q: "Will they see who sent it?", a: "Only if you add your name in the From field. You can leave it blank." },
+    ],
+  },
+  eid: {
+    heading: "Eid Mubarak cards for family and friends",
+    body: [
+      "On Eid morning, greetings go out to dozens of people at once, mostly on WhatsApp. An animated Eid card stands out from the forwarded images: it opens with lanterns, a crescent moon and twinkling stars, with your message and the name of the person you are greeting, and a gentle celebration chime rather than borrowed religious music.",
+      "The wording suits both Eid al-Fitr and Eid al-Adha, and you can change it. Write in Urdu or Arabic if you like — the text lays out right-to-left on its own — and set the heading to Eid Mubarak in Urdu, Arabic or Uzbek. There are six designs, two free.",
+    ],
+    faqs: [
+      { q: "Does it work for Eid al-Adha too?", a: "Yes. The default message is a general Eid Mubarak; edit it to mention either Eid." },
+      { q: "Can I write the greeting in Urdu?", a: "Yes. Urdu, Arabic and Persian text lays out right-to-left automatically, and the card's heading can be set to Urdu." },
+    ],
+  },
+  diwali: {
+    heading: "Happy Diwali cards with diyas that flicker",
+    body: [
+      "A Diwali card should feel warm: marigold, light, and good wishes for the year ahead. This one opens with flickering diyas, hanging lanterns and drifting sparkles, with your message and a short celebration chime.",
+      "Write the greeting in English or Hindi — the heading can be set to Hindi too. There are six designs, two free, and a Premium download gives you an image or video for WhatsApp status.",
+    ],
+    faqs: [
+      { q: "Can I make it in Hindi?", a: "Yes. Write the message in Hindi and set the card language to Hindi so the heading matches." },
+    ],
+  },
+  christmas: {
+    heading: "Christmas cards that arrive instantly",
+    body: [
+      "A Christmas card here is a link that opens full-screen with falling snow, baubles and Deck the Halls, so it costs nothing to send however long your list is. Add a photo, write your message, and share it on WhatsApp, by email or anywhere else.",
+      "There are four designs, two free, and a Premium download turns the card into an image or a short video you can post or print.",
+    ],
+    faqs: [
+      { q: "Can I add a photo?", a: "Yes. Add a family photo and it appears framed on the card; it is resized in your browser before it is used." },
+    ],
+  },
+  newyear: {
+    heading: "New Year cards with fireworks",
+    body: [
+      "At midnight everyone is messaging at once. A New Year card that opens with fireworks against a midnight sky, your wishes and Auld Lang Syne gets noticed among the forwarded images.",
+      "There are four designs, two free. Write your wishes in any language, and add a photo if you like.",
+    ],
+    faqs: [
+      { q: "Can I schedule it to send at midnight?", a: "Not automatically — but the card is ready the moment you share the link, so you can send it on the stroke of midnight yourself." },
+    ],
+  },
+};

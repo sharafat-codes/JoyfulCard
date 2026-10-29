@@ -7,11 +7,13 @@ import { SiteFooter } from "@/modules/marketing/components/site-footer";
 import { Button } from "@/components/ui/button";
 import { PremiumCta } from "@/modules/billing/components/premium-cta";
 import { PASS_DAYS, PASS_PRICE } from "@/lib/pro-pass";
+import { ogImageUrl } from "@/lib/og";
 
 export const metadata: Metadata = {
   title: "Premium",
   description: "Free designs for every occasion. Premium unlocks every design, the invitation website, video download, no watermark and RSVP guest lists.",
   alternates: { canonical: "/pricing" },
+  openGraph: { images: [{ url: ogImageUrl({ eyebrow: "Premium", title: "Pay for the event, not every month", subtitle: "Every design, the invitation website, downloads and the RSVP guest list." }), width: 1200, height: 630 }] },
 };
 
 const FREE = ["Free designs for every occasion", "Photo, music and effects", "Share as one link", "Event details and map"];
