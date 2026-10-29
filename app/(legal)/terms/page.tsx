@@ -14,12 +14,18 @@ export default function TermsPage() {
   return (
     <article>
       <h1 className="font-heading text-3xl font-semibold tracking-tight">Terms of Service</h1>
-      <p className="mt-2 text-sm text-muted-foreground">Last updated: October 22, 2026</p>
+      <p className="mt-2 text-sm text-muted-foreground">Last updated: October 29, 2026</p>
 
       <p className="mt-6">
         These Terms govern your use of {siteConfig.name} at <a href={siteConfig.url}>invitifycard.com</a> — the free invitation
         and card maker, accounts, and paid Premium. By using {siteConfig.name} you agree to them. If you do not
         agree, please do not use the service.
+      </p>
+
+      <h2>Who we are</h2>
+      <p>
+        {siteConfig.name} is operated by <strong>Sharafat Ali</strong>, a sole proprietor based in Pakistan
+        (&quot;we&quot;, &quot;us&quot;). You can reach us at <a href={`mailto:${CONTACT}`}>{CONTACT}</a>.
       </p>
 
       <h2>Accounts</h2>
@@ -64,7 +70,7 @@ export default function TermsPage() {
           downloads and the full RSVP guest list, with editing and downloads open for the number of days shown at
           checkout (long enough to cover an event). Nothing renews automatically.
         </li>
-        <li>Payments are processed by our payment partner, which appears on your statement and issues the receipt.</li>
+        <li>Our order process is conducted by our online reseller <a href="https://www.paddle.com" target="_blank" rel="noopener">Paddle.com</a>. Paddle.com is the Merchant of Record for all our orders. Paddle provides all customer service inquiries and handles returns.</li>
         <li>
           When that window ends, the invitations you made keep working and their links do not change. Your RSVP guest
           list stays yours. What closes is the Premium side of the editor for new or edited cards.
@@ -96,8 +102,9 @@ export default function TermsPage() {
 
       <h2>Governing law</h2>
       <p>
-        These Terms are governed by the laws of the jurisdiction in which the operator of {siteConfig.name} is
-        established, and disputes are subject to the courts there.
+        These Terms are governed by the laws of Pakistan, and disputes are subject to the courts there. Your
+        purchase itself is also governed by Paddle&apos;s{" "}
+        <a href="https://www.paddle.com/legal/checkout-buyer-terms" target="_blank" rel="noopener">buyer terms</a>.
       </p>
 
       <h2>Changes to these Terms</h2>

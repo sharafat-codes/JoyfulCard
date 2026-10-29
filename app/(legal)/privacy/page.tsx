@@ -14,7 +14,7 @@ export default function PrivacyPage() {
   return (
     <article>
       <h1 className="font-heading text-3xl font-semibold tracking-tight">Privacy Policy</h1>
-      <p className="mt-2 text-sm text-muted-foreground">Last updated: October 22, 2026</p>
+      <p className="mt-2 text-sm text-muted-foreground">Last updated: October 29, 2026</p>
 
       <p className="mt-6">
         This policy explains what {siteConfig.name} (&quot;we&quot;, &quot;us&quot;) stores when you make an invitation
@@ -27,7 +27,7 @@ export default function PrivacyPage() {
         <li><strong>Account</strong> — your name and email address. Passwords are kept only as a one-way hash, never in plain text. If you sign in with Google, we receive your name, email and profile picture from Google.</li>
         <li><strong>Your invitations</strong> — the names, message, design choices, event details and settings of every invitation you save, plus the photos and music you upload for an invitation website.</li>
         <li><strong>Opens</strong> — for each saved invitation we count how many times it has been opened and when it was last opened. We do not record who opened it.</li>
-        <li><strong>Billing</strong> — our payment partner processes your payment and sends us the amount, currency, a transaction reference and what was bought. We never see your full card number.</li>
+        <li><strong>Billing</strong> — payments are handled by Paddle.com, our Merchant of Record, under <a href="https://www.paddle.com/legal/privacy" target="_blank" rel="noopener">Paddle&apos;s privacy policy</a>. Paddle sends us the amount, currency, a transaction reference and what was bought. We never see your card details.</li>
         <li><strong>Email you give us for notifications</strong> — if you ask to be told when a card is opened, we store that email for that purpose. If you also tick the optional box, we may send occasional product updates; every such email has an unsubscribe link.</li>
       </ul>
 
@@ -65,7 +65,7 @@ export default function PrivacyPage() {
       <h2>Service providers</h2>
       <ul>
         <li><strong>Hostinger</strong> — application hosting, database and file storage for uploaded photos and music.</li>
-        <li><strong>Paddle</strong> — payment processing (Merchant of Record), once Premium checkout is live.</li>
+        <li><strong>Paddle.com</strong> — our Merchant of Record: processes payments, issues receipts and handles refunds.</li>
         <li><strong>Resend</strong> — delivery of transactional email.</li>
         <li><strong>Google</strong> — optional Google sign-in.</li>
       </ul>
