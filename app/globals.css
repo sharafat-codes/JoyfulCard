@@ -161,6 +161,10 @@
 :root:not([data-authed]) .auth-only-in,
 [data-authed="0"] .auth-only-in { display: none !important; }
 [data-authed="1"] .auth-only-out { display: none !important; }
+/* Signed in on a phone, the header keeps only Designs and My cards. */
+@media (max-width: 639.98px) {
+  [data-authed="1"] .auth-out-phone { display: none !important; }
+}
 
 /* Navigation feedback (components/nav-pending.tsx). Invisible for the first
    120ms and only then grows, so instant prefetched navigations never flash it.

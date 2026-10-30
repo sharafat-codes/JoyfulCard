@@ -537,7 +537,7 @@ ${await trackedUrl()}`;
   }
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
       {/* Controls */}
       <div className="order-2 flex flex-col gap-8 lg:order-1">
         {/* The one channel back to whoever asked for this: they said they'd
