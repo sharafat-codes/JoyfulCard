@@ -551,8 +551,9 @@ ${await trackedUrl()}`;
             <span className="min-w-0 flex-1">
               <span className="font-semibold">Your invitation can now be a full website.</span>{" "}
               <span className="text-muted-foreground">Schedule, photo gallery, countdown, RSVP and who to call — all behind the same link.</span>
+              <span className="mt-1 block font-medium text-primary group-hover:underline sm:hidden">See how →</span>
             </span>
-            <span className="shrink-0 self-center font-medium text-primary group-hover:underline">See how →</span>
+            <span className="hidden shrink-0 self-center font-medium text-primary group-hover:underline sm:block">See how →</span>
           </a>
         )}
 

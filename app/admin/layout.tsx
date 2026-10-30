@@ -51,16 +51,25 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 flex h-14 items-center gap-2 border-b border-border/60 bg-background/80 px-4 backdrop-blur sm:px-6">
-          <span className="font-heading text-sm font-semibold">Admin</span>
-          <nav className="ml-3 flex gap-3 text-sm text-muted-foreground md:hidden">
-            {links.map((l) => (
-              <Link key={l.href} href={l.href} className="hover:text-foreground">{l.label}</Link>
-            ))}
+        <header className="sticky top-0 z-20 border-b border-border/60 bg-background/80 backdrop-blur">
+          <div className="flex h-14 items-center gap-2 px-4 sm:px-6">
+            <span className="font-heading text-sm font-semibold">Admin</span>
+            <div className="flex-1" />
+            <ThemeToggle />
+            <UserMenu user={{ name: user.name, email: user.email, image: user.image }} isAdmin />
+          </div>
+          {/* Phones have no sidebar: the sections get their own row. */}
+          <nav className="flex gap-1 overflow-x-auto whitespace-nowrap px-2.5 pb-2 text-sm [scrollbar-width:none] md:hidden">
+            {links.map((l) => {
+              const Icon = l.icon;
+              return (
+                <Link key={l.href} href={l.href} className="inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-muted-foreground hover:bg-muted/60 hover:text-foreground">
+                  <Icon className="size-3.5" />
+                  {l.label}
+                </Link>
+              );
+            })}
           </nav>
-          <div className="flex-1" />
-          <ThemeToggle />
-          <UserMenu user={{ name: user.name, email: user.email, image: user.image }} isAdmin />
         </header>
         <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8">{children}</main>
       </div>

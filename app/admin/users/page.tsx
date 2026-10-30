@@ -104,10 +104,10 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: P
       </div>
 
       <div className="mb-4 flex flex-wrap items-center gap-3">
-        <form className="flex gap-2" action="/admin/users">
+        <form className="flex min-w-0 gap-2" action="/admin/users">
           {planFilter && <input type="hidden" name="plan" value={planFilter} />}
           {roleFilter && <input type="hidden" name="role" value={roleFilter} />}
-          <Input name="q" defaultValue={q ?? ""} placeholder="Search by name or email…" className="w-64" />
+          <Input name="q" defaultValue={q ?? ""} placeholder="Search by name or email…" className="min-w-0 flex-1 sm:w-64 sm:flex-none" />
           <Button type="submit" variant="outline"><SearchIcon />Search</Button>
         </form>
         <div className="flex gap-1.5">

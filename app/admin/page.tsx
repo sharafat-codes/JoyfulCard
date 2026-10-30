@@ -114,12 +114,12 @@ export default async function AdminOverviewPage() {
       </div>
 
       <SectionLabel>Last 14 days</SectionLabel>
-      <div className="grid gap-3 lg:grid-cols-2">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-3 lg:grid-cols-2">
         <MiniBarChart title="Signups per day" total={userRows.length} data={perDay(userRows, 14)} />
         <MiniBarChart title="Invitations per day" total={cardRows.length} data={perDay(cardRows, 14)} />
       </div>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-2">
+      <div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-2">
         <div>
           <h2 className="mb-3 font-heading text-lg font-semibold tracking-tight">Recent signups</h2>
           <Card>
@@ -178,7 +178,7 @@ export default async function AdminOverviewPage() {
       </div>
 
       {(byOccasion.length > 0 || topDesigns.length > 0) && (
-        <div className="mt-8 grid gap-6 lg:grid-cols-2">
+        <div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-2">
           <div>
             <h2 className="mb-3 font-heading text-lg font-semibold tracking-tight">Invitations by occasion</h2>
             <Card>
