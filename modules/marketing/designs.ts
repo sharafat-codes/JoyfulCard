@@ -33,6 +33,10 @@ const META: Record<TemplateId, { style: DesignStyle; blurb: string }> = {
   nikah: { style: "cultural", blurb: "Ivory and emerald with a gold mihrab arch that draws itself in." },
   shaadi: { style: "cultural", blurb: "Crimson and gold, marigold garlands — Barat and Walima." },
   suzani: { style: "cultural", blurb: "Uzbek suzani embroidery: rust sun-flowers and indigo vines." },
+  deco: { style: "luxury", blurb: "Midnight velvet and gold geometry — a 1920s ballroom." },
+  glass: { style: "modern", blurb: "Frosted glass over drifting colour — clean and current." },
+  arch: { style: "modern", blurb: "Terracotta arch, sage and pampas — the boho suite." },
+  celestial: { style: "luxury", blurb: "A twinkling night sky, a constellation and gold dust." },
 };
 
 export type Design = {

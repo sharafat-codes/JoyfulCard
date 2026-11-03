@@ -28,6 +28,10 @@ import { CardBlush } from "@/modules/cards/templates/card-blush";
 import { CardNikah } from "@/modules/cards/templates/card-nikah";
 import { CardShaadi } from "@/modules/cards/templates/card-shaadi";
 import { CardSuzani } from "@/modules/cards/templates/card-suzani";
+import { CardDeco } from "@/modules/cards/templates/card-deco";
+import { CardGlass } from "@/modules/cards/templates/card-glass";
+import { CardArch } from "@/modules/cards/templates/card-arch";
+import { CardCelestial } from "@/modules/cards/templates/card-celestial";
 import { playCardMusic } from "@/modules/cards/music";
 
 const TEMPLATES: Record<TemplateId, React.ComponentType<{ data: CardData; fireKey?: number }>> = {
@@ -52,6 +56,10 @@ const TEMPLATES: Record<TemplateId, React.ComponentType<{ data: CardData; fireKe
   nikah: CardNikah,
   shaadi: CardShaadi,
   suzani: CardSuzani,
+  deco: CardDeco,
+  glass: CardGlass,
+  arch: CardArch,
+  celestial: CardCelestial,
 };
 
 /**

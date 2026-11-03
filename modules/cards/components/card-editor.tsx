@@ -106,6 +106,10 @@ const SWATCH: Record<TemplateId, { bg: string; accent: string; serif?: boolean; 
   nikah: { bg: "linear-gradient(170deg,#fffdf7,#ebe1cc)", accent: "#0b5d4b", serif: true },
   shaadi: { bg: "radial-gradient(circle at 50% 40%,#9b1b2e,#3b0710)", accent: "#f1c75b", serif: true, glow: true },
   suzani: { bg: "linear-gradient(170deg,#fbf4e4,#efe3c9)", accent: "#b3362a", serif: true },
+  deco: { bg: "radial-gradient(circle at 50% 20%,#1a2d5c,#04070f)", accent: "#d4b56a", serif: true },
+  glass: { bg: "linear-gradient(135deg,#ffb3a0,#c4b5ff 55%,#9bd7ff)", accent: "#3b3159" },
+  arch: { bg: "radial-gradient(circle at 50% 100%,#c1683f 56%,#f1e6d6 57%)", accent: "#fbf3e6", serif: true },
+  celestial: { bg: "linear-gradient(180deg,#1b2452,#070a1c)", accent: "#e2c177", serif: true, glow: true },
 };
 
 const inputCls =

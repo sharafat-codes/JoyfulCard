@@ -40,6 +40,10 @@ const TEMPLATE_PALETTE: Record<TemplateId, SitePalette> = {
   nikah:        { bg: "linear-gradient(180deg,#fffdf7 0%,#f0e8d6 100%)", accent: "#0b5d4b", ink: "dark" },
   shaadi:       { bg: "linear-gradient(180deg,#7a0f1f 0%,#4a0a14 60%,#2a0509 100%)", accent: "#f1c75b", ink: "light" },
   suzani:       { bg: "linear-gradient(180deg,#fbf4e4 0%,#f1e6cf 100%)", accent: "#b3362a", ink: "dark" },
+  deco:         { bg: "linear-gradient(180deg,#0d1b3a 0%,#08112a 55%,#04070f 100%)", accent: "#d4b56a", ink: "light" },
+  glass:        { bg: "linear-gradient(180deg,#f3f0fa 0%,#ebe4f6 100%)", accent: "#6b5aa3", ink: "dark" },
+  arch:         { bg: "linear-gradient(180deg,#faf4ea 0%,#f1e6d6 100%)", accent: "#c1683f", ink: "dark" },
+  celestial:    { bg: "linear-gradient(180deg,#1b2452 0%,#070a1c 100%)", accent: "#e2c177", ink: "light" },
 };
 
 export function sitePalette(d: CardData): SitePalette {
