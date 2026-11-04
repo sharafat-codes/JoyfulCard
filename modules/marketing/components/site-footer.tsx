@@ -2,10 +2,25 @@ import Link from "next/link";
 
 import { Logo } from "@/components/logo";
 import { siteConfig } from "@/lib/site";
+import { FEATURED_OCCASIONS } from "@/modules/marketing/occasions";
+import { isEventOccasion } from "@/modules/cards/types";
 
 export function SiteFooter() {
   return (
     <footer className="border-t border-border/60">
+      {/* Every page links to every occasion page: it's how the deep pages get crawled. */}
+      <nav aria-label="Invitations by occasion" className="mx-auto w-full max-w-6xl px-4 pt-10 sm:px-6">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">Make an invitation</p>
+        <ul className="mt-3 grid grid-cols-2 gap-x-6 gap-y-2 text-sm text-muted-foreground sm:grid-cols-3 lg:grid-cols-4">
+          {FEATURED_OCCASIONS.map((o) => (
+            <li key={o.id}>
+              <Link href={`/create/${o.id}`} className="hover:text-foreground">
+                {o.title} {isEventOccasion(o.id) ? "invitation" : "card"} maker
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <div>
           <Logo size="sm" />

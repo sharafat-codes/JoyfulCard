@@ -65,7 +65,7 @@ export function CardNikah({ data, fireKey = 0 }: { data: CardData; fireKey?: num
         <Crescent />
         {data.photo && <img src={data.photo} alt="" className="nk-photo" />}
         <div className="nk-eyebrow"><span style={elemStyle(data, "eyebrow")}>{eyebrowFor(data, occ.eyebrow)}</span></div>
-        <h1 className="nk-name"><span style={elemStyle(data, "name")}>{data.to}</span></h1>
+        <h2 className="nk-name"><span style={elemStyle(data, "name")}>{data.to}</span></h2>
         <div className="nk-rule"><i /><b /><i /></div>
         <p className="nk-msg"><span style={elemStyle(data, "message")}>{data.message}</span></p>
         {data.from.trim() && <div className="nk-from"><span style={elemStyle(data, "from")}>{data.from}</span></div>}

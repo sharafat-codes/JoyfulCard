@@ -189,7 +189,7 @@ export function CardSite({ card, code }: { card: CardData; code?: string }) {
         ) : null}
 
         <footer className="pt-2 text-center">
-          <p className="font-heading text-2xl font-semibold tracking-tight sm:text-3xl">{card.to}</p>
+          <h1 className="font-heading text-2xl font-semibold tracking-tight sm:text-3xl">{card.to}</h1>
           {card.from.trim() && <p className="mt-1 text-sm opacity-70">with love, {card.from}</p>}
           {!card.noWatermark && (
             <Link

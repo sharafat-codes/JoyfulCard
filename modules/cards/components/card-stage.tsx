@@ -146,7 +146,7 @@ export function CardStage({ data, cta = true, interactive = true, sound = true }
     <div className="absolute inset-0 jc-stage" style={{ containerType: "inline-size" }}>
       {/* Urdu, Arabic and Persian text lays out right-to-left on its own: each
          block takes its direction from its first strong character. */}
-      <style>{".jc-stage h1,.jc-stage p,.jc-stage div{unicode-bidi:plaintext}"}</style>
+      <style>{".jc-stage h2,.jc-stage p,.jc-stage div{unicode-bidi:plaintext}"}</style>
       <Template data={data} fireKey={fireKey} />
 
       {opened && musicGate && (

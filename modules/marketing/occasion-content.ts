@@ -89,9 +89,12 @@ export const OCCASION_CONTENT: Record<Occasion, OccasionContent> = {
     body: [
       "Graduation is two moments: congratulating the graduate, and inviting people to celebrate. This card does both. Write a message for the graduate with their photo, or add a date and venue to invite family and friends to the party, with Pomp and Circumstance playing as it opens.",
       "There are twelve graduation designs, all free to share. A Premium download turns the card into an image or a short video for social media.",
+      "For a graduation party, add the date, time and venue and the card gains an \"Event details\" button with add-to-calendar and a map link. Turn on RSVPs and you will know how many are coming before you order the food. The same link works for family abroad who want to send their congratulations but cannot attend.",
     ],
     faqs: [
       { q: "Can I send it to someone abroad?", a: "Yes. It is a link, so it arrives instantly anywhere and opens in any phone browser without an app." },
+      { q: "Can I use it as a party invitation with RSVP?", a: "Yes. Add the event details and switch on RSVPs; guests reply inside the card and you see the list in your dashboard." },
+      { q: "Which design suits a graduation?", a: "Noir and Editorial are the formal ones; Coral Sunset and Classic are brighter. Every preview plays live, so pick by watching them." },
     ],
   },
   valentine: {
@@ -99,9 +102,12 @@ export const OCCASION_CONTENT: Record<Occasion, OccasionContent> = {
     body: [
       "A Valentine's card works best when it is personal: their name, your words, and something that feels made rather than forwarded. This one opens with floating hearts and Canon in D, and can carry a photo of the two of you.",
       "There are thirteen designs. The card is shared as a private link, so it reaches only the person you send it to.",
+      "If you want to say more than a card can hold, write it: the message takes up to four hundred characters, in any language, and the card lays it out properly. Add music and the card plays it when it opens — or turn music off for something quieter. The Portrait design puts a photo of the two of you full-screen with your words over it.",
     ],
     faqs: [
       { q: "Will they see who sent it?", a: "Only if you add your name in the From field. You can leave it blank." },
+      { q: "Can I send it on WhatsApp?", a: "Yes. One tap puts the link in WhatsApp with your message. The card opens full-screen in their browser, no app needed." },
+      { q: "Is a Valentine's card free?", a: "Yes. Making and sharing is free with a small Invitify credit on the card. Premium removes the credit and adds downloads." },
     ],
   },
   eid: {
@@ -120,9 +126,12 @@ export const OCCASION_CONTENT: Record<Occasion, OccasionContent> = {
     body: [
       "A Diwali card should feel warm: marigold, light, and good wishes for the year ahead. This one opens with flickering diyas, hanging lanterns and drifting sparkles, with your message and a short celebration chime.",
       "Write the greeting in English or Hindi — the heading can be set to Hindi too. There are six designs, all free to share, and a Premium download gives you an image or video for WhatsApp status.",
+      "A Diwali greeting usually goes to many people at once: family groups, colleagues, clients. Make one card with a general message and share the same link everywhere, or make a few versions with different names. Each card opens the same way for every person: full-screen, with the diyas lit and the music playing.",
     ],
     faqs: [
       { q: "Can I make it in Hindi?", a: "Yes. Write the message in Hindi and set the card language to Hindi so the heading matches." },
+      { q: "Can I send one card to a whole group?", a: "Yes. Leave the name general (\"Dear friends\") and share the one link in the group. Everyone who opens it sees the same card." },
+      { q: "Does the music play on WhatsApp?", a: "The card opens in the phone's browser with a tap-to-open screen, and the music starts from that tap. That is how browsers allow sound." },
     ],
   },
   christmas: {
@@ -130,9 +139,11 @@ export const OCCASION_CONTENT: Record<Occasion, OccasionContent> = {
     body: [
       "A Christmas card here is a link that opens full-screen with falling snow, baubles and Deck the Halls, so it costs nothing to send however long your list is. Add a photo, write your message, and share it on WhatsApp, by email or anywhere else.",
       "There are four designs, all free to share, and a Premium download turns the card into an image or a short video you can post or print.",
+      "The message takes up to four hundred characters, enough for a short family update rather than just a greeting. Write it in any language; the card sets the text correctly. If you print cards too, the Premium PDF is a 5×7 inch card with bleed, ready for a print shop.",
     ],
     faqs: [
       { q: "Can I add a photo?", a: "Yes. Add a family photo and it appears framed on the card; it is resized in your browser before it is used." },
+      { q: "Can I print it?", a: "With Premium, yes: a print-ready 5×7 inch PDF with bleed, from the same design." },
     ],
   },
   newyear: {
@@ -140,9 +151,11 @@ export const OCCASION_CONTENT: Record<Occasion, OccasionContent> = {
     body: [
       "At midnight everyone is messaging at once. A New Year card that opens with fireworks against a midnight sky, your wishes and Auld Lang Syne gets noticed among the forwarded images.",
       "There are eight designs, all free to share. Write your wishes in any language, and add a photo if you like.",
+      "Businesses use it too: a New Year card to clients with the company name in the From field, shared as one link in email or WhatsApp, costs nothing however long the list. Noir and Art Deco are the designs that suit a company; Celestial and Festival suit family.",
     ],
     faqs: [
       { q: "Can I schedule it to send at midnight?", a: "Not automatically — but the card is ready the moment you share the link, so you can send it on the stroke of midnight yourself." },
+      { q: "Can a business send it?", a: "Yes. Put the company name in From, keep the message short, and share the link. Premium removes the Invitify credit." },
     ],
   },
 };

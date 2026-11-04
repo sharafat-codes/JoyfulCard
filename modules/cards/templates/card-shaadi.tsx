@@ -65,7 +65,7 @@ export function CardShaadi({ data, fireKey = 0 }: { data: CardData; fireKey?: nu
       <div className="sh-content">
         {data.photo && <img src={data.photo} alt="" className="sh-photo" />}
         <div className="sh-eyebrow"><span style={elemStyle(data, "eyebrow")}>{eyebrowFor(data, occ.eyebrow)}</span></div>
-        <h1 className="sh-name"><span style={elemStyle(data, "name")}>{data.to}</span></h1>
+        <h2 className="sh-name"><span style={elemStyle(data, "name")}>{data.to}</span></h2>
         <div className="sh-rule">❧</div>
         <p className="sh-msg"><span style={elemStyle(data, "message")}>{data.message}</span></p>
         {data.from.trim() && <div className="sh-from"><span style={elemStyle(data, "from")}>{data.from}</span></div>}

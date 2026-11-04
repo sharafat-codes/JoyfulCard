@@ -37,7 +37,7 @@ export function CardArchPortrait({ data, fireKey = 0 }: { data: CardData; fireKe
             {photo ? <img src={photo} alt="" className="ap-photo" /> : <div className="ap-fallback" />}
           </div>
         </div>
-        <h1 className="ap-name">
+        <h2 className="ap-name">
           <span style={elemStyle(data, "name")}>
             {twoNames ? (
               <>
@@ -49,7 +49,7 @@ export function CardArchPortrait({ data, fireKey = 0 }: { data: CardData; fireKe
               <span className="ap-n">{data.to}</span>
             )}
           </span>
-        </h1>
+        </h2>
         <div className="ap-rule"><i />{data.event?.date && <span>{fmt(data.event.date)}</span>}<i /></div>
         <p className="ap-msg"><span style={elemStyle(data, "message")}>{data.message}</span></p>
         {data.from.trim() && <div className="ap-from"><span style={elemStyle(data, "from")}>{data.from}</span></div>}

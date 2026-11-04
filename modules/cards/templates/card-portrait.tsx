@@ -50,7 +50,7 @@ export function CardPortrait({ data, fireKey = 0 }: { data: CardData; fireKey?: 
         <Confetti colors={[accent, "#ffffff", "#d9b48f"]} fireKey={fireKey} effect={data.effect} />
         <div className="pt-content">
           <div className="pt-eyebrow"><span style={elemStyle(data, "eyebrow")}>{eyebrowFor(data, occ.eyebrow)}</span></div>
-          <h1 className="pt-name"><span style={elemStyle(data, "name")}>{data.to}</span></h1>
+          <h2 className="pt-name"><span style={elemStyle(data, "name")}>{data.to}</span></h2>
           <div className="pt-rule"><i /><b /><i /></div>
           <p className="pt-msg"><span style={elemStyle(data, "message")}>{data.message}</span></p>
           {data.from.trim() && <div className="pt-from"><span style={elemStyle(data, "from")}>{data.from}</span></div>}

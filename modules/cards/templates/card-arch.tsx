@@ -60,7 +60,7 @@ export function CardArch({ data, fireKey = 0 }: { data: CardData; fireKey?: numb
       <div className="ar-content">
         {data.photo && <img src={data.photo} alt="" className="ar-photo" />}
         <div className="ar-eyebrow"><span style={elemStyle(data, "eyebrow")}>{eyebrowFor(data, occ.eyebrow)}</span></div>
-        <h1 className="ar-name"><span style={elemStyle(data, "name")}>{data.to}</span></h1>
+        <h2 className="ar-name"><span style={elemStyle(data, "name")}>{data.to}</span></h2>
         <div className="ar-rule" />
         <p className="ar-msg"><span style={elemStyle(data, "message")}>{data.message}</span></p>
         {data.from.trim() && <div className="ar-from"><span style={elemStyle(data, "from")}>{data.from}</span></div>}

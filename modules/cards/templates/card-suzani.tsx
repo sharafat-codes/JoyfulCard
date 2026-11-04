@@ -73,7 +73,7 @@ export function CardSuzani({ data, fireKey = 0 }: { data: CardData; fireKey?: nu
       <div className="sz-content">
         {data.photo && <img src={data.photo} alt="" className="sz-photo" />}
         <div className="sz-eyebrow"><span style={elemStyle(data, "eyebrow")}>{eyebrowFor(data, occ.eyebrow)}</span></div>
-        <h1 className="sz-name"><span style={elemStyle(data, "name")}>{data.to}</span></h1>
+        <h2 className="sz-name"><span style={elemStyle(data, "name")}>{data.to}</span></h2>
         <div className="sz-rule"><i /><b /><i /></div>
         <p className="sz-msg"><span style={elemStyle(data, "message")}>{data.message}</span></p>
         {data.from.trim() && <div className="sz-from"><span style={elemStyle(data, "from")}>{data.from}</span></div>}

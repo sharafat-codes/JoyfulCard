@@ -79,7 +79,7 @@ export function CardDeco({ data, fireKey = 0 }: { data: CardData; fireKey?: numb
       <div className="dc-content">
         {data.photo && <img src={data.photo} alt="" className="dc-photo" />}
         <div className="dc-eyebrow"><span style={elemStyle(data, "eyebrow")}>{eyebrowFor(data, occ.eyebrow)}</span></div>
-        <h1 className="dc-name"><span style={elemStyle(data, "name")}>{data.to}</span></h1>
+        <h2 className="dc-name"><span style={elemStyle(data, "name")}>{data.to}</span></h2>
         <div className="dc-divider"><i /><b /><i /></div>
         <p className="dc-msg"><span style={elemStyle(data, "message")}>{data.message}</span></p>
         {data.from.trim() && <div className="dc-from"><span style={elemStyle(data, "from")}>{data.from}</span></div>}

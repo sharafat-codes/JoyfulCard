@@ -33,7 +33,7 @@ export function CardCoral({ data, fireKey = 0 }: { data: CardData; fireKey?: num
       <div className="cs-content">
         {data.photo && <img src={data.photo} alt="" className="cs-photo" />}
         <div className="cs-eyebrow"><span className="cs-pill" style={elemStyle(data, "eyebrow")}>{eyebrowFor(data, occ.eyebrow)}</span></div>
-        <h1 className="cs-name"><span style={elemStyle(data, "name")}>{data.to}</span></h1>
+        <h2 className="cs-name"><span style={elemStyle(data, "name")}>{data.to}</span></h2>
         <p className="cs-msg"><span style={elemStyle(data, "message")}>{data.message}</span></p>
         {data.from.trim() && <div className="cs-from"><span style={elemStyle(data, "from")}>{data.from}</span></div>}
       </div>

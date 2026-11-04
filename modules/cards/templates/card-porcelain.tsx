@@ -75,7 +75,7 @@ export function CardPorcelain({ data, fireKey = 0 }: { data: CardData; fireKey?:
       <div className="pc-content">
         {data.photo && <img src={data.photo} alt="" className="pc-photo" />}
         <div className="pc-eyebrow"><span style={elemStyle(data, "eyebrow")}>{eyebrowFor(data, occ.eyebrow)}</span></div>
-        <h1 className="pc-name"><span style={elemStyle(data, "name")}>{data.to}</span></h1>
+        <h2 className="pc-name"><span style={elemStyle(data, "name")}>{data.to}</span></h2>
         <div className="pc-rule"><i /><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="var(--blue)" />{[0, 72, 144, 216, 288].map((a) => <ellipse key={a} cx="12" cy="5" rx="2" ry="4" fill="var(--blue)" transform={`rotate(${a} 12 12)`} />)}</svg><i /></div>
         <p className="pc-msg"><span style={elemStyle(data, "message")}>{data.message}</span></p>
         {data.from.trim() && <div className="pc-from"><span style={elemStyle(data, "from")}>{data.from}</span></div>}

@@ -32,7 +32,7 @@ export function CardNoir({ data, fireKey = 0 }: { data: CardData; fireKey?: numb
       <div className="nr-content">
         {data.photo && <img src={data.photo} alt="" className="nr-photo" />}
         <div className="nr-eyebrow"><span style={elemStyle(data, "eyebrow")}>{eyebrow}</span></div>
-        <h1 className="nr-name"><span style={elemStyle(data, "name")}>{data.to}</span></h1>
+        <h2 className="nr-name"><span style={elemStyle(data, "name")}>{data.to}</span></h2>
         <div className="nr-rule" />
         <p className="nr-msg"><span style={elemStyle(data, "message")}>{data.message}</span></p>
         {data.from.trim() && <div className="nr-from"><span style={elemStyle(data, "from")}>— {data.from}</span></div>}

@@ -73,7 +73,7 @@ export function CardCelestial({ data, fireKey = 0 }: { data: CardData; fireKey?:
       <div className="ce-content">
         {data.photo && <img src={data.photo} alt="" className="ce-photo" />}
         <div className="ce-eyebrow"><span style={elemStyle(data, "eyebrow")}>{eyebrowFor(data, occ.eyebrow)}</span></div>
-        <h1 className="ce-name"><span style={elemStyle(data, "name")}>{data.to}</span></h1>
+        <h2 className="ce-name"><span style={elemStyle(data, "name")}>{data.to}</span></h2>
         <div className="ce-rule"><i /><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4Z" fill="var(--gold)" /></svg><i /></div>
         <p className="ce-msg"><span style={elemStyle(data, "message")}>{data.message}</span></p>
         {data.from.trim() && <div className="ce-from"><span style={elemStyle(data, "from")}>{data.from}</span></div>}

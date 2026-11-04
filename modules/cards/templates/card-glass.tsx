@@ -34,7 +34,7 @@ export function CardGlass({ data, fireKey = 0 }: { data: CardData; fireKey?: num
         <div className="gl-shine" aria-hidden="true" />
         {data.photo && <img src={data.photo} alt="" className="gl-photo" />}
         <div className="gl-eyebrow"><span className="gl-pill" style={elemStyle(data, "eyebrow")}>{eyebrowFor(data, occ.eyebrow)}</span></div>
-        <h1 className="gl-name"><span style={elemStyle(data, "name")}>{data.to}</span></h1>
+        <h2 className="gl-name"><span style={elemStyle(data, "name")}>{data.to}</span></h2>
         <p className="gl-msg"><span style={elemStyle(data, "message")}>{data.message}</span></p>
         {data.from.trim() && <div className="gl-from"><span style={elemStyle(data, "from")}>{data.from}</span></div>}
       </div>

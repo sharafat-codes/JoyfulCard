@@ -5,23 +5,33 @@ import { FEATURED_OCCASIONS } from "@/modules/marketing/occasions";
 
 // Public, indexable pages only. Invitations themselves (/c, /card) are
 // personal and noindex; the host area, admin and auth pages are excluded.
+// Bump a date when that page's content changes. A sitemap that says "today"
+// for every page on every request is one Google learns to ignore.
+const DATES = {
+  home: "2026-11-04",
+  designs: "2026-11-04",
+  occasions: "2026-11-04",
+  pricing: "2026-11-04",
+  contact: "2026-11-04",
+  legal: "2026-10-29",
+} as const;
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-  const page = (path: string, priority: number): MetadataRoute.Sitemap[number] => ({
+  const page = (path: string, priority: number, date: string, changeFrequency: "weekly" | "monthly" = "weekly"): MetadataRoute.Sitemap[number] => ({
     url: `${SITE_URL}${path}`,
-    lastModified: now,
-    changeFrequency: "weekly",
+    lastModified: new Date(date),
+    changeFrequency,
     priority,
   });
   return [
-    page("/", 1),
-    page("/designs", 0.9),
-    page("/create", 0.9),
-    ...FEATURED_OCCASIONS.map((o) => page(`/create/${o.id}`, 0.8)),
-    page("/pricing", 0.6),
-    page("/contact", 0.4),
-    page("/privacy", 0.2),
-    page("/terms", 0.2),
-    page("/refunds", 0.2),
+    page("/", 1, DATES.home),
+    page("/designs", 0.9, DATES.designs),
+    page("/create", 0.9, DATES.occasions),
+    ...FEATURED_OCCASIONS.map((o) => page(`/create/${o.id}`, 0.8, DATES.occasions)),
+    page("/pricing", 0.6, DATES.pricing, "monthly"),
+    page("/contact", 0.4, DATES.contact, "monthly"),
+    page("/privacy", 0.2, DATES.legal, "monthly"),
+    page("/terms", 0.2, DATES.legal, "monthly"),
+    page("/refunds", 0.2, DATES.legal, "monthly"),
   ];
 }
