@@ -7,7 +7,7 @@ import {
   MessageCircleIcon, SparklesIcon, ChevronDownIcon, ImagesIcon, UsersIcon,
 } from "lucide-react";
 
-import { OCCASIONS, type CardData } from "@/modules/cards/types";
+import { OCCASIONS, storyHeading, type CardData } from "@/modules/cards/types";
 import { sitePalette, type SitePalette } from "@/modules/cards/palette";
 import { CardCountdown } from "@/modules/cards/components/card-countdown";
 import { RsvpForm, calendarUrl, mapUrl, fmtDate, fmtTime } from "@/modules/cards/components/invitation-panel";
@@ -52,6 +52,29 @@ export function CardSite({ card, code }: { card: CardData; code?: string }) {
             <CardCountdown date={ev.date} time={ev.time} accent={t.accent} ink={t.ink} />
           </Section>
         )}
+
+        {s.story && (s.story.text || s.story.photoUrl) ? (
+          <Section eyebrow="Our story" accent={t.accent}>
+            <div className="grid items-center gap-7 sm:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+              <div className={s.story.photoUrl ? "" : "sm:col-span-2 sm:max-w-xl"}>
+                <h3 className="font-heading text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+                  {s.story.heading || storyHeading(card.occasion)}
+                </h3>
+                <span className="mt-4 block h-px w-12" style={{ background: t.accent }} />
+                {s.story.text && s.story.text.split(/\n{2,}/).map((para, i) => (
+                  <p key={i} className="mt-4 text-[15px] leading-relaxed opacity-85 sm:text-base [overflow-wrap:anywhere]" dir="auto">{para}</p>
+                ))}
+              </div>
+              {s.story.photoUrl && (
+                // A print pinned to the page: white border, a little tilt, a soft shadow.
+                <div className="mx-auto w-[72%] max-w-[260px] rotate-2 rounded-sm bg-white p-2.5 pb-8 shadow-[0_18px_40px_rgba(0,0,0,.28)] sm:w-full sm:rotate-3">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- remote storage URL, no loader */}
+                  <img src={s.story.photoUrl} alt="" loading="eager" decoding="async" className="aspect-[4/5] w-full object-cover" />
+                </div>
+              )}
+            </div>
+          </Section>
+        ) : null}
 
         {whenWhere && (
           <Section eyebrow="When & where" accent={t.accent}>

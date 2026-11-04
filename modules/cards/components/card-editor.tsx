@@ -27,7 +27,7 @@ import {
   SITE_OCCASIONS, SITE_LIMITS, isEventOccasion,
   type CardData, type CardTheme, type CardEffect, type TemplateId, type Occasion,
   type StyleElement, type ElemStyle, type FontKey, type CardEvent,
-  type CardSite, type SiteEvent, type SiteContact,
+  type CardSite, type SiteStory, storyHeading, type SiteEvent, type SiteContact,
 } from "@/modules/cards/types";
 import { cardShareUrl } from "@/modules/cards/share";
 
@@ -477,6 +477,12 @@ ${await trackedUrl()}`;
   const contacts = data.site?.contacts ?? [];
 
   /** Merges into `site`; normalizeCard drops the block again if it ends up empty. */
+  const story: SiteStory = data.site?.story ?? {};
+  const setStory = (patch: Partial<SiteStory>) => {
+    const next = { ...story, ...patch };
+    const empty = !next.heading?.trim() && !next.text?.trim() && !next.photoUrl;
+    setSite({ story: empty ? undefined : next });
+  };
   const setSite = (patch: Partial<CardSite>) =>
     setData((d) => ({ ...d, site: { ...(d.site ?? {}), ...patch } }));
   const setScheduleAt = (i: number, patch: Partial<SiteEvent>) =>
@@ -498,6 +504,21 @@ ${await trackedUrl()}`;
         added.push(await uploadCardMedia(files[i], "image"));
         setSite({ gallery: [...gallery, ...added] });
       }
+    } catch (err) {
+      setSiteError(err instanceof Error ? err.message : "Upload failed. Please try again.");
+    } finally {
+      setUploading("");
+    }
+  }
+
+  async function onStoryPhoto(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    setSiteError("");
+    setUploading("story photo");
+    try {
+      setStory({ photoUrl: await uploadCardMedia(file, "image") });
     } catch (err) {
       setSiteError(err instanceof Error ? err.message : "Upload failed. Please try again.");
     } finally {
@@ -745,7 +766,7 @@ ${await trackedUrl()}`;
               )}
             </div>
             <p className="mb-4 text-xs text-muted-foreground">
-              Your card becomes the opening of a full page guests scroll through: countdown, schedule, photo gallery, RSVP and who to call.
+              Your card becomes the opening of a full page guests scroll through: countdown, your story, schedule, photo gallery, RSVP and who to call.
               {!loggedIn && " Sign in so your photos can be saved."}
             </p>
 
@@ -757,6 +778,47 @@ ${await trackedUrl()}`;
                 disabled={!pro || !data.event?.date}
                 onChange={(v) => setSite({ countdown: v || undefined })}
               />
+
+              {/* Our story */}
+              <div className="flex flex-col gap-2">
+                <div className="flex items-center justify-between">
+                  <span className="flex items-center gap-1.5 text-sm font-medium"><HeartIcon className="size-4 text-primary" /> Our story</span>
+                  <span className="text-xs text-muted-foreground">{(story.text ?? "").length}/{SITE_LIMITS.story}</span>
+                </div>
+                <div className="rounded-xl border border-border bg-card p-3">
+                  <input
+                    value={story.heading ?? ""}
+                    maxLength={60}
+                    placeholder={storyHeading(data.occasion)}
+                    onChange={(ev) => setStory({ heading: ev.target.value || undefined })}
+                    className={inputCls}
+                  />
+                  <textarea
+                    value={story.text ?? ""}
+                    maxLength={SITE_LIMITS.story}
+                    rows={4}
+                    placeholder="How you met, the proposal, what this day means — a few lines in your own words. Any language."
+                    onChange={(ev) => setStory({ text: ev.target.value || undefined })}
+                    className={inputCls + " mt-2 resize-y"}
+                  />
+                  <div className="mt-2 flex items-center gap-3">
+                    {story.photoUrl ? (
+                      <>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={story.photoUrl} alt="" className="size-14 rounded-lg object-cover" />
+                        <button type="button" onClick={() => setStory({ photoUrl: undefined })} className="text-xs text-muted-foreground hover:text-foreground">Remove photo</button>
+                      </>
+                    ) : (
+                      <label className={"inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-dashed border-border px-3 py-2 text-xs font-medium text-muted-foreground hover:border-primary/50 hover:text-foreground " + (uploading ? "pointer-events-none opacity-60" : "")}>
+                        {uploading === "story photo" ? <LoaderCircleIcon className="size-3.5 animate-spin" /> : <ImagePlusIcon className="size-3.5" />}
+                        {uploading === "story photo" ? "Uploading…" : "Add a photo"}
+                        <input type="file" accept="image/*" onChange={onStoryPhoto} className="hidden" disabled={!pro || !!uploading} />
+                      </label>
+                    )}
+                  </div>
+                </div>
+                <p className="text-xs text-muted-foreground">Shows right under the card, before the details. Leave it empty to skip the section.</p>
+              </div>
 
               {/* Schedule */}
               <div className="flex flex-col gap-2">

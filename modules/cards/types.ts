@@ -332,9 +332,18 @@ export type SiteContact = {
   whatsapp?: string;
 };
 
+/** "How it began" — a few lines from the hosts, with an optional photo. */
+export type SiteStory = {
+  heading?: string;
+  text?: string;
+  /** Public https URL of an uploaded photo. */
+  photoUrl?: string;
+};
+
 export type CardSite = {
   /** Count down to `event.date` (+ `event.time`) above the schedule. */
   countdown?: boolean;
+  story?: SiteStory;
   schedule?: SiteEvent[];
   /** Public https URLs of uploaded photos, in display order. */
   gallery?: string[];
@@ -343,7 +352,15 @@ export type CardSite = {
   musicUrl?: string;
 };
 
-export const SITE_LIMITS = { schedule: 8, gallery: 12, contacts: 4 } as const;
+export const SITE_LIMITS = { schedule: 8, gallery: 12, contacts: 4, story: 700 } as const;
+
+/** The default heading for the story section, by occasion. */
+export function storyHeading(o: Occasion): string {
+  if (o === "wedding" || o === "engagement" || o === "save-the-date") return "How it began";
+  if (o === "anniversary") return "The years so far";
+  if (o === "baby-shower") return "Our little one";
+  return "Our story";
+}
 
 /** Occasions that can become a full invitation website. */
 export const SITE_OCCASIONS: readonly Occasion[] = ["wedding", "engagement", "save-the-date", "anniversary", "baby-shower"];
@@ -361,6 +378,7 @@ export function hasSite(d: CardData): boolean {
   const s = d.site;
   if (!s) return false;
   return Boolean(
+    (s.story && (s.story.text || s.story.photoUrl)) ||
     (s.gallery && s.gallery.length) ||
       (s.schedule && s.schedule.length) ||
       (s.contacts && s.contacts.length) ||
@@ -422,6 +440,17 @@ function cleanSite(input: unknown, event: CardEvent | undefined): CardSite | und
   const out: CardSite = {};
 
   if (r.countdown === true && event?.date) out.countdown = true;
+
+  if (r.story && typeof r.story === "object") {
+    const x = r.story as Record<string, unknown>;
+    const story: SiteStory = {
+      heading: str(x.heading, 60),
+      text: str(x.text, SITE_LIMITS.story),
+      photoUrl: typeof x.photoUrl === "string" && HTTPS.test(x.photoUrl) ? x.photoUrl : undefined,
+    };
+    // A photo without words is still a section; a heading alone is not.
+    if (story.text || story.photoUrl) out.story = story;
+  }
 
   if (Array.isArray(r.schedule)) {
     const list: SiteEvent[] = [];

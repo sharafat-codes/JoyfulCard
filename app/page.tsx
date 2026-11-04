@@ -79,7 +79,7 @@ const FAQS = [
   { q: "Does Invitify collect RSVPs?", a: "Yes. Turn on RSVPs and guests reply inside the invitation. You see who's coming in your dashboard; Premium adds the full guest list with meal choices and a CSV export you keep." },
   { q: "Can I edit the invitation after I share it?", a: "Yes. Save the card to your account and its link stays the same when you edit, so guests always open the latest version." },
   { q: "Is Invitify free?", a: "Yes. Every design, sharing and RSVPs are free, with a small Invitify credit on the card. Premium is one payment per event: it removes the credit, adds the invitation website, downloads and the full guest list." },
-  { q: "Can I add a map and a countdown?", a: "Add the venue and the card gets a map link and add-to-calendar button. With Premium, the invitation becomes a website with a countdown, the schedule for every function and a photo gallery." },
+  { q: "Can I add a map and a countdown?", a: "Add the venue and the card gets a map link and add-to-calendar button. With Premium, the invitation becomes a website with your story, a countdown, the schedule for every function and a photo gallery." },
   { q: "Can I write in Urdu, Arabic, Hindi, Russian or Uzbek?", a: "Yes. Write the names and message in any language and the text is laid out correctly, including right-to-left. The heading on the card (\"You're invited\") can be set to each of those languages too." },
   { q: "How long does the invitation link stay online?", a: "It keeps working — invitations, websites and guest lists don't expire, even after a Premium pass ends." },
   { q: "What payment methods do you accept?", a: "Cards and Apple Pay, handled by Paddle. One payment per event, nothing renews, and there is a 14-day refund." },
@@ -312,7 +312,7 @@ export default function HomePage() {
           <div className="rounded-3xl p-8 text-center text-white sm:p-12" style={{ background: `linear-gradient(120deg, ${from}, ${to})` }}>
             <h2 className="font-heading text-2xl font-semibold tracking-tight sm:text-3xl">Premium for the big day</h2>
             <p className="mx-auto mt-3 max-w-xl text-white/85">
-              A full invitation website — countdown, schedule, photo gallery, your own music and RSVP — plus no watermark and video download. One payment per event, nothing renews.
+              A full invitation website — your story, countdown, schedule, photo gallery, your own music and RSVP — plus no watermark and video download. One payment per event, nothing renews.
             </p>
             <Button size="lg" variant="secondary" className="mt-6" render={<Link href="/pricing" />}>See Premium</Button>
           </div>

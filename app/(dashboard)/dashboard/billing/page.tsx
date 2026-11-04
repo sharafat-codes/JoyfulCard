@@ -14,7 +14,7 @@ import { BillingActions } from "@/modules/billing/components/billing-actions";
 export const metadata: Metadata = { title: "Billing" };
 
 const PREMIUM = [
-  "Invitation website — countdown, schedule, gallery, your own music",
+  "Invitation website — your story, countdown, schedule, gallery, your own music",
   "RSVP guest list with CSV export — yours to keep",
   "No watermark",
   "Image, video (MP4) and print PDF downloads",

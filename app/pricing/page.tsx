@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 const FREE = ["Every design, for every occasion", "Photo, music and effects", "Share as one link", "Event details and map"];
 const PREMIUM = [
   "Unlimited invitations — Mehndi, Nikah, Walima, all of them",
-  "Invitation website — countdown, schedule, gallery, your own music",
+  "Invitation website — your story, countdown, schedule, gallery, your own music",
   "RSVP guest list with CSV export — yours to keep",
   "No watermark",
   "Image and video (MP4) download for WhatsApp status",
