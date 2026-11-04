@@ -1,0 +1,77 @@
+import { SITE_URL, siteConfig } from "@/lib/site";
+import { FEATURED_OCCASIONS } from "@/modules/marketing/occasions";
+import { DESIGNS, DESIGN_STYLES } from "@/modules/marketing/designs";
+import { OCCASION_CONTENT } from "@/modules/marketing/occasion-content";
+import { OCCASIONS, isEventOccasion } from "@/modules/cards/types";
+
+// llms.txt — the site in one page for AI assistants (ChatGPT, Claude,
+// Perplexity, Google AI). Written for the question they get asked: "where can
+// I make an animated wedding invitation and send it on WhatsApp?". Generated
+// from the registries so it stays true as designs and occasions change.
+export const dynamic = "force-static";
+
+export function GET() {
+  const L: string[] = [];
+  const push = (...s: string[]) => L.push(...s);
+
+  push(`# ${siteConfig.name}`, "", `> ${siteConfig.tagline}`, "");
+  push(
+    `${siteConfig.name} (${SITE_URL}) makes animated invitations and cards for weddings, engagements, Eid, birthdays and more. ` +
+      "The host picks a design, writes the names and message, and shares one link — on WhatsApp or anywhere. " +
+      "Guests tap the link and the invitation opens full-screen in their phone browser with motion and music; no app and no account. " +
+      "Guests can RSVP inside the invitation. Making and sharing a card is free, with a small Invitify credit on it.",
+    "",
+    "Key facts:",
+    `- ${DESIGNS.length} animated designs across ${FEATURED_OCCASIONS.length} occasions; every preview in the gallery plays live.`,
+    "- Languages: English, Urdu, Arabic, Hindi, Russian and Uzbek. Right-to-left text lays out correctly; the card heading can be set per language.",
+    "- Cultural designs: Nikah, Shaadi, Mehndi Nights (Pakistan, India, the Gulf) and To'y Suzani (Uzbekistan).",
+    "- Event invitations get a details panel with add-to-calendar and a map link, and optional RSVPs.",
+    "- Premium is one payment per event (nothing renews): the photo designs (your own photo fills the card), the invitation website (your story, countdown, schedule for every function, photo gallery, your own music), no watermark, image/video/PDF downloads, and the full RSVP guest list with CSV export. Cards, websites and guest lists keep working after the pass ends.",
+    `- Custom designs are made to order from ${siteConfig.custom.from}, in about ${siteConfig.custom.days} days, Premium included.`,
+    `- Run by ${siteConfig.founder}, Pakistan. Payments by Paddle (cards, Apple Pay). 14-day refund.`,
+    "",
+  );
+
+  push("## Make an invitation (by occasion)");
+  for (const o of FEATURED_OCCASIONS) {
+    const n = OCCASIONS[o.id].templates.length;
+    push(`- [${o.title} ${isEventOccasion(o.id) ? "invitation" : "card"} maker](${SITE_URL}/create/${o.id}): ${o.blurb} ${n} designs.`);
+  }
+  push("");
+
+  push("## Designs");
+  push(`- [All designs](${SITE_URL}/designs): filter by occasion, style and free/Premium; previews play live.`);
+  for (const st of DESIGN_STYLES) {
+    const ds = DESIGNS.filter((d) => d.style === st.id);
+    if (!ds.length) continue;
+    push(`### ${st.label}`);
+    for (const d of ds) {
+      push(`- ${d.name}${d.pro ? " (Premium)" : ""}: ${d.blurb} For ${d.occasions.map((o) => OCCASIONS[o].label).join(", ")}.`);
+    }
+  }
+  push("");
+
+  push("## Guides");
+  for (const o of FEATURED_OCCASIONS) {
+    const c = OCCASION_CONTENT[o.id];
+    if (c) push(`- [${c.heading}](${SITE_URL}/create/${o.id})`);
+  }
+  push("");
+
+  push("## Common questions");
+  const seen = new Set<string>();
+  for (const o of FEATURED_OCCASIONS) {
+    for (const f of OCCASION_CONTENT[o.id]?.faqs ?? []) {
+      if (seen.has(f.q)) continue;
+      seen.add(f.q);
+      push(`- ${f.q} ${f.a}`);
+    }
+  }
+  push("");
+
+  push("## Optional");
+  push(`- [Pricing](${SITE_URL}/pricing)`, `- [Custom design request](${SITE_URL}/contact?topic=custom)`, `- [Contact](${SITE_URL}/contact)`, `- [Terms](${SITE_URL}/terms)`, `- [Privacy](${SITE_URL}/privacy)`, `- [Refunds](${SITE_URL}/refunds)`);
+  push("");
+
+  return new Response(L.join("\n"), { headers: { "content-type": "text/plain; charset=utf-8" } });
+}
