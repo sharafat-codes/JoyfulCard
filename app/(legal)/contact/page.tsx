@@ -41,7 +41,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
             <div className="rounded-2xl px-6 py-4 text-center" style={{ background: `linear-gradient(135deg, ${from}, ${to})`, color: "#fff" }}>
               <PenToolIcon className="mx-auto size-5 opacity-90" />
               <p className="mt-1 font-heading text-3xl font-semibold leading-none" style={{ color: "#fff" }}><span className="text-base font-normal align-top">from </span>{siteConfig.custom.from}</p>
-              <p className="mt-1 text-[11px]" style={{ color: "rgba(255,255,255,.85)" }}>about {siteConfig.custom.days} days · pay on approval</p>
+              <p className="mt-1 text-[11px]" style={{ color: "rgba(255,255,255,.85)" }}>Premium included · about {siteConfig.custom.days} days · pay on approval</p>
             </div>
           </div>
         </>
@@ -66,7 +66,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
       <h3>Do my guests need an app?</h3>
       <p>No. They tap the link on WhatsApp and the invitation opens in their browser, with music and motion.</p>
       <h3>Can I get a custom design?</h3>
-      <p>Yes — from {siteConfig.custom.from}, ready in about {siteConfig.custom.days} days. Send a picture or a description of what you have in mind and we reply with a quote; you pay only once you approve it. Several designs in the gallery started this way.</p>
+      <p>Yes — from {siteConfig.custom.from}, with Premium for your event included, ready in about {siteConfig.custom.days} days. Send a picture or a description of what you have in mind and we reply with a quote; you pay only once you approve it. Several designs in the gallery started this way.</p>
       <h3>How soon will I hear back?</h3>
       <p>Invitify is run by one person, so replies can take a few hours — but every message is read.</p>
     </article>

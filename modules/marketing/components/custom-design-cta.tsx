@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 const STEPS = [
   { icon: MessageSquareTextIcon, title: "Tell us the idea", body: "A photo, a link or a few words. Any language." },
   { icon: SparklesIcon, title: `Designed in ${siteConfig.custom.days} days`, body: "You get a quote first and pay only when you approve." },
-  { icon: Share2Icon, title: "Yours to share", body: "Animated, with music and RSVP — like every design here." },
+  { icon: Share2Icon, title: "Premium included", body: "No watermark, the invitation website, downloads and RSVP — all in." },
 ];
 
 /**
@@ -31,7 +31,7 @@ export function CustomDesignCta({ className, compact = false }: { className?: st
         </span>
         <span className="min-w-0 flex-1">
           <span className="block font-semibold">Need a design made just for you?</span>
-          <span className="block text-sm text-muted-foreground">Custom design from {siteConfig.custom.from}, ready in about {siteConfig.custom.days} days.</span>
+          <span className="block text-sm text-muted-foreground">Custom design from {siteConfig.custom.from}, Premium included, ready in about {siteConfig.custom.days} days.</span>
         </span>
         <ArrowRightIcon className="size-4 shrink-0 text-primary transition-transform group-hover:translate-x-0.5" />
       </Link>
@@ -67,7 +67,7 @@ export function CustomDesignCta({ className, compact = false }: { className?: st
           <p className="font-heading text-4xl font-semibold leading-none">
             <span className="text-lg font-normal align-top">from </span>{siteConfig.custom.from}
           </p>
-          <p className="mt-2 text-xs text-white/80">One payment · about {siteConfig.custom.days} days · pay when you approve the quote</p>
+          <p className="mt-2 text-xs text-white/80">Includes Premium for your event · about {siteConfig.custom.days} days · pay when you approve the quote</p>
           <Button size="lg" variant="secondary" className="mt-5 w-full" render={<Link href="/contact?topic=custom" />}>
             Request a custom design <ArrowRightIcon className="size-4" />
           </Button>
