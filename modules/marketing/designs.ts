@@ -37,6 +37,9 @@ const META: Record<TemplateId, { style: DesignStyle; blurb: string }> = {
   glass: { style: "modern", blurb: "Frosted glass over drifting colour — clean and current." },
   arch: { style: "modern", blurb: "Terracotta arch, sage and pampas — the boho suite." },
   celestial: { style: "luxury", blurb: "A twinkling night sky, a constellation and gold dust." },
+  porcelain: { style: "classic", blurb: "Blue-and-white china — cobalt toile and a plate that slowly turns." },
+  coral: { style: "playful", blurb: "A sun rising into a coral sky — warm and friendly." },
+  noir: { style: "modern", blurb: "Black, white and huge type — the poster look." },
 };
 
 export type Design = {

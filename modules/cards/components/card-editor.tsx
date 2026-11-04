@@ -110,6 +110,9 @@ const SWATCH: Record<TemplateId, { bg: string; accent: string; serif?: boolean; 
   glass: { bg: "linear-gradient(135deg,#ffb3a0,#c4b5ff 55%,#9bd7ff)", accent: "#3b3159" },
   arch: { bg: "radial-gradient(circle at 50% 100%,#c1683f 56%,#f1e6d6 57%)", accent: "#fbf3e6", serif: true },
   celestial: { bg: "linear-gradient(180deg,#1b2452,#070a1c)", accent: "#e2c177", serif: true, glow: true },
+  porcelain: { bg: "radial-gradient(circle at 50% 50%,#ffffff 45%,#dfe7f5)", accent: "#1f3f8f", serif: true },
+  coral: { bg: "linear-gradient(180deg,#ff6f59,#ffb088 60%,#ffe4cf)", accent: "#ffffff" },
+  noir: { bg: "#0b0b0b", accent: "#f4f1ea" },
 };
 
 const inputCls =

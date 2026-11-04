@@ -44,6 +44,9 @@ const TEMPLATE_PALETTE: Record<TemplateId, SitePalette> = {
   glass:        { bg: "linear-gradient(180deg,#f3f0fa 0%,#ebe4f6 100%)", accent: "#6b5aa3", ink: "dark" },
   arch:         { bg: "linear-gradient(180deg,#faf4ea 0%,#f1e6d6 100%)", accent: "#c1683f", ink: "dark" },
   celestial:    { bg: "linear-gradient(180deg,#1b2452 0%,#070a1c 100%)", accent: "#e2c177", ink: "light" },
+  porcelain:    { bg: "linear-gradient(180deg,#ffffff 0%,#e9eef7 100%)", accent: "#1f3f8f", ink: "dark" },
+  coral:        { bg: "linear-gradient(180deg,#ff6f59 0%,#ffb088 50%,#ffe4cf 100%)", accent: "#fff3b0", ink: "light" },
+  noir:         { bg: "linear-gradient(180deg,#0b0b0b 0%,#161616 100%)", accent: "#f4f1ea", ink: "light" },
 };
 
 export function sitePalette(d: CardData): SitePalette {

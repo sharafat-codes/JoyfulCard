@@ -24,7 +24,8 @@ export type TemplateId =
   | "wish" | "polaroid" | "retro"
   | "darkfloral" | "marble" | "stringlights"
   | "nikah" | "shaadi" | "suzani" | "blush"
-  | "deco" | "glass" | "arch" | "celestial";
+  | "deco" | "glass" | "arch" | "celestial"
+  | "porcelain" | "coral" | "noir";
 
 // NOTE: the tool explainers in modules/tools/extras.ts quote how many designs
 // each occasion offers and how many of them are Pro. Adding or moving a
@@ -42,6 +43,9 @@ export const CARD_TEMPLATES: { id: TemplateId; name: string; pro?: boolean }[] =
   { id: "glass", name: "Frosted Glass" },
   { id: "arch", name: "Terracotta Arch" },
   { id: "celestial", name: "Celestial" },
+  { id: "porcelain", name: "Porcelain" },
+  { id: "coral", name: "Coral Sunset" },
+  { id: "noir", name: "Noir" },
   { id: "elegant", name: "Elegant" },
   { id: "playful", name: "Playful" },
   { id: "botanical", name: "Botanical" },
@@ -129,7 +133,7 @@ export const OCCASIONS: Record<Occasion, {
     effect: "confetti",
     theme: "festive",
     template: "classic",
-    templates: ["classic", "elegant", "deco", "glass", "celestial", "playful", "wish", "polaroid", "retro", "luxe", "neon"],
+    templates: ["classic", "elegant", "coral", "noir", "deco", "glass", "celestial", "playful", "wish", "polaroid", "retro", "luxe", "neon"],
     toLabel: "Whose birthday is it?",
     toPlaceholder: "Name",
   },
@@ -141,7 +145,7 @@ export const OCCASIONS: Record<Occasion, {
     effect: "hearts",
     theme: "rose",
     template: "romantic",
-    templates: ["romantic", "blush", "deco", "arch", "celestial", "glass", "nikah", "shaadi", "suzani", "botanical", "monogram", "mehndi", "darkfloral", "marble", "stringlights", "polaroid", "editorial", "elegant", "luxe", "neon"],
+    templates: ["romantic", "blush", "porcelain", "noir", "coral", "deco", "arch", "celestial", "glass", "nikah", "shaadi", "suzani", "botanical", "monogram", "mehndi", "darkfloral", "marble", "stringlights", "polaroid", "editorial", "elegant", "luxe", "neon"],
     toLabel: "Couple's names",
     toPlaceholder: "Aisha & Bilal",
   },
@@ -153,7 +157,7 @@ export const OCCASIONS: Record<Occasion, {
     effect: "hearts",
     theme: "rose",
     template: "romantic",
-    templates: ["romantic", "blush", "deco", "arch", "celestial", "glass", "nikah", "shaadi", "suzani", "botanical", "monogram", "mehndi", "darkfloral", "marble", "stringlights", "polaroid", "editorial", "elegant", "luxe", "neon"],
+    templates: ["romantic", "blush", "porcelain", "noir", "coral", "deco", "arch", "celestial", "glass", "nikah", "shaadi", "suzani", "botanical", "monogram", "mehndi", "darkfloral", "marble", "stringlights", "polaroid", "editorial", "elegant", "luxe", "neon"],
     toLabel: "Couple's names",
     toPlaceholder: "Aisha & Bilal",
   },
@@ -165,7 +169,7 @@ export const OCCASIONS: Record<Occasion, {
     effect: "hearts",
     theme: "midnight",
     template: "elegant",
-    templates: ["romantic", "blush", "deco", "arch", "celestial", "glass", "botanical", "monogram", "darkfloral", "marble", "stringlights", "editorial", "polaroid", "elegant", "luxe", "neon"],
+    templates: ["romantic", "blush", "porcelain", "noir", "coral", "deco", "arch", "celestial", "glass", "botanical", "monogram", "darkfloral", "marble", "stringlights", "editorial", "polaroid", "elegant", "luxe", "neon"],
     toLabel: "Names",
     toPlaceholder: "Aisha & Bilal",
   },
@@ -217,7 +221,7 @@ export const OCCASIONS: Record<Occasion, {
     effect: "confetti",
     theme: "newyear",
     template: "festival",
-    templates: ["festival", "elegant", "deco", "celestial", "glass", "luxe", "neon"],
+    templates: ["festival", "elegant", "noir", "deco", "celestial", "glass", "luxe", "neon"],
     toLabel: "Who is it for?",
     toPlaceholder: "Name",
   },
@@ -230,7 +234,7 @@ export const OCCASIONS: Record<Occasion, {
     effect: "hearts",
     theme: "rose",
     template: "romantic",
-    templates: ["romantic", "blush", "celestial", "glass", "botanical", "darkfloral", "editorial", "polaroid", "elegant", "luxe", "neon"],
+    templates: ["romantic", "blush", "coral", "celestial", "glass", "botanical", "darkfloral", "editorial", "polaroid", "elegant", "luxe", "neon"],
     toLabel: "Who is it for?",
     toPlaceholder: "My Love",
   },
@@ -243,7 +247,7 @@ export const OCCASIONS: Record<Occasion, {
     effect: "confetti",
     theme: "ocean",
     template: "playful",
-    templates: ["playful", "botanical", "glass", "arch", "elegant", "romantic", "classic"],
+    templates: ["playful", "botanical", "coral", "porcelain", "glass", "arch", "elegant", "romantic", "classic"],
     toLabel: "Parents-to-be",
     toPlaceholder: "Emma & Jack",
   },
@@ -256,7 +260,7 @@ export const OCCASIONS: Record<Occasion, {
     effect: "confetti",
     theme: "midnight",
     template: "elegant",
-    templates: ["elegant", "editorial", "deco", "glass", "monogram", "polaroid", "classic", "luxe", "neon"],
+    templates: ["elegant", "editorial", "noir", "coral", "deco", "glass", "monogram", "polaroid", "classic", "luxe", "neon"],
     toLabel: "Graduate's name",
     toPlaceholder: "Name",
   },
@@ -269,7 +273,7 @@ export const OCCASIONS: Record<Occasion, {
     effect: "hearts",
     theme: "rose",
     template: "romantic",
-    templates: ["romantic", "blush", "deco", "arch", "celestial", "glass", "nikah", "shaadi", "suzani", "botanical", "monogram", "mehndi", "darkfloral", "marble", "stringlights", "polaroid", "editorial", "elegant", "luxe", "neon"],
+    templates: ["romantic", "blush", "porcelain", "noir", "coral", "deco", "arch", "celestial", "glass", "nikah", "shaadi", "suzani", "botanical", "monogram", "mehndi", "darkfloral", "marble", "stringlights", "polaroid", "editorial", "elegant", "luxe", "neon"],
     toLabel: "Couple's names",
     toPlaceholder: "Aisha & Bilal",
   },
