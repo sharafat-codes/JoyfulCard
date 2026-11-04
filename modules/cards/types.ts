@@ -25,15 +25,16 @@ export type TemplateId =
   | "darkfloral" | "marble" | "stringlights"
   | "nikah" | "shaadi" | "suzani" | "blush"
   | "deco" | "glass" | "arch" | "celestial"
-  | "porcelain" | "coral" | "noir";
+  | "porcelain" | "coral" | "noir"
+  | "portrait" | "archportrait";
 
 // NOTE: the tool explainers in modules/tools/extras.ts quote how many designs
 // each occasion offers and how many of them are Pro. Adding or moving a
 // template here makes that prose wrong — update it in the same change.
-// Every design is free to share (2026-10-29): while the site is new, a shared
-// card — seen by every guest — is worth more than a locked one. Premium sells
-// the event extras instead. `pro: true` on an entry re-locks that design in the
-// editor and marks it in the gallery.
+// Nearly every design is free to share (2026-10-29): while the site is new, a
+// shared card — seen by every guest — is worth more than a locked one. Premium
+// sells the event extras, plus the photo designs, which need the upload path.
+// `pro: true` locks a design in the editor and marks it in the gallery.
 export const CARD_TEMPLATES: { id: TemplateId; name: string; pro?: boolean }[] = [
   { id: "classic", name: "Classic" },
   { id: "festival", name: "Festival" },
@@ -46,6 +47,10 @@ export const CARD_TEMPLATES: { id: TemplateId; name: string; pro?: boolean }[] =
   { id: "porcelain", name: "Porcelain" },
   { id: "coral", name: "Coral Sunset" },
   { id: "noir", name: "Noir" },
+  // Photo designs: the uploaded photo IS the card. Premium, because a
+  // full-screen photo needs the upload path (the inline one is 224px).
+  { id: "portrait", name: "Portrait", pro: true },
+  { id: "archportrait", name: "Arch Portrait", pro: true },
   { id: "elegant", name: "Elegant" },
   { id: "playful", name: "Playful" },
   { id: "botanical", name: "Botanical" },
@@ -133,7 +138,7 @@ export const OCCASIONS: Record<Occasion, {
     effect: "confetti",
     theme: "festive",
     template: "classic",
-    templates: ["classic", "elegant", "coral", "noir", "deco", "glass", "celestial", "playful", "wish", "polaroid", "retro", "luxe", "neon"],
+    templates: ["portrait", "classic", "elegant", "coral", "noir", "deco", "glass", "celestial", "playful", "wish", "polaroid", "retro", "luxe", "neon"],
     toLabel: "Whose birthday is it?",
     toPlaceholder: "Name",
   },
@@ -145,7 +150,7 @@ export const OCCASIONS: Record<Occasion, {
     effect: "hearts",
     theme: "rose",
     template: "romantic",
-    templates: ["romantic", "blush", "porcelain", "noir", "coral", "deco", "arch", "celestial", "glass", "nikah", "shaadi", "suzani", "botanical", "monogram", "mehndi", "darkfloral", "marble", "stringlights", "polaroid", "editorial", "elegant", "luxe", "neon"],
+    templates: ["portrait", "archportrait", "romantic", "blush", "porcelain", "noir", "coral", "deco", "arch", "celestial", "glass", "nikah", "shaadi", "suzani", "botanical", "monogram", "mehndi", "darkfloral", "marble", "stringlights", "polaroid", "editorial", "elegant", "luxe", "neon"],
     toLabel: "Couple's names",
     toPlaceholder: "Aisha & Bilal",
   },
@@ -157,7 +162,7 @@ export const OCCASIONS: Record<Occasion, {
     effect: "hearts",
     theme: "rose",
     template: "romantic",
-    templates: ["romantic", "blush", "porcelain", "noir", "coral", "deco", "arch", "celestial", "glass", "nikah", "shaadi", "suzani", "botanical", "monogram", "mehndi", "darkfloral", "marble", "stringlights", "polaroid", "editorial", "elegant", "luxe", "neon"],
+    templates: ["portrait", "archportrait", "romantic", "blush", "porcelain", "noir", "coral", "deco", "arch", "celestial", "glass", "nikah", "shaadi", "suzani", "botanical", "monogram", "mehndi", "darkfloral", "marble", "stringlights", "polaroid", "editorial", "elegant", "luxe", "neon"],
     toLabel: "Couple's names",
     toPlaceholder: "Aisha & Bilal",
   },
@@ -169,7 +174,7 @@ export const OCCASIONS: Record<Occasion, {
     effect: "hearts",
     theme: "midnight",
     template: "elegant",
-    templates: ["romantic", "blush", "porcelain", "noir", "coral", "deco", "arch", "celestial", "glass", "botanical", "monogram", "darkfloral", "marble", "stringlights", "editorial", "polaroid", "elegant", "luxe", "neon"],
+    templates: ["portrait", "archportrait", "romantic", "blush", "porcelain", "noir", "coral", "deco", "arch", "celestial", "glass", "botanical", "monogram", "darkfloral", "marble", "stringlights", "editorial", "polaroid", "elegant", "luxe", "neon"],
     toLabel: "Names",
     toPlaceholder: "Aisha & Bilal",
   },
@@ -234,7 +239,7 @@ export const OCCASIONS: Record<Occasion, {
     effect: "hearts",
     theme: "rose",
     template: "romantic",
-    templates: ["romantic", "blush", "coral", "celestial", "glass", "botanical", "darkfloral", "editorial", "polaroid", "elegant", "luxe", "neon"],
+    templates: ["portrait", "romantic", "blush", "coral", "celestial", "glass", "botanical", "darkfloral", "editorial", "polaroid", "elegant", "luxe", "neon"],
     toLabel: "Who is it for?",
     toPlaceholder: "My Love",
   },
@@ -247,7 +252,7 @@ export const OCCASIONS: Record<Occasion, {
     effect: "confetti",
     theme: "ocean",
     template: "playful",
-    templates: ["playful", "botanical", "coral", "porcelain", "glass", "arch", "elegant", "romantic", "classic"],
+    templates: ["archportrait", "playful", "botanical", "coral", "porcelain", "glass", "arch", "elegant", "romantic", "classic"],
     toLabel: "Parents-to-be",
     toPlaceholder: "Emma & Jack",
   },
@@ -260,7 +265,7 @@ export const OCCASIONS: Record<Occasion, {
     effect: "confetti",
     theme: "midnight",
     template: "elegant",
-    templates: ["elegant", "editorial", "noir", "coral", "deco", "glass", "monogram", "polaroid", "classic", "luxe", "neon"],
+    templates: ["portrait", "elegant", "editorial", "noir", "coral", "deco", "glass", "monogram", "polaroid", "classic", "luxe", "neon"],
     toLabel: "Graduate's name",
     toPlaceholder: "Name",
   },
@@ -273,7 +278,7 @@ export const OCCASIONS: Record<Occasion, {
     effect: "hearts",
     theme: "rose",
     template: "romantic",
-    templates: ["romantic", "blush", "porcelain", "noir", "coral", "deco", "arch", "celestial", "glass", "nikah", "shaadi", "suzani", "botanical", "monogram", "mehndi", "darkfloral", "marble", "stringlights", "polaroid", "editorial", "elegant", "luxe", "neon"],
+    templates: ["portrait", "archportrait", "romantic", "blush", "porcelain", "noir", "coral", "deco", "arch", "celestial", "glass", "nikah", "shaadi", "suzani", "botanical", "monogram", "mehndi", "darkfloral", "marble", "stringlights", "polaroid", "editorial", "elegant", "luxe", "neon"],
     toLabel: "Couple's names",
     toPlaceholder: "Aisha & Bilal",
   },
@@ -288,6 +293,12 @@ export type CardData = {
   theme: CardTheme;
   /** Small downscaled JPEG data URI (embedded in the link), optional. */
   photo?: string;
+  /**
+   * Premium: a full-size uploaded photo (public https URL) for the designs
+   * where the photo fills the card. `photo` stays the small inline one that
+   * rides in the share link.
+   */
+  photoUrl?: string;
   music?: boolean;
   effect?: CardEffect;
   /** Pro: custom colors that override the theme. */
@@ -376,6 +387,14 @@ export const SITE_OCCASIONS: readonly Occasion[] = ["wedding", "engagement", "sa
  */
 export const EVENT_OCCASIONS: readonly Occasion[] = ["wedding", "engagement", "save-the-date", "anniversary", "baby-shower", "birthday", "graduation"];
 export const isEventOccasion = (o: Occasion) => EVENT_OCCASIONS.includes(o);
+
+/** The photo a template should show: the full-size upload when there is one. */
+export function cardPhoto(d: CardData): string | undefined {
+  return d.photoUrl || d.photo;
+}
+
+/** Designs built around a full-screen photo. */
+export const PHOTO_TEMPLATES: readonly TemplateId[] = ["portrait", "archportrait"];
 
 /** True when the card has anything to scroll down to. */
 export function hasSite(d: CardData): boolean {
@@ -554,6 +573,7 @@ export function normalizeCard(input: Partial<CardData> | null | undefined): Card
     typeof d.photo === "string" && d.photo.startsWith("data:image/") && d.photo.length < 200_000
       ? d.photo
       : undefined;
+  const photoUrl = typeof d.photoUrl === "string" && HTTPS.test(d.photoUrl) ? d.photoUrl : undefined;
   const custom =
     d.custom && HEX.test(d.custom.bg1 ?? "") && HEX.test(d.custom.bg2 ?? "") && HEX.test(d.custom.accent ?? "")
       ? { bg1: d.custom.bg1, bg2: d.custom.bg2, accent: d.custom.accent }
@@ -566,6 +586,7 @@ export function normalizeCard(input: Partial<CardData> | null | undefined): Card
     message: (d.message ?? "").toString().slice(0, 400) || occ.message,
     theme,
     photo,
+    photoUrl,
     music: Boolean(d.music),
     effect,
     custom,

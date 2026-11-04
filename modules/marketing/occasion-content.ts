@@ -21,7 +21,7 @@ export const OCCASION_CONTENT: Record<Occasion, OccasionContent> = {
     heading: "A wedding invitation your guests open on their phone",
     body: [
       "Most wedding invitations today arrive on WhatsApp, and a photographed card loses everything that made it beautiful. An animated invitation is made for that screen: it opens full-screen with motion and the Bridal Chorus, shows the couple's names and your message, and carries the date, venue and a map link inside it. Guests can add the event to their calendar in one tap and reply directly on the invitation.",
-      "There are twenty-three wedding designs, from soft pastels and botanicals to Nikah, Shaadi and Mehndi designs and Uzbek suzani embroidery, all free to share. With Premium the invitation becomes a full website — a countdown, the schedule for every function, a photo gallery, your own music and the guest list — all behind the same link.",
+      "There are twenty-five wedding designs, from soft pastels and botanicals to Nikah, Shaadi and Mehndi designs and Uzbek suzani embroidery, all free to share. With Premium the invitation becomes a full website — a countdown, the schedule for every function, a photo gallery, your own music and the guest list — all behind the same link.",
     ],
     faqs: [
       { q: "Can I include Mehndi, Nikah and Walima in one invitation?", a: "Yes. With Premium, the invitation website has a schedule where each function gets its own date, time, venue and note, so one link covers every event." },
@@ -33,7 +33,7 @@ export const OCCASION_CONTENT: Record<Occasion, OccasionContent> = {
     heading: "Announce the engagement with a card that opens like a gift",
     body: [
       "An engagement card does one of two jobs: sharing the news, or inviting people to celebrate it. Both work here. Write the announcement, add a photo of the two of you, and choose a design; the card opens with the names, your words and falling hearts or confetti. If there is a party or a ring ceremony, add the date, time and venue and the card grows an event panel with a calendar button and a map.",
-      "Engagement shares the twenty-three wedding designs, so the invitation you send for the engagement can match the one you later send for the wedding. RSVPs work the same way, and the full guest list with export is part of Premium.",
+      "Engagement shares the twenty-five wedding designs, so the invitation you send for the engagement can match the one you later send for the wedding. RSVPs work the same way, and the full guest list with export is part of Premium.",
     ],
     faqs: [
       { q: "Can I use the same design later for the wedding?", a: "Yes. Engagement, wedding and save-the-date share the same designs, so your invitations can match across every event." },
@@ -44,7 +44,7 @@ export const OCCASION_CONTENT: Record<Occasion, OccasionContent> = {
     heading: "Save the date, months before the invitation",
     body: [
       "A save-the-date goes out early — often months ahead — so guests can book travel and hold the day. It needs to be short: your names, the date, the city, and a way to put it straight into a calendar. This card does exactly that, with an optional countdown so the date stays in mind.",
-      "Because save-the-date uses the same twenty-three designs as the wedding, the later invitation can look like a continuation of this one rather than a new card. You can also turn on RSVPs if you want an early idea of who plans to come.",
+      "Because save-the-date uses the same twenty-five designs as the wedding, the later invitation can look like a continuation of this one rather than a new card. You can also turn on RSVPs if you want an early idea of who plans to come.",
     ],
     faqs: [
       { q: "How early should a save-the-date go out?", a: "Commonly six to eight months before the wedding, and earlier for a destination wedding or when many guests travel from abroad." },
@@ -55,7 +55,7 @@ export const OCCASION_CONTENT: Record<Occasion, OccasionContent> = {
     heading: "A birthday card or party invitation that moves",
     body: [
       "A birthday card here is a link rather than a picture: it opens with balloons, confetti or stars, the birthday person's photo in a frame, your message, and Happy Birthday playing once they tap. It is quick to make and arrives instantly wherever they already chat.",
-      "If you are throwing a party, add the date, time and place and the same card becomes an invitation, with RSVPs so you know how many to cater for. There are thirteen birthday designs, all free, from classic balloons to a candle to blow out and a retro poster.",
+      "If you are throwing a party, add the date, time and place and the same card becomes an invitation, with RSVPs so you know how many to cater for. There are fourteen birthday designs, from classic balloons to a candle to blow out and a retro poster.",
     ],
     faqs: [
       { q: "Can I add a photo?", a: "Yes. The photo is resized in your browser and appears in a frame on the card." },
@@ -66,10 +66,10 @@ export const OCCASION_CONTENT: Record<Occasion, OccasionContent> = {
     heading: "Baby shower invitations, soft and simple",
     body: [
       "A baby shower invitation is usually sent by a friend or relative to a small circle, and what guests need is clear: when, where, who it is for, and whether to RSVP. The designs here are gentle and playful, and the card plays Twinkle, Twinkle, Little Star when it opens.",
-      "All nine baby shower designs are free. Add the event details for a calendar button and map, and turn on RSVPs to see the headcount; Premium adds the full guest list, the invitation website and downloads.",
+      "There are ten baby shower designs. Add the event details for a calendar button and map, and turn on RSVPs to see the headcount; Premium adds the full guest list, the invitation website and downloads.",
     ],
     faqs: [
-      { q: "Are the baby shower designs free?", a: "Yes — all nine baby shower designs are free to use and share." },
+      { q: "Are the baby shower designs free?", a: "Yes — nine of the ten baby shower designs are free to use and share." },
       { q: "Can I collect RSVPs?", a: "Yes. Save the invitation with RSVPs on and guests reply on the card; you see the count in your dashboard." },
     ],
   },
@@ -77,7 +77,7 @@ export const OCCASION_CONTENT: Record<Occasion, OccasionContent> = {
     heading: "An anniversary card made for two",
     body: [
       "Anniversary cards tend to be private and personal: one message, for one person, about years together. The designs lean dark and elegant, with floating hearts and Canon in D, and a photo of the two of you if you add one.",
-      "If you are marking the date with a dinner or a party for family, add the date and venue and the card becomes an invitation. There are nineteen anniversary designs, all free to share.",
+      "If you are marking the date with a dinner or a party for family, add the date and venue and the card becomes an invitation. There are twenty-one anniversary designs, all free to share.",
     ],
     faqs: [
       { q: "Can I send it privately?", a: "Yes. The card is a link only you share; it is not listed anywhere and search engines do not index it." },
@@ -88,7 +88,7 @@ export const OCCASION_CONTENT: Record<Occasion, OccasionContent> = {
     heading: "Graduation cards and party invitations",
     body: [
       "Graduation is two moments: congratulating the graduate, and inviting people to celebrate. This card does both. Write a message for the graduate with their photo, or add a date and venue to invite family and friends to the party, with Pomp and Circumstance playing as it opens.",
-      "There are eleven graduation designs, all free to share. A Premium download turns the card into an image or a short video for social media.",
+      "There are twelve graduation designs, all free to share. A Premium download turns the card into an image or a short video for social media.",
     ],
     faqs: [
       { q: "Can I send it to someone abroad?", a: "Yes. It is a link, so it arrives instantly anywhere and opens in any phone browser without an app." },
@@ -98,7 +98,7 @@ export const OCCASION_CONTENT: Record<Occasion, OccasionContent> = {
     heading: "A Valentine's card that is more than a picture",
     body: [
       "A Valentine's card works best when it is personal: their name, your words, and something that feels made rather than forwarded. This one opens with floating hearts and Canon in D, and can carry a photo of the two of you.",
-      "There are twelve designs, all free to share. The card is shared as a private link, so it reaches only the person you send it to.",
+      "There are thirteen designs. The card is shared as a private link, so it reaches only the person you send it to.",
     ],
     faqs: [
       { q: "Will they see who sent it?", a: "Only if you add your name in the From field. You can leave it blank." },

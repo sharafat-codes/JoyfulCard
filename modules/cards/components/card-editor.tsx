@@ -27,7 +27,7 @@ import {
   SITE_OCCASIONS, SITE_LIMITS, isEventOccasion,
   type CardData, type CardTheme, type CardEffect, type TemplateId, type Occasion,
   type StyleElement, type ElemStyle, type FontKey, type CardEvent,
-  type CardSite, type SiteStory, storyHeading, type SiteEvent, type SiteContact,
+  type CardSite, type SiteStory, storyHeading, PHOTO_TEMPLATES, type SiteEvent, type SiteContact,
 } from "@/modules/cards/types";
 import { cardShareUrl } from "@/modules/cards/share";
 
@@ -113,6 +113,8 @@ const SWATCH: Record<TemplateId, { bg: string; accent: string; serif?: boolean; 
   porcelain: { bg: "radial-gradient(circle at 50% 50%,#ffffff 45%,#dfe7f5)", accent: "#1f3f8f", serif: true },
   coral: { bg: "linear-gradient(180deg,#ff6f59,#ffb088 60%,#ffe4cf)", accent: "#ffffff" },
   noir: { bg: "#0b0b0b", accent: "#f4f1ea" },
+  portrait: { bg: "linear-gradient(180deg,#c98f73,#2a1d1a)", accent: "#f3dcc2", serif: true },
+  archportrait: { bg: "radial-gradient(circle at 50% 35%,#c9a08f 30%,#f6f1e8 32%)", accent: "#b89968", serif: true },
 };
 
 const inputCls =
@@ -322,6 +324,12 @@ export function CardEditor({ occasion = "birthday", initialCard, cardId, initial
   }
   const cur = resolveTheme(normalizeCard(data));
   const occ = OCCASIONS[data.occasion];
+  // Premium designs open from the gallery for anyone, so people can see their
+  // own words on them. What needs Premium is sending one: sharing, saving and
+  // downloads (downloads already need it for any design).
+  const designInfo = CARD_TEMPLATES.find((t) => t.id === data.template);
+  const designLocked = !pro && !!designInfo?.pro;
+  const freeDesign = (occ.templates as TemplateId[]).find((id) => !CARD_TEMPLATES.find((t) => t.id === id)?.pro);
 
   /**
    * The link that actually gets sent to people.
@@ -514,6 +522,23 @@ ${await trackedUrl()}`;
     }
   }
 
+  // Full-size photo for the photo designs: the upload path, not the inline
+  // 224px avatar, because it fills the screen.
+  async function onFullPhoto(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    setPhotoError("");
+    setUploading("photo");
+    try {
+      set("photoUrl", await uploadCardMedia(file, "image"));
+    } catch (err) {
+      setPhotoError(err instanceof Error ? err.message : "Upload failed. Please try again.");
+    } finally {
+      setUploading("");
+    }
+  }
+
   async function onStoryPhoto(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     e.target.value = "";
@@ -687,6 +712,31 @@ ${await trackedUrl()}`;
 
         {/* Extras */}
         <Section icon={ImageIcon} label="Extras">
+          {PHOTO_TEMPLATES.includes(data.template) && (
+            <div className="rounded-xl border border-primary/30 bg-primary/5 p-3">
+              <div className="flex items-center gap-3">
+                {data.photoUrl ? (
+                  <>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={data.photoUrl} alt="" className="h-16 w-12 rounded-lg object-cover ring-2 ring-primary/30" />
+                    <div className="text-sm">
+                      <div className="font-medium">Your photo is on the card</div>
+                      <button type="button" onClick={() => set("photoUrl", undefined)} className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground">
+                        <XIcon className="size-3" /> Remove
+                      </button>
+                    </div>
+                  </>
+                ) : (
+                  <label className={"inline-flex cursor-pointer items-center gap-2 rounded-lg border border-dashed border-primary/40 px-3 py-2 text-sm font-medium hover:bg-primary/10 " + (uploading ? "pointer-events-none opacity-60" : "")}>
+                    {uploading === "photo" ? <LoaderCircleIcon className="size-4 animate-spin" /> : <ImagePlusIcon className="size-4" />}
+                    {uploading === "photo" ? "Uploading…" : "Add your photo — it fills the card"}
+                    <input type="file" accept="image/*" onChange={onFullPhoto} className="hidden" disabled={!pro || !!uploading} />
+                  </label>
+                )}
+              </div>
+              <p className="mt-2 text-xs text-muted-foreground">A portrait photo works best. It&apos;s resized for phones automatically{!loggedIn ? " — sign in first so it can be saved" : ""}.</p>
+            </div>
+          )}
           <div className="flex items-center gap-3">
             {data.photo ? (
               <>
@@ -1066,6 +1116,28 @@ ${await trackedUrl()}`;
           </div>
 
           <div className="mx-auto mt-5 flex w-full max-w-[280px] flex-col gap-2">
+            {designLocked ? (
+              <div className="rounded-2xl border border-primary/30 bg-gradient-to-br from-primary/[0.08] to-transparent p-4 text-center">
+                <span className="mx-auto mb-2 grid size-8 place-items-center rounded-full bg-primary/10">
+                    <LockIcon className="size-4 text-primary" />
+                  </span>
+                <p className="text-sm font-semibold">
+                  {designInfo?.name} is a Premium design
+                </p>
+                <p className="mt-1.5 text-xs text-muted-foreground">
+                  You&apos;re previewing it free. Unlock Premium to add your photo, share it, save it and download it{sellPass ? ` — ${priceLabel}, one payment for every design.` : "."}
+                </p>
+                <Button onClick={startUpgrade} disabled={paying} className="mt-3 w-full">
+                  <SparklesIcon className="size-4" /> {sellPass ? `Unlock — ${priceLabel} once` : "Unlock Premium"}
+                </Button>
+                {freeDesign && (
+                  <Button variant="ghost" onClick={() => set("template", freeDesign)} className="mt-1 w-full text-xs text-muted-foreground">
+                    Use a free design instead
+                  </Button>
+                )}
+              </div>
+            ) : (
+            <>
             <Button onClick={shareWhatsApp} disabled={!origin || sharing} className="w-full bg-[#25D366] text-white hover:bg-[#1fb857]">
               <WhatsAppIcon /> {sharing ? "Preparing link…" : "Share on WhatsApp"}
             </Button>
@@ -1141,6 +1213,8 @@ ${await trackedUrl()}`;
                 </label>
               </div>
             ) : null}
+            </>
+            )}
           </div>
         </div>
       </div>

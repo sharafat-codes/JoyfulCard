@@ -35,6 +35,8 @@ import { CardCelestial } from "@/modules/cards/templates/card-celestial";
 import { CardPorcelain } from "@/modules/cards/templates/card-porcelain";
 import { CardCoral } from "@/modules/cards/templates/card-coral";
 import { CardNoir } from "@/modules/cards/templates/card-noir";
+import { CardPortrait } from "@/modules/cards/templates/card-portrait";
+import { CardArchPortrait } from "@/modules/cards/templates/card-arch-portrait";
 import { playCardMusic } from "@/modules/cards/music";
 
 const TEMPLATES: Record<TemplateId, React.ComponentType<{ data: CardData; fireKey?: number }>> = {
@@ -66,6 +68,8 @@ const TEMPLATES: Record<TemplateId, React.ComponentType<{ data: CardData; fireKe
   porcelain: CardPorcelain,
   coral: CardCoral,
   noir: CardNoir,
+  portrait: CardPortrait,
+  archportrait: CardArchPortrait,
 };
 
 /**

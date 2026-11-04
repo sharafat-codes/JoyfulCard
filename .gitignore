@@ -52,3 +52,6 @@ LAUNCH.md
 
 # uploaded invitation media (local dev)
 /uploads/
+
+# Local screen recordings dropped into public/ for reference
+public/Screen Recording*.mp4

@@ -6,7 +6,8 @@ import { getCurrentUser } from "@/lib/dal";
 import { prisma } from "@/lib/prisma";
 import { sendEmail, renderActionEmail } from "@/lib/email";
 import { SITE_URL } from "@/lib/site";
-import { normalizeCard, OCCASIONS, type CardData } from "@/modules/cards/types";
+import { isPro } from "@/lib/plans";
+import { normalizeCard, CARD_TEMPLATES, OCCASIONS, type CardData } from "@/modules/cards/types";
 
 export type SaveResult = { ok: true; id: string; shortCode: string } | { ok: false; error: string };
 
@@ -79,11 +80,25 @@ function makeCode(): string {
 }
 
 /** Create a new saved card for the signed-in user. */
+const PREMIUM_DESIGN_ERROR = "This is a Premium design. Unlock Premium to save and share it, or pick a free design.";
+
+/**
+ * Previewing a Premium design is free; publishing one is not. The editor
+ * already swaps its share buttons for an unlock prompt, this is the same rule
+ * on the server.
+ */
+async function premiumDesignLocked(card: CardData) {
+  if (!CARD_TEMPLATES.find((t) => t.id === card.template)?.pro) return false;
+  const user = await getCurrentUser();
+  return !isPro((user as { plan?: string } | null)?.plan ?? "FREE");
+}
+
 export async function saveCard(input: { title?: string; data: CardData }): Promise<SaveResult> {
   const user = await getCurrentUser();
   if (!user) return { ok: false, error: "Please sign in to save cards." };
   const userId = (user as { id: string }).id;
   const card = normalizeCard(input.data);
+  if (await premiumDesignLocked(card)) return { ok: false, error: PREMIUM_DESIGN_ERROR };
   const title = (input.title ?? "").toString().trim().slice(0, 80) || autoTitle(card);
   const json = JSON.stringify(card);
   // Retry a few times on the (rare) short-code collision.
@@ -110,6 +125,7 @@ export async function updateCard(id: string, input: { title?: string; data: Card
   if (!user) return { ok: false, error: "Please sign in." };
   const userId = (user as { id: string }).id;
   const card = normalizeCard(input.data);
+  if (await premiumDesignLocked(card)) return { ok: false, error: PREMIUM_DESIGN_ERROR };
   try {
     const existing = await prisma.card.findFirst({ where: { id, userId }, select: { id: true, shortCode: true } });
     if (!existing) return { ok: false, error: "Card not found." };
@@ -168,6 +184,7 @@ async function ensureTrackedCard(
     }
   }
 
+  if (await premiumDesignLocked(card)) return null;
   const user = await getCurrentUser();
   const userId = (user as { id?: string } | null)?.id ?? null;
   for (let a = 0; a < 5; a++) {

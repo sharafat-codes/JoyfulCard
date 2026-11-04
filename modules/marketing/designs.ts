@@ -1,4 +1,7 @@
-import { CARD_TEMPLATES, OCCASIONS, defaultCard, type CardData, type Occasion, type TemplateId } from "@/modules/cards/types";
+import { CARD_TEMPLATES, OCCASIONS, defaultCard, type CardData, type Occasion, type TemplateId, PHOTO_TEMPLATES } from "@/modules/cards/types";
+
+/** An abstract couple-at-dusk image, so photo designs preview as intended. Relative: it must work on any host. */
+export const SAMPLE_PHOTO = "/sample-couple.jpg";
 
 export type DesignStyle = "classic" | "modern" | "luxury" | "cultural" | "playful";
 
@@ -40,6 +43,8 @@ const META: Record<TemplateId, { style: DesignStyle; blurb: string }> = {
   porcelain: { style: "classic", blurb: "Blue-and-white china — cobalt toile and a plate that slowly turns." },
   coral: { style: "playful", blurb: "A sun rising into a coral sky — warm and friendly." },
   noir: { style: "modern", blurb: "Black, white and huge type — the poster look." },
+  portrait: { style: "modern", blurb: "Your photo fills the card — names in script over a soft fade." },
+  archportrait: { style: "classic", blurb: "Your photo in a tall arch on ivory, names in thin capitals." },
 };
 
 export type Design = {
@@ -68,5 +73,7 @@ export function previewCard(d: Design, occasion?: Occasion): CardData {
   const card = defaultCard(occ);
   card.template = d.id;
   card.music = false;
+  // Photo designs are nothing without a photo; previews use an abstract one.
+  if (PHOTO_TEMPLATES.includes(d.id)) card.photoUrl = SAMPLE_PHOTO;
   return card;
 }
