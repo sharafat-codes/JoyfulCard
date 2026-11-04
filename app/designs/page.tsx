@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { SiteHeader } from "@/modules/marketing/components/site-header";
 import { SiteFooter } from "@/modules/marketing/components/site-footer";
 import { DesignGallery } from "@/modules/marketing/components/design-gallery";
+import { CustomDesignCta } from "@/modules/marketing/components/custom-design-cta";
 import { DESIGNS } from "@/modules/marketing/designs";
 import { ogImageUrl } from "@/lib/og";
 
@@ -25,6 +26,7 @@ export default function DesignsPage() {
           </p>
         </div>
         <DesignGallery />
+        <CustomDesignCta className="mt-16" />
       </main>
       <SiteFooter />
     </>

@@ -6,6 +6,7 @@ import { SiteHeader } from "@/modules/marketing/components/site-header";
 import { SiteFooter } from "@/modules/marketing/components/site-footer";
 import { Button } from "@/components/ui/button";
 import { PremiumCta } from "@/modules/billing/components/premium-cta";
+import { CustomDesignCta } from "@/modules/marketing/components/custom-design-cta";
 import { PASS_DAYS, PASS_PRICE } from "@/lib/pro-pass";
 import { ogImageUrl } from "@/lib/og";
 
@@ -64,6 +65,7 @@ export default function PricingPage() {
             </p>
           </section>
         </div>
+        <CustomDesignCta compact className="mt-6" />
       </main>
       <SiteFooter />
     </>

@@ -23,6 +23,8 @@ export async function POST(req: Request) {
   const phone = String(data.phone ?? "").replace(/[^\d+ ()-]/g, "").trim().slice(0, 24);
   const category = String(data.category ?? "").trim();
   const message = String(data.message ?? "").trim().slice(0, 5000);
+  const reference = String(data.reference ?? "").trim().slice(0, 500);
+  const refUrl = /^https?:\/\/\S+$/i.test(reference) ? reference : "";
   const honeypot = String(data.website ?? "").trim();
 
   // Bots fill the hidden honeypot — silently accept and drop.
@@ -42,6 +44,7 @@ export async function POST(req: Request) {
     <p style="margin:0 0 4px;"><strong>Name:</strong> ${esc(name)}</p>
     <p style="margin:0 0 4px;"><strong>Email:</strong> ${esc(email)}</p>
     ${phone ? `<p style="margin:0 0 4px;"><strong>WhatsApp:</strong> <a href="https://wa.me/${phone.replace(/\D/g, "")}">${esc(phone)}</a></p>` : ""}
+    ${refUrl ? `<p style="margin:0 0 4px;"><strong>Reference:</strong> <a href="${esc(refUrl)}">${esc(refUrl)}</a></p>` : ""}
     <div style="white-space:pre-wrap;border-top:1px solid #e4e4e7;margin-top:12px;padding-top:12px;" dir="auto">${esc(message)}</div>
   </div>`;
 

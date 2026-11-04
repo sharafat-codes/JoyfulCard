@@ -5,6 +5,7 @@ import { OCCASIONS, isEventOccasion, type Occasion } from "@/modules/cards/types
 import { CardEditor } from "@/modules/cards/components/card-editor";
 import { SiteHeader } from "@/modules/marketing/components/site-header";
 import { SiteFooter } from "@/modules/marketing/components/site-footer";
+import { CustomDesignCta } from "@/modules/marketing/components/custom-design-cta";
 import { FEATURED_OCCASIONS } from "@/modules/marketing/occasions";
 import { ogImageUrl } from "@/lib/og";
 import { SITE_URL } from "@/lib/site";
@@ -78,6 +79,8 @@ export default async function CreateOccasionPage({ params }: { params: Params })
             ))}
           </div>
         </section>
+
+        <CustomDesignCta className="mt-16" />
 
         <JsonLd
           data={{
