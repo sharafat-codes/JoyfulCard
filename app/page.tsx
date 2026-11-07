@@ -12,7 +12,9 @@ import { DESIGNS, previewCard } from "@/modules/marketing/designs";
 import { sitePalette } from "@/modules/cards/palette";
 import { OCCASIONS, defaultCard, type Occasion, type TemplateId } from "@/modules/cards/types";
 import { Button } from "@/components/ui/button";
-import { siteConfig } from "@/lib/site";
+import { WalkthroughVideo } from "@/modules/marketing/components/walkthrough-video";
+import { WALKTHROUGH, isoDuration } from "@/modules/marketing/walkthrough";
+import { siteConfig, SITE_URL } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 /** A preview card for a design, worded for the occasion. */
@@ -91,8 +93,33 @@ export default function HomePage() {
   const to = siteConfig.brand.gradientTo;
   const faqLd = {
     "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    "@graph": [
+      {
+        "@type": "FAQPage",
+        mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+      },
+      // The walkthrough with its chapters as key moments. Each clip's url seeks
+      // the homepage video to that chapter (?t=), which is what Google requires.
+      {
+        "@type": "VideoObject",
+        name: WALKTHROUGH.name,
+        description: WALKTHROUGH.description,
+        thumbnailUrl: `${SITE_URL}${WALKTHROUGH.poster}`,
+        contentUrl: `${SITE_URL}${WALKTHROUGH.src}`,
+        embedUrl: `${SITE_URL}/#how-it-works`,
+        uploadDate: WALKTHROUGH.uploadDate,
+        duration: isoDuration(WALKTHROUGH.duration),
+        inLanguage: "en",
+        publisher: { "@id": `${SITE_URL}/#org` },
+        hasPart: WALKTHROUGH.chapters.map((c) => ({
+          "@type": "Clip",
+          name: c.name,
+          startOffset: c.start,
+          endOffset: c.end,
+          url: `${SITE_URL}/?t=${Math.floor(c.start)}#how-it-works`,
+        })),
+      },
+    ],
   };
 
   return (
@@ -185,30 +212,11 @@ export default function HomePage() {
             <p className="mx-auto mt-3 max-w-xl text-muted-foreground">Five steps, all on your phone, about five minutes. No account needed until you want to save.</p>
           </div>
           <div className="mt-12 grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-            <div className="lg:sticky lg:top-24 lg:self-start">
-              <div className="rounded-3xl p-6 text-center sm:p-8" style={{ background: `linear-gradient(160deg, ${from}14, ${to}12)` }}>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">Step by step</p>
-                <p className="mt-2 font-heading text-2xl font-semibold leading-tight">
-                  How to create <span className="text-primary">your invitation</span>
-                </p>
-                <p className="mt-1.5 text-xs text-muted-foreground">5 steps · on your phone · about 5 minutes</p>
-                <PhoneFrame card={card("arch", "wedding")} className="mx-auto mt-6 w-[62%] max-w-[240px]" />
-              </div>
-            </div>
-            <ol className="flex flex-col gap-3">
-              {STEPS.map((s, i) => (
-                <li key={s.title} className="flex gap-4 rounded-2xl border border-border/70 bg-card p-5 shadow-sm">
-                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-primary/10 text-sm font-bold text-primary">{i + 1}</span>
-                  <div>
-                    <h3 className="font-semibold">{s.title}</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{s.body}</p>
-                  </div>
-                </li>
-              ))}
+            <WalkthroughVideo steps={STEPS}>
               <li className="pt-2">
                 <Button size="lg" render={<Link href="/designs" />}>Choose your design <ArrowRightIcon className="size-4" /></Button>
               </li>
-            </ol>
+            </WalkthroughVideo>
           </div>
         </section>
 

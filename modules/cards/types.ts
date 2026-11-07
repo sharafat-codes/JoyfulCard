@@ -448,7 +448,11 @@ function cleanEvent(input: unknown): CardEvent | undefined {
   return out.date || out.time || out.venue || out.address ? out : undefined;
 }
 
-const HTTPS = /^https:\/\/[^\s"'<>]{1,500}$/;
+// Media must be https. On a dev machine uploads are served from http://localhost,
+// so the check relaxes there; production stays https-only.
+const HTTPS = process.env.NODE_ENV === "production"
+  ? /^https:\/\/[^\s"'<>]{1,500}$/
+  : /^https?:\/\/[^\s"'<>]{1,500}$/;
 
 /**
  * Validates the website sections. Lists are capped, strings trimmed and cut,
