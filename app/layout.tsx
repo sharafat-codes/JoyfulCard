@@ -9,6 +9,7 @@ import { ImpersonationBanner } from "@/components/impersonation-banner";
 import { siteConfig, SITE_URL } from "@/lib/site";
 import { ogImageUrl } from "@/lib/og";
 import { JsonLd } from "@/components/json-ld";
+import { CARD_LANGS } from "@/modules/cards/i18n";
 
 const defaultOg = ogImageUrl({ eyebrow: "Invitations & cards", title: "Invitations your guests will open twice", subtitle: siteConfig.tagline });
 
@@ -71,10 +72,26 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                 // Google: logo at least 112x112px, in a Google Images format.
                 logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png`, width: 512, height: 512 },
                 description: siteConfig.description,
+                slogan: siteConfig.tagline,
+                foundingDate: "2026",
                 email: "sharafat.codes@gmail.com",
                 founder: { "@type": "Person", name: siteConfig.founder, sameAs: [siteConfig.social.linkedin] },
+                // Only facts: the languages the cards and support actually work in,
+                // and where the designs are made for. No keyword lists.
+                contactPoint: {
+                  "@type": "ContactPoint",
+                  contactType: "customer support",
+                  email: "sharafat.codes@gmail.com",
+                  url: `${SITE_URL}/contact`,
+                  availableLanguage: CARD_LANGS.map((l) => l.id),
+                },
+                areaServed: [
+                  { "@type": "Place", name: "Worldwide" },
+                  ...["Pakistan", "India", "United Arab Emirates", "Saudi Arabia", "Uzbekistan", "United Kingdom"].map((name) => ({ "@type": "Country", name })),
+                ],
+                knowsAbout: ["Wedding invitations", "Nikah and Mehndi invitations", "Engagement invitations", "Eid cards", "Digital invitations with RSVP", "Invitation websites"],
               },
-              { "@type": "WebSite", "@id": `${SITE_URL}/#site`, name: siteConfig.name, url: SITE_URL, publisher: { "@id": `${SITE_URL}/#org` } },
+              { "@type": "WebSite", "@id": `${SITE_URL}/#site`, name: siteConfig.name, url: SITE_URL, inLanguage: "en", publisher: { "@id": `${SITE_URL}/#org` } },
             ],
           }}
         />
