@@ -115,6 +115,9 @@ export function DesignGallery() {
                     <div className="mt-0.5 line-clamp-2 text-xs text-muted-foreground">{d.blurb}</div>
                   </div>
                 </Link>
+                <Link href={`/designs/${d.id}`} className="mt-1.5 inline-block text-xs font-medium text-primary hover:underline">
+                  About this design →
+                </Link>
               </li>
             );
           })}

@@ -46,7 +46,7 @@ export function GET() {
     if (!ds.length) continue;
     push(`### ${st.label}`);
     for (const d of ds) {
-      push(`- ${d.name}${d.pro ? " (Premium)" : ""}: ${d.blurb} For ${d.occasions.map((o) => OCCASIONS[o].label).join(", ")}.`);
+      push(`- [${d.name}](${SITE_URL}/designs/${d.id})${d.pro ? " (Premium)" : ""}: ${d.blurb} For ${d.occasions.map((o) => OCCASIONS[o].label).join(", ")}.`);
     }
   }
   push("");

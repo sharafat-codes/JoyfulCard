@@ -272,7 +272,7 @@ export default function HomePage() {
                     <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">{d.blurb}</p>
                     <div className="mt-auto flex flex-col gap-2 pt-4 sm:flex-row">
                       <Button size="sm" className="flex-1" render={<Link href={`/create/${f.occasion}?template=${f.id}`} />}>Create</Button>
-                      <Button size="sm" variant="outline" className="flex-1" render={<Link href={`/designs?occasion=${f.occasion}`} />}>View</Button>
+                      <Button size="sm" variant="outline" className="flex-1" render={<Link href={`/designs/${f.id}`} />}>View</Button>
                     </div>
                   </div>
                 </li>
