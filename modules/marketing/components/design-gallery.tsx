@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { LockIcon } from "lucide-react";
 
-import { DESIGNS, DESIGN_STYLES, previewCard, type DesignStyle } from "@/modules/marketing/designs";
+import { DESIGNS, DESIGN_STYLES, previewAlt, previewCard, previewImage, type DesignStyle } from "@/modules/marketing/designs";
 import { FEATURED_OCCASIONS } from "@/modules/marketing/occasions";
 import { DesignTile } from "@/modules/cards/components/design-tile";
 import { OCCASIONS, type Occasion } from "@/modules/cards/types";
@@ -103,7 +103,7 @@ export function DesignGallery() {
               <li key={d.id} className="group">
                 <Link href={`/create/${occ}?template=${d.id}`} className="block">
                   <div className="relative">
-                    <DesignTile card={previewCard(d, occ)} className="ring-1 ring-border transition-shadow group-hover:ring-primary/60" />
+                    <DesignTile card={previewCard(d, occ)} poster={previewImage(d.id, occ)} alt={previewAlt(d, occ)} className="ring-1 ring-border transition-shadow group-hover:ring-primary/60" />
                     {d.pro && (
                       <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full bg-black/55 px-2 py-0.5 text-[11px] font-medium text-white backdrop-blur-sm">
                         <LockIcon className="size-3" /> Premium

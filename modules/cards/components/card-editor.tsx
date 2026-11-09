@@ -250,10 +250,14 @@ export function CardEditor({ occasion = "birthday", initialCard, cardId, initial
   // page stays static; only templates this occasion offers are honoured.
   React.useEffect(() => {
     if (initialCard) return;
-    const t = new URLSearchParams(window.location.search).get("template");
+    const q = new URLSearchParams(window.location.search);
+    const t = q.get("template");
     if (t && (OCCASIONS[occasion].templates as string[]).includes(t)) {
       setData((d) => ({ ...d, template: t as TemplateId }));
     }
+    // `?message=` arrives from the wording examples on the occasion page.
+    const m = q.get("message")?.trim().slice(0, 400);
+    if (m) setData((d) => ({ ...d, message: m }));
   }, [initialCard, occasion]);
 
   React.useEffect(() => {

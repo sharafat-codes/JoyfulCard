@@ -8,7 +8,7 @@ import { SiteFooter } from "@/modules/marketing/components/site-footer";
 import { CustomDesignCta } from "@/modules/marketing/components/custom-design-cta";
 import { DesignPreview, DesignShare } from "@/modules/marketing/components/design-page-client";
 import { DesignTile } from "@/modules/cards/components/design-tile";
-import { DESIGNS, DESIGN_STYLES, previewCard } from "@/modules/marketing/designs";
+import { DESIGNS, DESIGN_STYLES, previewAlt, previewCard, previewImage } from "@/modules/marketing/designs";
 import { DESIGN_COPY } from "@/modules/marketing/design-copy";
 import { FEATURED_OCCASIONS } from "@/modules/marketing/occasions";
 import { OCCASIONS, isEventOccasion, type TemplateId } from "@/modules/cards/types";
@@ -51,7 +51,11 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     openGraph: {
       title: `${d.name} · ${siteConfig.name}`,
       description,
-      images: [{ url: ogImageUrl({ eyebrow: "Design", title: d.name, subtitle: d.blurb }), width: 1200, height: 630 }],
+      // The design itself, then the branded card: WhatsApp and Google Images pick the first.
+      images: [
+        { url: previewImage(d.id, first), width: 360, height: 640, alt: previewAlt(d, first) },
+        { url: ogImageUrl({ eyebrow: "Design", title: d.name, subtitle: d.blurb }), width: 1200, height: 630 },
+      ],
     },
   };
 }
@@ -166,7 +170,12 @@ export default async function DesignPage({ params }: { params: Params }) {
               {related.map((r) => (
                 <li key={r.id} className="group">
                   <Link href={`/designs/${r.id}`} className="block">
-                    <DesignTile card={previewCard(r, r.occasions.includes(primary) ? primary : r.occasions[0])} className="ring-1 ring-border transition-shadow group-hover:ring-primary/60" />
+                    <DesignTile
+                      card={previewCard(r, r.occasions.includes(primary) ? primary : r.occasions[0])}
+                      poster={previewImage(r.id, r.occasions.includes(primary) ? primary : r.occasions[0])}
+                      alt={previewAlt(r, r.occasions.includes(primary) ? primary : r.occasions[0])}
+                      className="ring-1 ring-border transition-shadow group-hover:ring-primary/60"
+                    />
                     <div className="mt-2.5 font-heading text-base font-semibold group-hover:text-primary">{r.name}</div>
                     <div className="mt-0.5 line-clamp-2 text-xs text-muted-foreground">{r.blurb}</div>
                   </Link>

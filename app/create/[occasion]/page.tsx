@@ -11,6 +11,8 @@ import { ogImageUrl } from "@/lib/og";
 import { SITE_URL } from "@/lib/site";
 import { JsonLd } from "@/components/json-ld";
 import { OCCASION_CONTENT } from "@/modules/marketing/occasion-content";
+import { OCCASION_SEO } from "@/modules/marketing/occasion-seo";
+import { OccasionDesigns, OccasionWording, occasionDesignsLd } from "@/modules/marketing/components/occasion-sections";
 
 type Params = Promise<{ occasion: string }>;
 
@@ -28,9 +30,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { occasion } = await params;
   const o = lookup(occasion);
   if (!o) return {};
-  const kind = isEventOccasion(o.id) ? "invitation" : "card";
-  const title = `${o.title} ${kind === "card" ? "Card" : "Invitation"} Maker`;
-  const description = `Make an animated ${o.title} ${kind} in minutes and share it as one link on WhatsApp. ${o.blurb}`;
+  const seo = OCCASION_SEO[o.id as Occasion];
+  const title = seo.title;
+  const description = seo.description;
   return {
     title,
     description,
@@ -46,6 +48,7 @@ export default async function CreateOccasionPage({ params }: { params: Params })
   const occ = OCCASIONS[o.id as Occasion];
   const event = isEventOccasion(o.id);
   const content = OCCASION_CONTENT[o.id as Occasion];
+  const seo = OCCASION_SEO[o.id as Occasion];
   const name = `${o.title} ${event ? "Invitation" : "Card"} Maker`;
   const url = `${SITE_URL}/create/${o.id}`;
 
@@ -55,14 +58,19 @@ export default async function CreateOccasionPage({ params }: { params: Params })
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
         <div className="mb-6">
           <p className="text-xs font-medium uppercase tracking-[0.18em] text-primary">{occ.eyebrow}</p>
-          <h1 className="mt-1 font-heading text-3xl font-semibold tracking-tight">{o.title} {event ? "invitation" : "card"}</h1>
+          <h1 className="mt-1 font-heading text-3xl font-semibold tracking-tight">{seo.h1}</h1>
           <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
             {event
               ? "Fill in the details, pick a design, and share the link. Guests tap it and the card opens with music and motion."
               : "Write your wishes, pick a design, and share the link. Whoever opens it sees an animated card with music."}
           </p>
         </div>
-        <CardEditor occasion={o.id} />
+        <div id="editor" className="scroll-mt-20">
+          <CardEditor occasion={o.id} />
+        </div>
+
+        <OccasionDesigns occasion={o.id as Occasion} />
+        <OccasionWording occasion={o.id as Occasion} />
 
         <section className="mx-auto mt-16 max-w-3xl">
           <h2 className="font-heading text-2xl font-semibold tracking-tight">{content.heading}</h2>
@@ -103,6 +111,8 @@ export default async function CreateOccasionPage({ params }: { params: Params })
                   { "@type": "ListItem", position: 3, name, item: url },
                 ],
               },
+              // The designs on this page as a list, each pointing at its own page and image.
+              occasionDesignsLd(o.id as Occasion),
             ],
           }}
         />

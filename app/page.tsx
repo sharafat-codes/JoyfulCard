@@ -8,7 +8,7 @@ import { SiteFooter } from "@/modules/marketing/components/site-footer";
 import { PhoneFrame } from "@/modules/marketing/components/phone-frame";
 import { DesignTile } from "@/modules/cards/components/design-tile";
 import { FEATURED_OCCASIONS } from "@/modules/marketing/occasions";
-import { DESIGNS, previewCard } from "@/modules/marketing/designs";
+import { DESIGNS, previewAlt, previewCard, previewImage } from "@/modules/marketing/designs";
 import { sitePalette } from "@/modules/cards/palette";
 import { OCCASIONS, defaultCard, type Occasion, type TemplateId } from "@/modules/cards/types";
 import { Button } from "@/components/ui/button";
@@ -21,6 +21,14 @@ import { cn } from "@/lib/utils";
 function card(id: TemplateId, occasion: Occasion) {
   const d = DESIGNS.find((x) => x.id === id);
   return d ? previewCard(d, occasion) : defaultCard(occasion);
+}
+
+/** The static image and alt text behind a live preview, so the page has real pictures. */
+function poster(id: TemplateId, occasion: Occasion) {
+  const d = DESIGNS.find((x) => x.id === id);
+  // Same fallback as previewCard: a design not offered for the occasion shows its first one.
+  const occ = d && !d.occasions.includes(occasion) ? d.occasions[0] : occasion;
+  return { poster: previewImage(id, occ), alt: d ? previewAlt(d, occ) : undefined };
 }
 
 // The hero row: an arch of five live designs, the newest in the middle.
@@ -163,7 +171,7 @@ export default function HomePage() {
                 return (
                   <li key={h.id} className={cn("w-[46vw] shrink-0 snap-center sm:w-[200px] lg:w-auto", h.lift)}>
                     <Link href={`/create/${h.occasion}?template=${h.id}`} className="group block">
-                      <DesignTile card={card(h.id, h.occasion)} className="ring-1 ring-black/5 shadow-xl transition-transform duration-300 group-hover:-translate-y-1" />
+                      <DesignTile card={card(h.id, h.occasion)} {...poster(h.id, h.occasion)} className="ring-1 ring-black/5 shadow-xl transition-transform duration-300 group-hover:-translate-y-1" />
                       <span className="mt-2 block text-center text-xs font-medium text-muted-foreground group-hover:text-foreground">{d?.name}</span>
                     </Link>
                   </li>
@@ -178,9 +186,9 @@ export default function HomePage() {
           <div aria-hidden className="pointer-events-none absolute inset-0 -z-10" style={{ background: `linear-gradient(180deg, transparent, ${from}0f 30%, ${to}0c 70%, transparent)` }} />
           <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
             <div className="relative mx-auto flex h-[420px] w-full max-w-md items-end justify-center sm:h-[500px]">
-              <PhoneFrame card={card("blush", "birthday")} className="absolute bottom-6 left-0 w-[44%] origin-bottom -rotate-[9deg] opacity-95" />
-              <PhoneFrame card={card("suzani", "wedding")} className="absolute bottom-6 right-0 w-[44%] origin-bottom rotate-[9deg] opacity-95" />
-              <PhoneFrame card={card("deco", "wedding")} className="relative z-10 w-[52%]" />
+              <PhoneFrame card={card("blush", "birthday")} {...poster("blush", "birthday")} className="absolute bottom-6 left-0 w-[44%] origin-bottom -rotate-[9deg] opacity-95" />
+              <PhoneFrame card={card("suzani", "wedding")} {...poster("suzani", "wedding")} className="absolute bottom-6 right-0 w-[44%] origin-bottom rotate-[9deg] opacity-95" />
+              <PhoneFrame card={card("deco", "wedding")} {...poster("deco", "wedding")} className="relative z-10 w-[52%]" />
             </div>
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Every preview is the real thing</p>
@@ -264,7 +272,7 @@ export default function HomePage() {
               return (
                 <li key={f.id} className="flex flex-col rounded-3xl border border-border/70 bg-card p-3 shadow-sm sm:p-4">
                   <div className="rounded-2xl px-5 pb-0 pt-5 sm:px-8" style={{ background: `linear-gradient(180deg, ${from}10, ${to}0a)` }}>
-                    <PhoneFrame card={card(f.id, f.occasion)} className="mx-auto w-full max-w-[200px]" />
+                    <PhoneFrame card={card(f.id, f.occasion)} {...poster(f.id, f.occasion)} className="mx-auto w-full max-w-[200px]" />
                   </div>
                   <div className="mt-4 flex flex-1 flex-col px-1">
                     <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">{OCCASIONS[f.occasion].label}</p>

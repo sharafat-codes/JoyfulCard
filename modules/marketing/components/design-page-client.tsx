@@ -4,7 +4,7 @@ import * as React from "react";
 import { CheckIcon, CopyIcon, MessageCircleIcon } from "lucide-react";
 
 import { PhoneFrame } from "@/modules/marketing/components/phone-frame";
-import { previewCard, type Design } from "@/modules/marketing/designs";
+import { previewAlt, previewCard, previewImage, type Design } from "@/modules/marketing/designs";
 import { OCCASIONS, type Occasion } from "@/modules/cards/types";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -17,7 +17,7 @@ export function DesignPreview({ design, initial, emoji }: { design: Design; init
   const [occ, setOcc] = React.useState<Occasion>(initial);
   return (
     <div>
-      <PhoneFrame card={previewCard(design, occ)} className="mx-auto w-full max-w-[320px]" />
+      <PhoneFrame card={previewCard(design, occ)} poster={previewImage(design.id, occ)} alt={previewAlt(design, occ)} className="mx-auto w-full max-w-[320px]" />
       {design.occasions.length > 1 && (
         <div className="mt-5 flex flex-wrap justify-center gap-2">
           {design.occasions.map((o) => (

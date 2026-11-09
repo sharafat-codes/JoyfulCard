@@ -67,6 +67,17 @@ export const DESIGNS: Design[] = CARD_TEMPLATES.map((t) => ({
   occasions: OCCASION_ORDER.filter((o) => OCCASIONS[o].templates.includes(t.id)),
 }));
 
+/** The static preview image of a design worded for an occasion (public/previews, captured from /preview). */
+export function previewImage(id: TemplateId, occasion: Occasion) {
+  return `/previews/${occasion}/${id}.jpg`;
+}
+
+/** Alt text that says what the picture is, in the words people search with. */
+export function previewAlt(d: Design, occasion: Occasion) {
+  const kind = ["eid", "diwali", "christmas", "newyear", "valentine"].includes(occasion) ? "card" : "invitation";
+  return `${d.name} — animated ${OCCASIONS[occasion].label.toLowerCase()} ${kind} design: ${d.blurb}`;
+}
+
 /** A representative card for previewing a design — the first occasion that uses it. */
 export function previewCard(d: Design, occasion?: Occasion): CardData {
   const occ = occasion && d.occasions.includes(occasion) ? occasion : d.occasions[0] ?? "birthday";

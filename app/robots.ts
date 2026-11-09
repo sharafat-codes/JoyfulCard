@@ -8,7 +8,7 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
       // Private areas, the API, and individual invitations (personal pages).
-      disallow: ["/dashboard/", "/admin/", "/api/", "/media/"],
+      disallow: ["/dashboard/", "/admin/", "/api/", "/media/", "/preview"],
     },
     sitemap: `${SITE_URL}/sitemap.xml`,
     host: SITE_URL,
