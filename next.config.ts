@@ -16,6 +16,18 @@ const nextConfig: NextConfig = {
   // hits the cap ("OS can't spawn worker thread", os error 11). Two workers
   // build reliably; the build is a little slower, never failed.
   experimental: { cpus: 2 },
+  // One host only. www served a full duplicate of the site and Google had
+  // started indexing www URLs; send them to the apex, path and query kept.
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.invitifycard.com" }],
+        destination: "https://invitifycard.com/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },
