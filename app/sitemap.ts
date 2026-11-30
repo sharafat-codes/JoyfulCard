@@ -36,6 +36,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...DESIGNS.map((d) => page(`/designs/${d.id}`, 0.7, "2026-11-07", "monthly")),
     page("/wedding-invitation-website", 0.8, DATES.website),
     page("/guides/whatsapp-invitation", 0.7, DATES.guides, "monthly"),
+    page("/nikah-invitation", 0.8, DATES.guides),
+    page("/mehndi-invitation", 0.8, DATES.guides),
     page("/pricing", 0.6, DATES.pricing, "monthly"),
     page("/about", 0.4, DATES.about, "monthly"),
     page("/contact", 0.4, DATES.contact, "monthly"),

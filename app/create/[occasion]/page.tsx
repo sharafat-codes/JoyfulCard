@@ -71,6 +71,15 @@ export default async function CreateOccasionPage({ params }: { params: Params })
         </div>
 
         <OccasionDesigns occasion={o.id as Occasion} />
+
+        {o.id === "wedding" && (
+          <p className="mt-6 text-sm text-muted-foreground">
+            Planning the functions separately? See{" "}
+            <Link href="/nikah-invitation" className="font-medium text-primary underline underline-offset-2">Nikah invitations</Link> and{" "}
+            <Link href="/mehndi-invitation" className="font-medium text-primary underline underline-offset-2">Mehndi invitations</Link>,
+            with wording in English and Urdu.
+          </p>
+        )}
         <OccasionWording occasion={o.id as Occasion} />
 
         <section className="mx-auto mt-16 max-w-3xl">

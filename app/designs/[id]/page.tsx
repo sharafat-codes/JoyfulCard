@@ -20,6 +20,12 @@ import { ogImageUrl } from "@/lib/og";
 
 type Params = Promise<{ id: string }>;
 
+/** Designs that have a page for the wedding function they were made for. */
+const FUNCTION_PAGE: Partial<Record<string, { href: string; label: string }>> = {
+  nikah: { href: "/nikah-invitation", label: "Nikah invitations: what to write, in English and Urdu" },
+  mehndi: { href: "/mehndi-invitation", label: "Mehndi invitations: what to write, in English and Urdu" },
+};
+
 const EMOJI = Object.fromEntries(FEATURED_OCCASIONS.map((o) => [o.id, o.emoji]));
 
 export function generateStaticParams() {
@@ -114,6 +120,11 @@ export default async function DesignPage({ params }: { params: Params }) {
             <p className="mt-3 leading-relaxed text-muted-foreground">{copy.intro}</p>
             <p className="mt-3 leading-relaxed text-muted-foreground"><span className="font-medium text-foreground">Suits:</span> {copy.suits}</p>
             <p className="mt-3 rounded-2xl border border-primary/20 bg-primary/5 px-4 py-3 text-sm leading-relaxed"><span className="font-semibold text-primary">Tip:</span> {copy.tip}</p>
+            {FUNCTION_PAGE[d.id] && (
+              <p className="mt-3 text-sm">
+                <Link href={FUNCTION_PAGE[d.id]!.href} className="font-medium text-primary underline underline-offset-2">{FUNCTION_PAGE[d.id]!.label}</Link>
+              </p>
+            )}
 
             <h2 className="mt-10 font-heading text-xl font-semibold">Details</h2>
             <dl className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-6 gap-y-3 text-sm">

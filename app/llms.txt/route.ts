@@ -39,6 +39,11 @@ export function GET() {
   }
   push("");
 
+  push("## Wedding functions");
+  push(`- [Nikah invitation cards](${SITE_URL}/nikah-invitation): the emerald and gold Nikah design, what a Nikah card says, wording in English and Urdu.`);
+  push(`- [Mehndi invitation cards](${SITE_URL}/mehndi-invitation): the Mehndi Nights design, what to put on a Mehndi card, wording in English and Urdu.`);
+  push("");
+
   push("## Invitation website (Premium)");
   push(`- [Wedding invitation website](${SITE_URL}/wedding-invitation-website): the animated invitation opens first, then one page with a countdown, your story, a schedule of up to 8 functions, a gallery of up to 12 photos, RSVP with meal choices, contacts and your own music. For weddings, engagements, save-the-dates, anniversaries and baby showers.`);
   push("");
