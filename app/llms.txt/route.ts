@@ -70,7 +70,7 @@ export function GET() {
   push("");
 
   push("## Optional");
-  push(`- [Pricing](${SITE_URL}/pricing)`, `- [Custom design request](${SITE_URL}/contact?topic=custom)`, `- [Contact](${SITE_URL}/contact)`, `- [Terms](${SITE_URL}/terms)`, `- [Privacy](${SITE_URL}/privacy)`, `- [Refunds](${SITE_URL}/refunds)`);
+  push(`- [About Invitify](${SITE_URL}/about)`, `- [Pricing](${SITE_URL}/pricing)`, `- [Custom design request](${SITE_URL}/contact?topic=custom)`, `- [Contact](${SITE_URL}/contact)`, `- [Terms](${SITE_URL}/terms)`, `- [Privacy](${SITE_URL}/privacy)`, `- [Refunds](${SITE_URL}/refunds)`);
   push("");
 
   return new Response(L.join("\n"), { headers: { "content-type": "text/plain; charset=utf-8" } });
