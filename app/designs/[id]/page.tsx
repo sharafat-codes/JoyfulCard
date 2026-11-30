@@ -17,6 +17,7 @@ import { JsonLd } from "@/components/json-ld";
 import { Button } from "@/components/ui/button";
 import { SITE_URL, siteConfig } from "@/lib/site";
 import { ogImageUrl } from "@/lib/og";
+import { PreviewImg } from "@/modules/cards/components/preview-img";
 
 type Params = Promise<{ id: string }>;
 
@@ -171,8 +172,7 @@ export default async function DesignPage({ params }: { params: Params }) {
               <li key={o} className="group">
                 <Link href={`/create/${o}?template=${d.id}`} className="block">
                   <div className="relative aspect-[9/16] overflow-hidden rounded-2xl bg-muted ring-1 ring-border transition-shadow group-hover:ring-primary/60">
-                    {/* eslint-disable-next-line @next/next/no-img-element -- static preview, sized by the grid */}
-                    <img src={previewImage(d.id, o)} alt={previewAlt(d, o)} width={540} height={960} loading="lazy" decoding="async" className="size-full object-cover" />
+                    <PreviewImg src={previewImage(d.id, o)} alt={previewAlt(d, o)} width={540} height={960} loading="lazy" decoding="async" className="size-full object-cover" />
                   </div>
                   <div className="mt-2 flex items-center gap-1.5 text-sm font-medium group-hover:text-primary">
                     <span aria-hidden>{EMOJI[o]}</span> {OCCASIONS[o].label} {kindFor(d.id, o)}

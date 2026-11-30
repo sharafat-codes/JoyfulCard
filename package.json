@@ -10,7 +10,7 @@
     "start": "next start",
     "lint": "eslint",
     "postinstall": "prisma generate",
-    "test": "tsx --conditions=react-server --tsconfig tsconfig.json --test tests/ads.test.ts tests/palette.test.ts tests/card-media.test.ts"
+    "test": "tsx --conditions=react-server --tsconfig tsconfig.json --test tests/ads.test.ts tests/palette.test.ts tests/previews.test.ts tests/card-media.test.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",

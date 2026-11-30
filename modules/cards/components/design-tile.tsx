@@ -4,6 +4,7 @@ import * as React from "react";
 
 import { CardStage } from "@/modules/cards/components/card-stage";
 import type { CardData } from "@/modules/cards/types";
+import { PreviewImg } from "@/modules/cards/components/preview-img";
 
 // The templates size their type with container units, tuned for a phone
 // screen. A 170px gallery tile is far narrower than any phone, so the stage is
@@ -53,8 +54,7 @@ export function DesignTile({ card, className, poster, alt, priority = false }: {
       {/* A real image under the live stage: what search engines index, and what
           shows while the stage mounts. The stage covers it once it plays. */}
       {poster && (
-        // eslint-disable-next-line @next/next/no-img-element -- static file, sized by the tile
-        <img
+        <PreviewImg
           src={poster}
           alt={alt ?? ""}
           loading={priority ? "eager" : "lazy"}

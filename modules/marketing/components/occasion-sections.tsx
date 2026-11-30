@@ -5,6 +5,7 @@ import { DESIGNS, occasionInSentence, previewAlt, previewImage } from "@/modules
 import { OCCASION_SEO } from "@/modules/marketing/occasion-seo";
 import { OCCASIONS, isEventOccasion, type Occasion } from "@/modules/cards/types";
 import { SITE_URL } from "@/lib/site";
+import { PreviewImg } from "@/modules/cards/components/preview-img";
 
 /**
  * The designs offered for an occasion, as real images linking to each
@@ -30,8 +31,7 @@ export function OccasionDesigns({ occasion }: { occasion: Occasion }) {
           <li key={d.id} className="group">
             <Link href={`/designs/${d.id}`} className="block">
               <div className="relative aspect-[9/16] overflow-hidden rounded-2xl bg-muted ring-1 ring-border transition-shadow group-hover:ring-primary/60">
-                {/* eslint-disable-next-line @next/next/no-img-element -- static preview, sized by the grid */}
-                <img src={previewImage(d.id, occasion)} alt={previewAlt(d, occasion)} width={540} height={960} loading="lazy" decoding="async" className="size-full object-cover" />
+                <PreviewImg src={previewImage(d.id, occasion)} alt={previewAlt(d, occasion)} width={540} height={960} loading="lazy" decoding="async" className="size-full object-cover" />
                 {d.pro && (
                   <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full bg-black/55 px-2 py-0.5 text-[11px] font-medium text-white backdrop-blur-sm">
                     <LockIcon className="size-3" /> Premium

@@ -9,6 +9,7 @@ import { JsonLd } from "@/components/json-ld";
 import { DESIGNS, previewAlt, previewImage } from "@/modules/marketing/designs";
 import type { CulturalPage } from "@/modules/marketing/cultural-pages";
 import { SITE_URL, siteConfig } from "@/lib/site";
+import { PreviewImg } from "@/modules/cards/components/preview-img";
 
 /** Opens the wedding maker with this design (and, optionally, this message) in place. */
 function makerHref(template: string, message?: string) {
@@ -58,8 +59,7 @@ export function CulturalInvitationPage({ page }: { page: CulturalPage }) {
               <li key={d.id} className="group">
                 <Link href={makerHref(d.id)} className="block">
                   <div className="relative aspect-[9/16] overflow-hidden rounded-2xl bg-muted ring-1 ring-border transition-shadow group-hover:ring-primary/60">
-                    {/* eslint-disable-next-line @next/next/no-img-element -- static preview, sized by the grid */}
-                    <img src={previewImage(d.id, "wedding")} alt={previewAlt(d, "wedding")} width={540} height={960} loading={i < 2 ? "eager" : "lazy"} decoding="async" className="size-full object-cover" />
+                    <PreviewImg src={previewImage(d.id, "wedding")} alt={previewAlt(d, "wedding")} width={540} height={960} loading={i < 2 ? "eager" : "lazy"} decoding="async" className="size-full object-cover" />
                   </div>
                   <div className="mt-2 font-heading text-base font-semibold group-hover:text-primary">{d.name}</div>
                   <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">{why}</p>
