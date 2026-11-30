@@ -49,6 +49,8 @@ export const metadata: Metadata = {
     images: [defaultOg],
   },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
+  // Pinterest domain claim (public by design: it only proves we own the site).
+  verification: { other: { "p:domain_verify": "0fa9b3f6a18cadb2fad75d11ba1043c5" } },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
