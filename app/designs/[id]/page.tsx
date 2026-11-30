@@ -61,7 +61,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       description,
       // The design itself, then the branded card: WhatsApp and Google Images pick the first.
       images: [
-        { url: previewImage(d.id, first), width: 360, height: 640, alt: previewAlt(d, first) },
+        { url: previewImage(d.id, first), width: 540, height: 960, alt: previewAlt(d, first) },
         { url: ogImageUrl({ eyebrow: "Design", title: d.name, subtitle: d.blurb }), width: 1200, height: 630 },
       ],
     },
