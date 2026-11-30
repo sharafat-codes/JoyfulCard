@@ -56,10 +56,18 @@ export const OCCASION_CONTENT: Record<Occasion, OccasionContent> = {
     body: [
       "A birthday card here is a link rather than a picture: it opens with balloons, confetti or stars, the birthday person's photo in a frame, your message, and Happy Birthday playing once they tap. It is quick to make and arrives instantly wherever they already chat.",
       "If you are throwing a party, add the date, time and place and the same card becomes an invitation, with RSVPs so you know how many to cater for. There are fourteen birthday designs, from classic balloons to a candle to blow out and a retro poster.",
+      "For a child's party, Playful and Classic are the bright ones: bouncy type and confetti that keeps coming, or balloons drifting up around a round photo of the birthday star. Wish puts a single candle on a cake that flickers for as long as the card is open. When parents reply to the RSVP they say how many are coming, so one reply covers the whole family.",
+      "For a 30th, 40th or 50th, the darker designs carry more weight. Golden Luxe is black and gold foil, Art Deco is a 1920s ballroom in navy and gold, Noir sets the name in huge black-and-white capitals, and Neon Glow lights it up for a late-night party.",
+      "If the photo should be the centre of the card, Polaroid shows it as a taped instant print on kraft paper and is free; Portrait fills the whole card with it and is a Premium design. Every other design can carry a smaller photo, usually in a round frame.",
+      "A party invitation needs whose birthday it is, the date and start time, and the venue and address. Put those in the event details so guests get a map and an add-to-calendar button, and use the message, up to 400 characters, for anything else: a theme, a dress code, or no gifts, please. For a surprise party, share the link in a group the birthday person is not in, and say so in the message.",
     ],
     faqs: [
       { q: "Can I add a photo?", a: "Yes. The photo is resized in your browser and appears in a frame on the card." },
       { q: "Is it a card or an invitation?", a: "Either. Without event details it is a birthday card; add a date and venue and it becomes a party invitation with RSVPs." },
+      { q: "Does it play Happy Birthday?", a: "Yes, when the card opens. Phones only allow sound after a tap, so it starts when the guest taps to open the card. You can turn the music off in the editor." },
+      { q: "Can parents RSVP for their children?", a: "Yes. The RSVP asks how many are coming, including the person replying, and can also ask for the names of everyone they bring." },
+      { q: "Can I put it on my WhatsApp status?", a: "The link can be shared anywhere for free. To post the card itself as a status, Premium lets you download it as an image or an MP4 video." },
+      { q: "Is the birthday maker free?", a: "Yes. Thirteen of the fourteen birthday designs, sharing and RSVPs are free, with a small Invitify credit on the card. Portrait, which fills the card with your own photo, is a Premium design." },
     ],
   },
   "baby-shower": {
