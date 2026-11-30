@@ -5,6 +5,7 @@ import * as React from "react";
 import { resolveTheme, OCCASIONS, elemStyle, type CardData } from "@/modules/cards/types";
 import { Confetti } from "@/modules/cards/components/confetti";
 import { eyebrowFor } from "@/modules/cards/i18n";
+import { cormorant } from "@/modules/cards/template-fonts";
 
 // Fixed star field and dust so server and client agree on every value.
 const STARS = Array.from({ length: 46 }, (_, i) => ({
@@ -83,7 +84,6 @@ export function CardCelestial({ data, fireKey = 0 }: { data: CardData; fireKey?:
 }
 
 const CSS = `
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&display=swap');
 .ce-stage{position:absolute; inset:0; overflow:hidden; display:flex; align-items:center; justify-content:center; text-align:center; color:#eef0ff;
   background:linear-gradient(180deg, var(--sky1) 0%, var(--sky2) 100%);}
 .ce-nebula{position:absolute; inset:-20%; background:radial-gradient(ellipse at 30% 25%, rgba(124,92,214,.35), transparent 45%), radial-gradient(ellipse at 75% 70%, rgba(46,98,170,.3), transparent 42%);
@@ -107,7 +107,7 @@ const CSS = `
 .ce-photo{display:block; margin:0 auto 1em; width:clamp(80px,21cqw,112px); height:clamp(80px,21cqw,112px); border-radius:50%; object-fit:cover; border:1.5px solid var(--gold);
   box-shadow:0 0 0 8px rgba(226,193,119,.1), 0 0 40px rgba(226,193,119,.25); animation:ce-up 1s .7s both;}
 .ce-eyebrow{font-size:clamp(.64rem,2.3cqw,.86rem); letter-spacing:.4em; text-transform:uppercase; color:var(--gold); padding-left:.4em; animation:ce-up 1s .9s both;}
-.ce-name{margin:.3em 0 .1em; font-family:'Cormorant Garamond',Georgia,serif; font-weight:600; font-size:clamp(2.2rem,9.6cqw,4.4rem); line-height:1.08;
+.ce-name{margin:.3em 0 .1em; font-family:${cormorant.style.fontFamily},Georgia,serif; font-weight:600; font-size:clamp(2.2rem,9.6cqw,4.4rem); line-height:1.08;
   background:linear-gradient(100deg,#b8954a,#fff1c2 46%,var(--gold) 56%,#b8954a); background-size:220% auto; -webkit-background-clip:text; background-clip:text; color:transparent;
   text-shadow:none; animation:ce-up 1.1s 1.1s both, ce-foil 8s linear 2.4s infinite;}
 @keyframes ce-foil{to{background-position:220% center}}
@@ -115,7 +115,7 @@ const CSS = `
 .ce-rule i{display:block; height:1px; width:44px; background:linear-gradient(90deg,transparent,var(--gold));}
 .ce-rule i:last-child{background:linear-gradient(90deg,var(--gold),transparent);}
 .ce-rule svg{width:12px; height:12px;}
-.ce-msg{font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(1rem,3.5cqw,1.34rem); line-height:1.65; color:#dfe3ff; max-width:28ch; margin:0 auto; animation:ce-up 1.1s 1.5s both; text-wrap:balance;}
+.ce-msg{font-family:${cormorant.style.fontFamily},Georgia,serif; font-size:clamp(1rem,3.5cqw,1.34rem); line-height:1.65; color:#dfe3ff; max-width:28ch; margin:0 auto; animation:ce-up 1.1s 1.5s both; text-wrap:balance;}
 .ce-from{margin-top:1.3em; font-size:clamp(.7rem,2.5cqw,.95rem); letter-spacing:.3em; text-transform:uppercase; color:var(--gold); padding-left:.3em; animation:ce-up 1.1s 1.7s both;}
 @keyframes ce-up{from{opacity:0; transform:translateY(12px)}to{opacity:1; transform:none}}
 @keyframes ce-fade{from{opacity:0}to{opacity:1}}

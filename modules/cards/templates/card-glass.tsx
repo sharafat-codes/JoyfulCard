@@ -5,6 +5,7 @@ import * as React from "react";
 import { resolveTheme, OCCASIONS, elemStyle, type CardData } from "@/modules/cards/types";
 import { Confetti } from "@/modules/cards/components/confetti";
 import { eyebrowFor } from "@/modules/cards/i18n";
+import { jakarta } from "@/modules/cards/template-fonts";
 
 /**
  * Frosted Glass — a mesh of peach, lilac and sky orbs drifting behind a
@@ -43,9 +44,8 @@ export function CardGlass({ data, fireKey = 0 }: { data: CardData; fireKey?: num
 }
 
 const CSS = `
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;800&display=swap');
 .gl-stage{position:absolute; inset:0; overflow:hidden; display:flex; align-items:center; justify-content:center; text-align:center; color:#241f36; background:#ece7f7;
-  font-family:'Plus Jakarta Sans',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;}
+  font-family:${jakarta.style.fontFamily},ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;}
 .gl-orb{position:absolute; aspect-ratio:1; border-radius:50%; filter:blur(28px); opacity:.95; animation:gl-float ease-in-out infinite alternate;}
 .gl-orb-1{width:78%; background:var(--c1); left:-26%; top:-14%; animation-duration:18s;}
 .gl-orb-2{width:70%; background:var(--c2); right:-26%; top:26%; animation-duration:23s; animation-delay:-8s;}

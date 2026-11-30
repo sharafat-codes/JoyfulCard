@@ -5,6 +5,7 @@ import * as React from "react";
 import { resolveTheme, OCCASIONS, elemStyle, type CardData } from "@/modules/cards/types";
 import { Confetti } from "@/modules/cards/components/confetti";
 import { eyebrowFor } from "@/modules/cards/i18n";
+import { nunito } from "@/modules/cards/template-fonts";
 
 /**
  * Coral Sunset — warm and friendly. A sun rises into a coral-to-sand sky,
@@ -42,9 +43,8 @@ export function CardCoral({ data, fireKey = 0 }: { data: CardData; fireKey?: num
 }
 
 const CSS = `
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap');
 .cs-stage{position:absolute; inset:0; overflow:hidden; display:flex; align-items:flex-start; justify-content:center; text-align:center; color:#fff;
-  font-family:'Nunito',ui-rounded,'Segoe UI',system-ui,sans-serif;
+  font-family:${nunito.style.fontFamily},ui-rounded,'Segoe UI',system-ui,sans-serif;
   background:linear-gradient(180deg, var(--coral) 0%, var(--peach) 48%, #ffe4cf 100%);}
 .cs-sun{position:absolute; left:50%; bottom:22%; width:min(58%,230px); aspect-ratio:1; margin-left:calc(min(58%,230px) / -2); border-radius:50%;
   background:radial-gradient(circle at 50% 40%, #fff3b0, var(--sun) 60%, #ffb347 100%); box-shadow:0 0 60px 20px rgba(255,209,102,.45);

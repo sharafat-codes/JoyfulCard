@@ -5,6 +5,7 @@ import * as React from "react";
 import { resolveTheme, OCCASIONS, elemStyle, cardPhoto, type CardData } from "@/modules/cards/types";
 import { Confetti } from "@/modules/cards/components/confetti";
 import { eyebrowFor } from "@/modules/cards/i18n";
+import { cormorant, greatVibes, pinyon } from "@/modules/cards/template-fonts";
 
 function Seal({ initial }: { initial: string }) {
   return (
@@ -70,7 +71,6 @@ export function CardPortrait({ data, fireKey = 0 }: { data: CardData; fireKey?: 
 }
 
 const CSS = `
-@import url('https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:wght@500;600&display=swap');
 .pt-stage{position:absolute; inset:0; overflow:hidden; color:#fff; background:color-mix(in srgb, var(--env) 70%, #000); perspective:900px;}
 
 /* --- the card (photo) --- */
@@ -84,12 +84,12 @@ const CSS = `
 .pt-grain{position:absolute; inset:0; opacity:.06; mix-blend-mode:overlay; pointer-events:none; background-image:radial-gradient(rgba(255,255,255,.9) .6px, transparent .6px); background-size:4px 4px;}
 .pt-content{position:relative; z-index:10; padding:0 34px clamp(64px,13cqh,96px); max-width:88%; overflow-wrap:break-word; text-shadow:0 2px 18px rgba(0,0,0,.5);}
 .pt-eyebrow{font-size:clamp(.6rem,2.2cqw,.78rem); letter-spacing:.42em; text-transform:uppercase; color:var(--accent); padding-left:.42em; animation:pt-up 1.2s 3.4s both;}
-.pt-name{margin:.15em 0 0; font-family:'Pinyon Script','Great Vibes','Segoe Script',cursive; font-weight:400; font-size:clamp(2.9rem,13cqw,6rem); line-height:1.05; color:#fff; animation:pt-up 1.4s 3.7s both;}
+.pt-name{margin:.15em 0 0; font-family:${pinyon.style.fontFamily},${greatVibes.style.fontFamily},'Segoe Script',cursive; font-weight:400; font-size:clamp(2.9rem,13cqw,6rem); line-height:1.05; color:#fff; animation:pt-up 1.4s 3.7s both;}
 .pt-rule{display:flex; align-items:center; justify-content:center; gap:10px; margin:.35em auto .9em; animation:pt-up 1.2s 4.1s both;}
 .pt-rule i{display:block; height:1px; width:40px; background:linear-gradient(90deg,transparent,var(--accent));}
 .pt-rule i:last-child{background:linear-gradient(90deg,var(--accent),transparent);}
 .pt-rule b{display:block; width:5px; height:5px; rotate:45deg; background:var(--accent);}
-.pt-msg{font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(.98rem,3.3cqw,1.25rem); line-height:1.6; color:#f4ebe3; max-width:28ch; margin:0 auto; animation:pt-up 1.3s 4.4s both; text-wrap:balance;}
+.pt-msg{font-family:${cormorant.style.fontFamily},Georgia,serif; font-size:clamp(.98rem,3.3cqw,1.25rem); line-height:1.6; color:#f4ebe3; max-width:28ch; margin:0 auto; animation:pt-up 1.3s 4.4s both; text-wrap:balance;}
 .pt-from{margin-top:1.1em; font-size:clamp(.66rem,2.4cqw,.88rem); letter-spacing:.3em; text-transform:uppercase; color:var(--accent); padding-left:.3em; animation:pt-up 1.3s 4.7s both;}
 @keyframes pt-up{from{opacity:0; transform:translateY(14px)}to{opacity:1; transform:none}}
 

@@ -5,6 +5,7 @@ import * as React from "react";
 import { resolveTheme, OCCASIONS, elemStyle, type CardData } from "@/modules/cards/types";
 import { Confetti } from "@/modules/cards/components/confetti";
 import { eyebrowFor } from "@/modules/cards/i18n";
+import { cormorant } from "@/modules/cards/template-fonts";
 
 const PLUMES = Array.from({ length: 16 }, (_, i) => ({
   y: +(96 - i * 5.5).toFixed(1),
@@ -70,7 +71,6 @@ export function CardArch({ data, fireKey = 0 }: { data: CardData; fireKey?: numb
 }
 
 const CSS = `
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap');
 .ar-stage{position:absolute; inset:0; overflow:hidden; display:flex; align-items:center; justify-content:center; text-align:center; color:#3b2f27;
   background:radial-gradient(ellipse at 50% 20%, #faf4ea, #f1e6d6 75%);}
 .ar-arch-back{position:absolute; left:50%; top:7%; width:min(70%,280px); height:82%; margin-left:calc(min(70%,280px) / -2); border-radius:999px 999px 20px 20px;
@@ -91,10 +91,10 @@ const CSS = `
 .ar-photo{display:block; margin:0 auto 1em; width:clamp(78px,20cqw,108px); height:clamp(78px,20cqw,108px); border-radius:50%; object-fit:cover; border:3px solid #fbf3e6;
   box-shadow:0 10px 26px rgba(60,30,10,.25); animation:ar-up 1s .8s both;}
 .ar-eyebrow{font-size:clamp(.6rem,2.2cqw,.78rem); letter-spacing:.34em; text-transform:uppercase; color:#f6dcc6; padding-left:.34em; animation:ar-up 1s .95s both;}
-.ar-name{margin:.25em 0 .1em; font-family:'Cormorant Garamond',Georgia,serif; font-style:italic; font-weight:500; font-size:clamp(2.1rem,10cqw,4.3rem); line-height:1.05; color:#fff8ee; animation:ar-up 1.1s 1.15s both;}
+.ar-name{margin:.25em 0 .1em; font-family:${cormorant.style.fontFamily},Georgia,serif; font-style:italic; font-weight:500; font-size:clamp(2.1rem,10cqw,4.3rem); line-height:1.05; color:#fff8ee; animation:ar-up 1.1s 1.15s both;}
 .ar-rule{width:38px; height:1px; background:#f6dcc6; margin:.7em auto .95em; animation:ar-up 1s 1.35s both;}
-.ar-msg{font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(1rem,3.5cqw,1.32rem); line-height:1.6; color:#fbeedd; max-width:26ch; margin:0 auto; animation:ar-up 1.1s 1.5s both; text-wrap:balance;}
-.ar-from{margin-top:1.2em; font-family:'Cormorant Garamond',Georgia,serif; font-style:italic; font-size:clamp(1rem,3.6cqw,1.4rem); color:#f6dcc6; animation:ar-up 1.1s 1.7s both;}
+.ar-msg{font-family:${cormorant.style.fontFamily},Georgia,serif; font-size:clamp(1rem,3.5cqw,1.32rem); line-height:1.6; color:#fbeedd; max-width:26ch; margin:0 auto; animation:ar-up 1.1s 1.5s both; text-wrap:balance;}
+.ar-from{margin-top:1.2em; font-family:${cormorant.style.fontFamily},Georgia,serif; font-style:italic; font-size:clamp(1rem,3.6cqw,1.4rem); color:#f6dcc6; animation:ar-up 1.1s 1.7s both;}
 @keyframes ar-up{from{opacity:0; transform:translateY(12px)}to{opacity:1; transform:none}}
 @media (prefers-reduced-motion: reduce){.ar-arch-back,.ar-arch,.ar-plume,.ar-photo,.ar-eyebrow,.ar-name,.ar-rule,.ar-msg,.ar-from{animation:none !important}}
 `;

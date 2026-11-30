@@ -5,6 +5,7 @@ import * as React from "react";
 import { resolveTheme, OCCASIONS, elemStyle, type CardData } from "@/modules/cards/types";
 import { Confetti } from "@/modules/cards/components/confetti";
 import { eyebrowFor } from "@/modules/cards/i18n";
+import { cormorant } from "@/modules/cards/template-fonts";
 
 // A toile repeat: a sprig with three blooms, the pattern on blue-and-white china.
 function Toile({ id }: { id: string }) {
@@ -85,7 +86,6 @@ export function CardPorcelain({ data, fireKey = 0 }: { data: CardData; fireKey?:
 }
 
 const CSS = `
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap');
 .pc-stage{position:absolute; inset:0; overflow:hidden; display:flex; align-items:center; justify-content:center; text-align:center; color:var(--blue);
   background:radial-gradient(ellipse at 50% 40%, #ffffff 0%, #f3f6fb 70%, #e6ecf6 100%);}
 .pc-toile{position:absolute; inset:0; width:100%; height:100%; color:var(--blue); opacity:.09; animation:pc-fade 1.6s both;}
@@ -99,13 +99,13 @@ const CSS = `
 .pc-photo{display:block; margin:0 auto .9em; width:clamp(72px,19cqw,100px); height:clamp(72px,19cqw,100px); border-radius:50%; object-fit:cover; border:2px solid var(--blue);
   box-shadow:0 0 0 6px #fff, 0 10px 26px rgba(31,63,143,.18); animation:pc-up 1s .7s both;}
 .pc-eyebrow{font-size:clamp(.6rem,2.1cqw,.78rem); letter-spacing:.38em; text-transform:uppercase; font-weight:600; padding-left:.38em; animation:pc-up 1s .9s both;}
-.pc-name{margin:.3em 0 .1em; font-family:'Cormorant Garamond',Georgia,serif; font-weight:600; font-size:clamp(2rem,8.8cqw,3.9rem); line-height:1.05; color:var(--blue); animation:pc-up 1.1s 1.1s both;}
+.pc-name{margin:.3em 0 .1em; font-family:${cormorant.style.fontFamily},Georgia,serif; font-weight:600; font-size:clamp(2rem,8.8cqw,3.9rem); line-height:1.05; color:var(--blue); animation:pc-up 1.1s 1.1s both;}
 .pc-rule{display:flex; align-items:center; justify-content:center; gap:8px; margin:.5em auto .9em; animation:pc-up 1s 1.3s both;}
 .pc-rule i{display:block; height:1px; width:36px; background:linear-gradient(90deg,transparent,var(--blue));}
 .pc-rule i:last-child{background:linear-gradient(90deg,var(--blue),transparent);}
 .pc-rule svg{width:16px; height:16px;}
-.pc-msg{font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(.98rem,3.3cqw,1.25rem); line-height:1.6; color:#2d3f6b; max-width:24ch; margin:0 auto; animation:pc-up 1.1s 1.5s both; text-wrap:balance;}
-.pc-from{margin-top:1.1em; font-family:'Cormorant Garamond',Georgia,serif; font-style:italic; font-size:clamp(1rem,3.4cqw,1.3rem); color:var(--blue); animation:pc-up 1.1s 1.7s both;}
+.pc-msg{font-family:${cormorant.style.fontFamily},Georgia,serif; font-size:clamp(.98rem,3.3cqw,1.25rem); line-height:1.6; color:#2d3f6b; max-width:24ch; margin:0 auto; animation:pc-up 1.1s 1.5s both; text-wrap:balance;}
+.pc-from{margin-top:1.1em; font-family:${cormorant.style.fontFamily},Georgia,serif; font-style:italic; font-size:clamp(1rem,3.4cqw,1.3rem); color:var(--blue); animation:pc-up 1.1s 1.7s both;}
 @keyframes pc-up{from{opacity:0; transform:translateY(10px)}to{opacity:1; transform:none}}
 @keyframes pc-fade{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion: reduce){.pc-toile,.pc-glow,.pc-plate,.pc-rim,.pc-photo,.pc-eyebrow,.pc-name,.pc-rule,.pc-msg,.pc-from{animation:none !important} .pc-toile{opacity:.09}}

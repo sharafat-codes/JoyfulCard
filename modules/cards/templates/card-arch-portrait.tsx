@@ -5,6 +5,7 @@ import * as React from "react";
 import { resolveTheme, OCCASIONS, elemStyle, cardPhoto, type CardData } from "@/modules/cards/types";
 import { Confetti } from "@/modules/cards/components/confetti";
 import { eyebrowFor } from "@/modules/cards/i18n";
+import { cormorant, greatVibes, pinyon } from "@/modules/cards/template-fonts";
 
 /**
  * Arch Portrait — ivory stationery. The arch outline draws itself, the photo
@@ -65,7 +66,6 @@ function fmt(iso: string) {
 }
 
 const CSS = `
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Pinyon+Script&display=swap');
 .ap-stage{position:absolute; inset:0; overflow:hidden; display:flex; align-items:center; justify-content:center; text-align:center; color:#2f2a25;
   background:radial-gradient(ellipse at 50% 30%, #fffdf9 0%, #f6f1e8 70%, #ece4d6 100%);}
 .ap-paper{position:absolute; inset:0; opacity:.5; pointer-events:none; background-image:radial-gradient(rgba(120,100,70,.12) .7px, transparent .7px); background-size:5px 5px;}
@@ -82,12 +82,12 @@ const CSS = `
 @keyframes ap-settle{to{transform:scale(1)}}
 @keyframes ap-kb{from{transform:scale(1)}to{transform:scale(1.08)}}
 .ap-fallback{width:100%; height:100%; background:linear-gradient(180deg,#e8cdbb 0%,#c9a08f 55%,#8e6a62 100%);}
-.ap-name{margin:0; font-family:'Cormorant Garamond',Georgia,serif; font-weight:400; text-transform:uppercase; letter-spacing:.3em; font-size:clamp(1.25rem,5.6cqw,2.4rem); line-height:1.25; padding-left:.3em; animation:ap-up 1.2s 2.8s both;}
+.ap-name{margin:0; font-family:${cormorant.style.fontFamily},Georgia,serif; font-weight:400; text-transform:uppercase; letter-spacing:.3em; font-size:clamp(1.25rem,5.6cqw,2.4rem); line-height:1.25; padding-left:.3em; animation:ap-up 1.2s 2.8s both;}
 .ap-n{display:block;}
-.ap-amp{display:block; font-family:'Pinyon Script','Great Vibes',cursive; text-transform:none; letter-spacing:0; font-size:1.5em; line-height:1; color:var(--gold); margin:.05em 0;}
+.ap-amp{display:block; font-family:${pinyon.style.fontFamily},${greatVibes.style.fontFamily},cursive; text-transform:none; letter-spacing:0; font-size:1.5em; line-height:1; color:var(--gold); margin:.05em 0;}
 .ap-rule{display:flex; align-items:center; justify-content:center; gap:10px; margin:.9em auto .95em; font-size:clamp(.6rem,2.1cqw,.74rem); letter-spacing:.3em; color:#7d7366; animation:ap-up 1.2s 3.1s both;}
 .ap-rule i{display:block; height:1px; width:34px; background:#bfb4a2;}
-.ap-msg{font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(.92rem,3.1cqw,1.15rem); line-height:1.6; color:#5b534a; max-width:28ch; margin:0 auto; animation:ap-up 1.2s 3.35s both; text-wrap:balance;}
+.ap-msg{font-family:${cormorant.style.fontFamily},Georgia,serif; font-size:clamp(.92rem,3.1cqw,1.15rem); line-height:1.6; color:#5b534a; max-width:28ch; margin:0 auto; animation:ap-up 1.2s 3.35s both; text-wrap:balance;}
 .ap-from{margin-top:1.1em; font-size:clamp(.58rem,2.1cqw,.74rem); letter-spacing:.32em; text-transform:uppercase; color:#7d7366; padding-left:.32em; animation:ap-up 1.2s 3.6s both;}
 @keyframes ap-up{from{opacity:0; transform:translateY(10px)}to{opacity:1; transform:none}}
 @media (prefers-reduced-motion: reduce){.ap-outline-path,.ap-arch,.ap-photo,.ap-eyebrow,.ap-name,.ap-rule,.ap-msg,.ap-from{animation:none !important}

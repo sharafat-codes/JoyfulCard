@@ -5,6 +5,7 @@ import * as React from "react";
 import { resolveTheme, OCCASIONS, elemStyle, type CardData } from "@/modules/cards/types";
 import { Confetti } from "@/modules/cards/components/confetti";
 import { eyebrowFor } from "@/modules/cards/i18n";
+import { greatVibes } from "@/modules/cards/template-fonts";
 
 // Butterflies: each one drifts along its own slow path while its wings beat.
 // Values are whole numbers so the server and client render identical markup.
@@ -139,7 +140,6 @@ export function CardBlush({ data, fireKey = 0 }: { data: CardData; fireKey?: num
 }
 
 const CSS = `
-@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
 .bl-stage{position:absolute; inset:0; overflow:hidden; display:flex; align-items:center; justify-content:center; text-align:center; color:#5b5560; background:#fbf7f1;}
 .bl-wash{position:absolute; width:70%; aspect-ratio:1; border-radius:50%; filter:blur(40px); opacity:.55; animation:bl-drift 22s ease-in-out infinite alternate;}
 .bl-wash-1{background:var(--blush); left:-20%; top:-12%;}
@@ -173,14 +173,14 @@ const CSS = `
 .bl-photo{display:block; margin:0 auto 1em; width:clamp(90px,23cqw,126px); height:clamp(90px,23cqw,126px); border-radius:50%; object-fit:cover; border:4px solid #fff;
   box-shadow:0 10px 30px rgba(120,80,100,.18); animation:bl-in 1.2s .2s both;}
 .bl-eyebrow{font-size:clamp(.72rem,2.5cqw,.95rem); letter-spacing:.3em; text-transform:uppercase; color:#8a9e8d; font-weight:600; animation:bl-in 1.2s .4s both;}
-.bl-name{margin:.1em 0 .05em; font-family:'Great Vibes','Segoe Script','Brush Script MT','Snell Roundhand',cursive; font-weight:400; font-size:clamp(2.9rem,12.5cqw,6rem); line-height:1.15;
+.bl-name{margin:.1em 0 .05em; font-family:${greatVibes.style.fontFamily},'Segoe Script','Brush Script MT','Snell Roundhand',cursive; font-weight:400; font-size:clamp(2.9rem,12.5cqw,6rem); line-height:1.15;
   color:#8b5a6b; text-shadow:0 2px 14px rgba(233,180,192,.45); animation:bl-rise 1.4s .6s both;}
 .bl-rule{display:flex; align-items:center; justify-content:center; gap:8px; margin:.3em auto .9em; animation:bl-in 1.2s .9s both;}
 .bl-rule i{display:block; height:1px; width:40px; background:linear-gradient(90deg,transparent,var(--blush))}
 .bl-rule i:last-child{background:linear-gradient(90deg,var(--blush),transparent)}
 .bl-rule b{display:block; width:6px; height:6px; border-radius:50%; background:var(--blush)}
 .bl-msg{font-size:clamp(.95rem,3.1cqw,1.2rem); line-height:1.8; max-width:32ch; margin:0 auto; color:#6a6270; animation:bl-in 1.4s 1.1s both; text-wrap:balance;}
-.bl-from{margin-top:1.2em; font-family:'Great Vibes','Segoe Script',cursive; font-size:clamp(1.3rem,4.6cqw,1.9rem); color:#9a7b8a; animation:bl-in 1.4s 1.3s both;}
+.bl-from{margin-top:1.2em; font-family:${greatVibes.style.fontFamily},'Segoe Script',cursive; font-size:clamp(1.3rem,4.6cqw,1.9rem); color:#9a7b8a; animation:bl-in 1.4s 1.3s both;}
 @keyframes bl-in{from{opacity:0; transform:translateY(10px); filter:blur(4px)}to{opacity:1; transform:none; filter:blur(0)}}
 @keyframes bl-rise{from{opacity:0; transform:translateY(16px) scale(.98); filter:blur(6px)}to{opacity:1; transform:none; filter:blur(0)}}
 @media (prefers-reduced-motion: reduce){.bl-wash,.bl-light,.bl-sprig,.bl-petal,.bl-fly,.bl-butterfly,.bl-wing,.bl-photo,.bl-eyebrow,.bl-name,.bl-rule,.bl-msg,.bl-from{animation:none !important}

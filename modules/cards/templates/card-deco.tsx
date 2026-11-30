@@ -5,6 +5,7 @@ import * as React from "react";
 import { resolveTheme, OCCASIONS, elemStyle, type CardData } from "@/modules/cards/types";
 import { Confetti } from "@/modules/cards/components/confetti";
 import { eyebrowFor } from "@/modules/cards/i18n";
+import { cinzel, cormorant } from "@/modules/cards/template-fonts";
 
 const RAYS = Array.from({ length: 13 }, (_, i) => -90 + i * 15);
 
@@ -89,7 +90,6 @@ export function CardDeco({ data, fireKey = 0 }: { data: CardData; fireKey?: numb
 }
 
 const CSS = `
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
 .dc-stage{position:absolute; inset:0; overflow:hidden; display:flex; align-items:center; justify-content:center; text-align:center; color:#f3e9d2;
   background:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--navy) 60%, #3a5390) 0%, var(--navy) 42%, #04070f 100%);}
 .dc-sheen{position:absolute; inset:-40%; background:linear-gradient(115deg, transparent 42%, rgba(255,255,255,.055) 50%, transparent 58%); animation:dc-sheen 11s ease-in-out infinite alternate;}
@@ -106,8 +106,8 @@ const CSS = `
 .dc-content{position:relative; z-index:10; padding:64px 40px; max-width:80%; overflow-wrap:break-word;}
 .dc-photo{display:block; margin:0 auto 1.1em; width:clamp(84px,21cqw,116px); height:clamp(84px,21cqw,116px); border-radius:50%; object-fit:cover;
   border:1.5px solid var(--gold); box-shadow:0 0 0 7px rgba(212,181,106,.12), 0 14px 34px rgba(0,0,0,.45); animation:dc-up 1s .8s both;}
-.dc-eyebrow{font-family:'Cinzel',Georgia,serif; font-size:clamp(.64rem,2.3cqw,.86rem); letter-spacing:.42em; text-transform:uppercase; color:var(--gold); padding-left:.42em; animation:dc-up 1s 1s both;}
-.dc-name{margin:.35em 0 .15em; font-family:'Cinzel','Trajan Pro',Georgia,serif; font-weight:600; font-size:clamp(1.85rem,8cqw,3.7rem); line-height:1.15; letter-spacing:.04em;
+.dc-eyebrow{font-family:${cinzel.style.fontFamily},Georgia,serif; font-size:clamp(.64rem,2.3cqw,.86rem); letter-spacing:.42em; text-transform:uppercase; color:var(--gold); padding-left:.42em; animation:dc-up 1s 1s both;}
+.dc-name{margin:.35em 0 .15em; font-family:${cinzel.style.fontFamily},'Trajan Pro',Georgia,serif; font-weight:600; font-size:clamp(1.85rem,8cqw,3.7rem); line-height:1.15; letter-spacing:.04em;
   background:linear-gradient(100deg,#8f7236,#f4e2a6 46%,var(--gold) 56%,#8f7236); background-size:220% auto;
   -webkit-background-clip:text; background-clip:text; color:transparent; animation:dc-up 1s 1.2s both, dc-foil 7s linear 2.2s infinite;}
 @keyframes dc-foil{to{background-position:220% center}}
@@ -115,8 +115,8 @@ const CSS = `
 .dc-divider i{display:block; height:1px; width:46px; background:linear-gradient(90deg,transparent,var(--gold));}
 .dc-divider i:last-child{background:linear-gradient(90deg,var(--gold),transparent);}
 .dc-divider b{display:block; width:7px; height:7px; rotate:45deg; border:1px solid var(--gold);}
-.dc-msg{font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(1rem,3.4cqw,1.32rem); line-height:1.65; color:#e8dfc8; max-width:30ch; margin:0 auto; animation:dc-up 1s 1.6s both; text-wrap:balance;}
-.dc-from{margin-top:1.3em; font-family:'Cinzel',Georgia,serif; font-size:clamp(.68rem,2.4cqw,.9rem); letter-spacing:.3em; text-transform:uppercase; color:var(--gold); padding-left:.3em; animation:dc-up 1s 1.8s both;}
+.dc-msg{font-family:${cormorant.style.fontFamily},Georgia,serif; font-size:clamp(1rem,3.4cqw,1.32rem); line-height:1.65; color:#e8dfc8; max-width:30ch; margin:0 auto; animation:dc-up 1s 1.6s both; text-wrap:balance;}
+.dc-from{margin-top:1.3em; font-family:${cinzel.style.fontFamily},Georgia,serif; font-size:clamp(.68rem,2.4cqw,.9rem); letter-spacing:.3em; text-transform:uppercase; color:var(--gold); padding-left:.3em; animation:dc-up 1s 1.8s both;}
 @keyframes dc-up{from{opacity:0; transform:translateY(14px)}to{opacity:1; transform:none}}
 @keyframes dc-fade{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion: reduce){.dc-sheen,.dc-burst,.dc-line,.dc-corner,.dc-photo,.dc-eyebrow,.dc-name,.dc-divider,.dc-msg,.dc-from{animation:none !important}

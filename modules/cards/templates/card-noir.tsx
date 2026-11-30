@@ -5,6 +5,7 @@ import * as React from "react";
 import { resolveTheme, OCCASIONS, elemStyle, type CardData } from "@/modules/cards/types";
 import { Confetti } from "@/modules/cards/components/confetti";
 import { eyebrowFor } from "@/modules/cards/i18n";
+import { bebas } from "@/modules/cards/template-fonts";
 
 /**
  * Noir — black, white and nothing else. Sharp corners, a hairline frame,
@@ -42,9 +43,8 @@ export function CardNoir({ data, fireKey = 0 }: { data: CardData; fireKey?: numb
 }
 
 const CSS = `
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500&display=swap');
 .nr-stage{position:absolute; inset:0; overflow:hidden; display:flex; align-items:center; justify-content:center; text-align:center; color:var(--paper); background:var(--ink);
-  font-family:'Inter',ui-sans-serif,system-ui,sans-serif;}
+  font-family:var(--font-inter),ui-sans-serif,system-ui,sans-serif;}
 .nr-frame{position:absolute; inset:34px 16px; border:1px solid color-mix(in srgb, var(--paper) 55%, transparent); pointer-events:none; animation:nr-fade 1s .3s both;}
 .nr-ticker{position:absolute; left:0; right:0; display:flex; white-space:nowrap; overflow:hidden; font-size:clamp(.56rem,2cqw,.72rem); letter-spacing:.3em; text-transform:uppercase; opacity:.7;}
 .nr-ticker span{display:inline-block; padding-right:2em; animation:nr-scroll 40s linear infinite;}
@@ -54,7 +54,7 @@ const CSS = `
 .nr-photo{display:block; margin:0 auto 1em; width:clamp(84px,22cqw,116px); height:clamp(84px,22cqw,116px); object-fit:cover; filter:grayscale(1) contrast(1.1);
   border:1px solid var(--paper); padding:4px; animation:nr-fade 1s .5s both;}
 .nr-eyebrow{font-size:clamp(.62rem,2.2cqw,.8rem); letter-spacing:.4em; text-transform:uppercase; font-weight:500; padding-left:.4em; animation:nr-fade 1s .7s both;}
-.nr-name{margin:.2em 0 .1em; font-family:'Bebas Neue','Oswald','Arial Narrow',Impact,sans-serif; font-weight:400; font-size:clamp(3rem,15cqw,6.6rem); line-height:.92; letter-spacing:.02em; text-transform:uppercase;
+.nr-name{margin:.2em 0 .1em; font-family:${bebas.style.fontFamily},'Oswald','Arial Narrow',Impact,sans-serif; font-weight:400; font-size:clamp(3rem,15cqw,6.6rem); line-height:.92; letter-spacing:.02em; text-transform:uppercase;
   clip-path:inset(0 100% 0 0); animation:nr-wipe 1.1s .9s cubic-bezier(.2,.8,.2,1) forwards;}
 @keyframes nr-wipe{to{clip-path:inset(0 0 0 0)}}
 .nr-rule{width:48px; height:2px; background:var(--paper); margin:.9em auto; animation:nr-grow .8s 1.8s both;}
