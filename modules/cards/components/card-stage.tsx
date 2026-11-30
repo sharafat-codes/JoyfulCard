@@ -179,7 +179,8 @@ export function CardStage({ data, cta = true, interactive = true, sound = true }
 
       {cta && !data.noWatermark && (
         <Link
-          href="/create/birthday"
+          // A guest who loved a wedding invitation wants the wedding maker.
+          href={`/create/${data.occasion}`}
           className="absolute bottom-3 left-1/2 z-30 inline-flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-black/45 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-sm transition-colors hover:bg-black/60"
         >
           <SparklesIcon className="size-3.5" /> Made with Invitify — create your own
