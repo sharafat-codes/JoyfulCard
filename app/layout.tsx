@@ -10,6 +10,8 @@ import { siteConfig, SITE_URL } from "@/lib/site";
 import { ogImageUrl } from "@/lib/og";
 import { JsonLd } from "@/components/json-ld";
 import { CARD_LANGS } from "@/modules/cards/i18n";
+import { isLiveSite } from "@/lib/env";
+import { AdSense } from "@/components/adsense";
 
 const defaultOg = ogImageUrl({ eyebrow: "Invitations & cards", title: "Invitations your guests will open twice", subtitle: siteConfig.tagline });
 
@@ -100,6 +102,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <Toaster />
           {/* Renders nothing unless an admin is logged in as someone else. */}
           <ImpersonationBanner />
+          {/* Live site only, and only on the pages lib/ads.ts allows. */}
+          {isLiveSite && <AdSense client={siteConfig.adsenseClient} />}
         </ThemeProvider>
       </body>
     </html>

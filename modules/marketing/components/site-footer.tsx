@@ -4,6 +4,7 @@ import { Logo } from "@/components/logo";
 import { siteConfig } from "@/lib/site";
 import { FEATURED_OCCASIONS } from "@/modules/marketing/occasions";
 import { isEventOccasion } from "@/modules/cards/types";
+import { CookieSettingsButton } from "@/components/cookie-settings-button";
 
 export function SiteFooter() {
   return (
@@ -42,6 +43,8 @@ export function SiteFooter() {
         <Link href="/terms" className="hover:text-foreground">Terms</Link>
         <span className="mx-2">·</span>
         <Link href="/refunds" className="hover:text-foreground">Refunds</Link>
+        <span className="mx-2">·</span>
+        <CookieSettingsButton className="hover:text-foreground" />
       </div>
     </footer>
   );

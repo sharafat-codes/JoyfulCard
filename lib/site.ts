@@ -16,6 +16,8 @@ export const siteConfig = {
   social: {
     linkedin: "https://www.linkedin.com/in/sharafat-ali-04586028a/",
   },
+  /** Google AdSense publisher id — the same account as public/ads.txt. */
+  adsenseClient: "ca-pub-9457374000076613",
   /** The custom-design offer: a starting price and a turnaround, shown wherever it's sold. */
   custom: { from: "$19", days: 3 },
   /** Brand gradient — rose to orchid, as in the logo. Logo and OG images read from here. */
