@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRightIcon, CheckIcon, LockIcon, SparklesIcon } from "lucide-react";
+import { ArrowRightIcon, LockIcon, SparklesIcon } from "lucide-react";
 
 import { SiteHeader } from "@/modules/marketing/components/site-header";
 import { SiteFooter } from "@/modules/marketing/components/site-footer";
@@ -9,10 +9,10 @@ import { CustomDesignCta } from "@/modules/marketing/components/custom-design-ct
 import { DesignPreview, DesignShare } from "@/modules/marketing/components/design-page-client";
 import { DesignTile } from "@/modules/cards/components/design-tile";
 import { DESIGNS, DESIGN_STYLES, occasionInSentence, previewAlt, previewCard, previewImage } from "@/modules/marketing/designs";
+import { sitePalette } from "@/modules/cards/palette";
 import { DESIGN_COPY } from "@/modules/marketing/design-copy";
 import { FEATURED_OCCASIONS } from "@/modules/marketing/occasions";
 import { OCCASIONS, isEventOccasion, type TemplateId } from "@/modules/cards/types";
-import { CARD_LANGS } from "@/modules/cards/i18n";
 import { JsonLd } from "@/components/json-ld";
 import { Button } from "@/components/ui/button";
 import { SITE_URL, siteConfig } from "@/lib/site";
@@ -61,11 +61,6 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   };
 }
 
-const SHARED_FAQS = [
-  { q: "Do my guests need an app to open it?", a: "No. You share one link; it opens full-screen in the phone’s browser with motion and music. Inside WhatsApp it shows a preview and opens with a tap." },
-  { q: "Can I write in Urdu, Arabic, Hindi, Russian or Uzbek?", a: "Yes. Names and message can be in any language and lay out correctly, right-to-left included. The card’s heading can be set to each of those languages." },
-];
-
 export default async function DesignPage({ params }: { params: Params }) {
   const { id } = await params;
   const d = DESIGNS.find((x) => x.id === id);
@@ -75,7 +70,8 @@ export default async function DesignPage({ params }: { params: Params }) {
   const url = `${SITE_URL}/designs/${d.id}`;
   const primary = primaryOf(d);
   const related = DESIGNS.filter((x) => x.id !== d.id && x.style === d.style).slice(0, 4);
-  const faqs = [copy.faq, ...SHARED_FAQS];
+  const faqs = [copy.faq];
+  const palette = sitePalette(previewCard(d));
 
   return (
     <>
@@ -119,35 +115,29 @@ export default async function DesignPage({ params }: { params: Params }) {
             <p className="mt-3 leading-relaxed text-muted-foreground"><span className="font-medium text-foreground">Suits:</span> {copy.suits}</p>
             <p className="mt-3 rounded-2xl border border-primary/20 bg-primary/5 px-4 py-3 text-sm leading-relaxed"><span className="font-semibold text-primary">Tip:</span> {copy.tip}</p>
 
-            <h2 className="mt-10 font-heading text-xl font-semibold">Use {d.name} for</h2>
-            <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-              {d.occasions.map((o) => (
-                <li key={o}>
-                  <Link
-                    href={`/create/${o}?template=${d.id}`}
-                    className="group flex items-center gap-3 rounded-2xl border border-border/70 bg-card px-4 py-3 transition-colors hover:border-primary/50"
-                  >
-                    <span className="text-xl" aria-hidden>{EMOJI[o]}</span>
-                    <span className="flex-1 text-sm font-medium">{OCCASIONS[o].label} {kindFor(d.id, o)}</span>
-                    <ArrowRightIcon className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-
-            <h2 className="mt-10 font-heading text-xl font-semibold">What you get</h2>
-            <ul className="mt-4 flex flex-col gap-2 text-sm text-muted-foreground">
-              {[
-                `Languages: ${CARD_LANGS.map((l) => l.label).join(", ")} — right-to-left text lays out correctly`,
-                "Shared as one link; opens full-screen on any phone, no app",
-                "Event details with add-to-calendar and a map, and RSVPs built in",
-                d.pro
-                  ? "Premium: your own photo uploaded at full size fills the card; also no watermark, downloads and the invitation website"
-                  : "Free with a small Invitify credit; Premium removes it and adds downloads and the invitation website",
-              ].map((s) => (
-                <li key={s} className="flex gap-2"><CheckIcon className="mt-0.5 size-4 shrink-0 text-primary" />{s}</li>
-              ))}
-            </ul>
+            <h2 className="mt-10 font-heading text-xl font-semibold">Details</h2>
+            <dl className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-6 gap-y-3 text-sm">
+              <dt className="text-muted-foreground">Style</dt>
+              <dd>{style}</dd>
+              <dt className="text-muted-foreground">Price</dt>
+              <dd>
+                {d.pro ? (
+                  <>Premium — part of the <Link href="/pricing" className="text-primary hover:underline">one-time Premium pass</Link></>
+                ) : (
+                  <>Free to make and share, with a small {siteConfig.name} credit on the card</>
+                )}
+              </dd>
+              <dt className="text-muted-foreground">Colours</dt>
+              <dd className="flex flex-wrap items-center gap-2">
+                <span aria-hidden className="inline-block size-5 rounded-full ring-1 ring-border" style={{ background: palette.bg }} />
+                <span aria-hidden className="inline-block size-5 rounded-full ring-1 ring-border" style={{ background: palette.accent }} />
+                <span>
+                  {palette.ink === "light" ? "Dark backdrop, light lettering" : "Light backdrop, dark lettering"}; accent {palette.accent}
+                </span>
+              </dd>
+              <dt className="text-muted-foreground">Occasions</dt>
+              <dd>{d.occasions.length} — {d.occasions.map((o) => OCCASIONS[o].label).join(", ")}</dd>
+            </dl>
 
             <h2 className="mt-10 font-heading text-xl font-semibold">Good to know</h2>
             <div className="mt-4 flex flex-col gap-3">
@@ -160,6 +150,27 @@ export default async function DesignPage({ params }: { params: Params }) {
             </div>
           </article>
         </div>
+
+        {/* The same design worded for each occasion it is offered for: real
+            images, each a one-tap start in that occasion's maker. */}
+        <section className="mt-16">
+          <h2 className="font-heading text-2xl font-semibold tracking-tight">{d.name} for every occasion</h2>
+          <ul className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+            {d.occasions.map((o) => (
+              <li key={o} className="group">
+                <Link href={`/create/${o}?template=${d.id}`} className="block">
+                  <div className="relative aspect-[9/16] overflow-hidden rounded-2xl bg-muted ring-1 ring-border transition-shadow group-hover:ring-primary/60">
+                    {/* eslint-disable-next-line @next/next/no-img-element -- static preview, sized by the grid */}
+                    <img src={previewImage(d.id, o)} alt={previewAlt(d, o)} width={540} height={960} loading="lazy" decoding="async" className="size-full object-cover" />
+                  </div>
+                  <div className="mt-2 flex items-center gap-1.5 text-sm font-medium group-hover:text-primary">
+                    <span aria-hidden>{EMOJI[o]}</span> {OCCASIONS[o].label} {kindFor(d.id, o)}
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         {related.length > 0 && (
           <section className="mt-16">
@@ -178,7 +189,6 @@ export default async function DesignPage({ params }: { params: Params }) {
                       className="ring-1 ring-border transition-shadow group-hover:ring-primary/60"
                     />
                     <div className="mt-2.5 font-heading text-base font-semibold group-hover:text-primary">{r.name}</div>
-                    <div className="mt-0.5 line-clamp-2 text-xs text-muted-foreground">{r.blurb}</div>
                   </Link>
                 </li>
               ))}
