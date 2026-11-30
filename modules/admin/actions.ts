@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 
 import { requireAdmin } from "@/lib/dal";
 import { prisma } from "@/lib/prisma";
+import { mediaPathsIn, releaseMedia } from "@/lib/card-media";
 
 /** Result shape for the actions the admin UI reports on. */
 export type AdminResult = { ok: boolean; error?: string };
@@ -70,7 +71,10 @@ export async function deleteUser(userId: string): Promise<AdminResult> {
   if (admin.id === userId) return { ok: false, error: "You cannot delete your own account here." };
   const user = await prisma.user.findUnique({ where: { id: userId }, select: { email: true } });
   if (!user) return { ok: false, error: "That user no longer exists." };
+  // Their invitations cascade with the account; collect the uploads first.
+  const cards = await prisma.card.findMany({ where: { userId }, select: { data: true } });
   await prisma.user.delete({ where: { id: userId } });
+  await releaseMedia([...new Set(cards.flatMap((c) => mediaPathsIn(c.data)))]);
   revalidatePath("/admin/users");
   return { ok: true };
 }
@@ -78,9 +82,10 @@ export async function deleteUser(userId: string): Promise<AdminResult> {
 /** Removes an invitation (and its RSVPs). For abuse or a host's request. */
 export async function adminDeleteCard(cardId: string): Promise<AdminResult> {
   await requireAdmin();
-  const card = await prisma.card.findUnique({ where: { id: cardId }, select: { id: true } });
+  const card = await prisma.card.findUnique({ where: { id: cardId }, select: { id: true, data: true } });
   if (!card) return { ok: false, error: "That invitation no longer exists." };
   await prisma.card.delete({ where: { id: cardId } });
+  await releaseMedia(mediaPathsIn(card.data));
   revalidatePath("/admin/invitations");
   return { ok: true };
 }

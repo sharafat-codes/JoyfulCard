@@ -6,6 +6,7 @@ import { getCurrentUser } from "@/lib/dal";
 import { prisma } from "@/lib/prisma";
 import { sendEmail, renderActionEmail } from "@/lib/email";
 import { SITE_URL } from "@/lib/site";
+import { mediaPathsIn, releaseMedia } from "@/lib/card-media";
 import { isPro } from "@/lib/plans";
 import { normalizeCard, CARD_TEMPLATES, OCCASIONS, type CardData } from "@/modules/cards/types";
 
@@ -127,18 +128,22 @@ export async function updateCard(id: string, input: { title?: string; data: Card
   const card = normalizeCard(input.data);
   if (await premiumDesignLocked(card)) return { ok: false, error: PREMIUM_DESIGN_ERROR };
   try {
-    const existing = await prisma.card.findFirst({ where: { id, userId }, select: { id: true, shortCode: true } });
+    const existing = await prisma.card.findFirst({ where: { id, userId }, select: { id: true, shortCode: true, data: true } });
     if (!existing) return { ok: false, error: "Card not found." };
     const shortCode = existing.shortCode ?? makeCode();
+    const json = JSON.stringify(card);
     await prisma.card.update({
       where: { id },
       data: {
         occasion: card.occasion,
-        data: JSON.stringify(card),
+        data: json,
         shortCode,
         ...(input.title ? { title: input.title.trim().slice(0, 80) } : {}),
       },
     });
+    // Photos and music the host removed or replaced are deleted from disk.
+    const kept = new Set(mediaPathsIn(json));
+    await releaseMedia(mediaPathsIn(existing.data).filter((p) => !kept.has(p)));
     revalidatePath("/dashboard/cards");
     return { ok: true, id, shortCode };
   } catch {
@@ -273,7 +278,12 @@ export async function deleteCard(id: string): Promise<void> {
   if (!user) return;
   const userId = (user as { id: string }).id;
   try {
+    const card = await prisma.card.findFirst({ where: { id, userId }, select: { data: true } });
+    if (!card) return;
     await prisma.card.deleteMany({ where: { id, userId } });
+    // The invitation is gone, so are its photos and music: otherwise they
+    // would stay public at their old URLs.
+    await releaseMedia(mediaPathsIn(card.data));
     revalidatePath("/dashboard/cards");
   } catch {
     /* best-effort */
