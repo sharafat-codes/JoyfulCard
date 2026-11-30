@@ -17,7 +17,7 @@ const STAGE_H = 640;
  * mounts once the tile scrolls into view: seventeen animated designs at once
  * would stall a mid-range phone, and most are below the fold.
  */
-export function DesignTile({ card, className, poster, alt }: { card: CardData; className?: string; poster?: string; alt?: string }) {
+export function DesignTile({ card, className, poster, alt, priority = false }: { card: CardData; className?: string; poster?: string; alt?: string; /** Above the fold: load the poster now, at high priority (it is the LCP image). */ priority?: boolean }) {
   const ref = React.useRef<HTMLDivElement>(null);
   const [live, setLive] = React.useState(false);
   const [scale, setScale] = React.useState(0);
@@ -56,7 +56,16 @@ export function DesignTile({ card, className, poster, alt }: { card: CardData; c
           shows while the stage mounts. The stage covers it once it plays. */}
       {poster && (
         // eslint-disable-next-line @next/next/no-img-element -- static file, sized by the tile
-        <img src={poster} alt={alt ?? ""} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
+        <img
+          src={poster}
+          alt={alt ?? ""}
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : undefined}
+          decoding="async"
+          width={540}
+          height={960}
+          className="absolute inset-0 size-full object-cover"
+        />
       )}
       {live && scale > 0 && (
         <div

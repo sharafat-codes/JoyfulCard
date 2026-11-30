@@ -175,7 +175,7 @@ export default function HomePage() {
                 return (
                   <li key={h.id} className={cn("w-[46vw] shrink-0 snap-center sm:w-[200px] lg:w-auto", h.lift)}>
                     <Link href={`/create/${h.occasion}?template=${h.id}`} className="group block">
-                      <DesignTile card={card(h.id, h.occasion)} {...poster(h.id, h.occasion)} className="ring-1 ring-black/5 shadow-xl transition-transform duration-300 group-hover:-translate-y-1" />
+                      <DesignTile card={card(h.id, h.occasion)} {...poster(h.id, h.occasion)} priority className="ring-1 ring-black/5 shadow-xl transition-transform duration-300 group-hover:-translate-y-1" />
                       <span className="mt-2 block text-center text-xs font-medium text-muted-foreground group-hover:text-foreground">{d?.name}</span>
                     </Link>
                   </li>
