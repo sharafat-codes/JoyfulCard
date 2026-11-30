@@ -60,3 +60,22 @@ export function sitePalette(d: CardData): SitePalette {
   }
   return TEMPLATE_PALETTE[d.template] ?? TEMPLATE_PALETTE.romantic;
 }
+
+/**
+ * Text colour that reads on a solid `bg` (a #rgb or #rrggbb accent): white on
+ * deep accents (the sage, emerald and rust of the light templates), near-black
+ * on light ones (gold, pale pink). Anything unparseable gets near-black, the
+ * old default.
+ */
+export function textOn(bg: string): "#ffffff" | "#171717" {
+  const m = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(bg.trim());
+  if (!m) return "#171717";
+  const hex = m[1].length === 3 ? [...m[1]].map((c) => c + c).join("") : m[1];
+  const [r, g, b] = [0, 2, 4].map((i) => {
+    const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  // Contrast with white vs with #171717 (luminance ~0.009): pick the larger.
+  return 1.05 / (lum + 0.05) >= (lum + 0.05) / 0.059 ? "#ffffff" : "#171717";
+}

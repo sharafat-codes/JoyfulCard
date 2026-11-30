@@ -8,6 +8,7 @@ import {
 
 import { OCCASIONS, resolveTheme, type CardData } from "@/modules/cards/types";
 import { eyebrowFor } from "@/modules/cards/i18n";
+import { textOn } from "@/modules/cards/palette";
 import { submitRsvp } from "@/modules/cards/actions";
 
 export function fmtDate(date?: string) {
@@ -155,8 +156,9 @@ export function RsvpForm({ code, accent, tone = "auto", meals = [] }: { code: st
         type="button"
         onClick={submit}
         disabled={status === "sending"}
-        className="inline-flex items-center justify-center gap-1.5 rounded-lg px-4 py-2.5 text-sm font-semibold text-neutral-900 transition-transform hover:scale-[1.02] disabled:opacity-70"
-        style={{ backgroundColor: accent }}
+        className="inline-flex items-center justify-center gap-1.5 rounded-lg px-4 py-2.5 text-sm font-semibold transition-transform hover:scale-[1.02] disabled:opacity-70"
+        // Light templates have deep accents (emerald, rust); dark text on them was unreadable.
+        style={{ backgroundColor: accent, color: textOn(accent) }}
       >
         {status === "sending" ? <Loader2Icon className="size-4 animate-spin" /> : null}
         Send RSVP
