@@ -32,6 +32,7 @@ export function SiteFooter() {
           <Link href="/create" className="hover:text-foreground">Create</Link>
           <Link href="/pricing" className="hover:text-foreground">Premium</Link>
           <Link href="/wedding-invitation-website" className="hover:text-foreground">Invitation website</Link>
+          <Link href="/guides/whatsapp-invitation" className="hover:text-foreground">WhatsApp guide</Link>
           <Link href="/about" className="hover:text-foreground">About</Link>
           <Link href="/contact" className="hover:text-foreground">Contact</Link>
           <Link href="/login" className="hover:text-foreground">Log in</Link>

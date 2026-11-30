@@ -56,6 +56,7 @@ export function GET() {
   push("");
 
   push("## Guides");
+  push(`- [How to send an invitation on WhatsApp](${SITE_URL}/guides/whatsapp-invitation): what guests see, groups vs one by one, reminders, and message examples for weddings, engagements, birthdays, baby showers and Eid.`);
   for (const o of FEATURED_OCCASIONS) {
     const c = OCCASION_CONTENT[o.id];
     if (c) push(`- [${c.heading}](${SITE_URL}/create/${o.id})`);

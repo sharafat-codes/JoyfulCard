@@ -76,6 +76,8 @@ export function OccasionWording({ occasion }: { occasion: Occasion }) {
       <h2 className="font-heading text-2xl font-semibold tracking-tight">{OCCASIONS[occasion].label} {kind} wording</h2>
       <p className="mt-3 leading-relaxed text-muted-foreground">
         Not sure what to write? Start from one of these and change the names. The message takes up to 400 characters, in any language.
+        For the short note that goes above the link in the chat, see{" "}
+        <Link href="/guides/whatsapp-invitation" className="text-primary underline underline-offset-2">WhatsApp invitation messages</Link>.
       </p>
       <ul className="mt-6 grid gap-3 sm:grid-cols-3">
         {seo.wording.map((w) => (
