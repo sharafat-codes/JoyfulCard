@@ -75,10 +75,19 @@ export const OCCASION_CONTENT: Record<Occasion, OccasionContent> = {
     body: [
       "A baby shower invitation is usually sent by a friend or relative to a small circle, and what guests need is clear: when, where, who it is for, and whether to RSVP. The designs here are gentle and playful, and the card plays Twinkle, Twinkle, Little Star when it opens.",
       "There are ten baby shower designs. Add the event details for a calendar button and map, and turn on RSVPs to see the headcount; Premium adds the full guest list, the invitation website and downloads.",
+      "For a soft, classic shower, Botanical puts greenery on ivory and Porcelain turns blue-and-white china, which suits a tea party. Terracotta Arch is sage, terracotta and pampas for a boho shower, and Coral Sunset is a warm sunrise if you would rather not choose pink or blue. Playful and Classic are the bright ones, with bouncy type, balloons and confetti.",
+      "To put the parents-to-be or a bump photo at the centre, Arch Portrait shows it large in a tall arch with the names in thin capitals; it is a Premium design. Every other design can carry a smaller photo in a frame.",
+      "The invitation needs who the shower is for, the date and start time, and the venue with its address. The names line holds the parents-to-be, and the From line holds whoever is hosting, often a sister, a friend or both grandmothers-to-be. Use the message, up to 400 characters, for the rest: a theme, where you are registered, a dress colour, or whether it is a surprise.",
+      "Turn on RSVPs and guests reply on the card itself, saying whether they are coming and how many. If there is a meal, add up to six choices, such as vegetarian, and each guest picks one. The headcount shows in your dashboard, so you can order the cake before the day.",
+      "With Premium the card opens into a small website: a story section called Our little one with a few lines and a photo, a gallery of up to twelve photos, a countdown to the shower and a list of contacts, all behind the same link you shared.",
     ],
     faqs: [
-      { q: "Are the baby shower designs free?", a: "Yes — nine of the ten baby shower designs are free to use and share." },
+      { q: "Are the baby shower designs free?", a: "Yes. Nine of the ten baby shower designs are free to make and share, RSVPs included, with a small Invitify credit on the card. Arch Portrait, built around your own photo, is a Premium design." },
       { q: "Can I collect RSVPs?", a: "Yes. Save the invitation with RSVPs on and guests reply on the card; you see the count in your dashboard." },
+      { q: "Who usually sends the baby shower invitation?", a: "Often a close friend or relative hosts and sends it, though many parents-to-be now send their own. Put the host in the From line so guests know who to ask." },
+      { q: "When should baby shower invitations go out?", a: "Commonly four to six weeks before the shower, and earlier if guests are travelling. A link can go out the same day you make it." },
+      { q: "Can I add the gift registry?", a: "Write where you are registered in the message, for example the shop's name or your list's name. There is no separate registry button." },
+      { q: "Can I send it on WhatsApp?", a: "Yes. Share the link in a chat or group and it shows a preview of the card. See the WhatsApp invitation guide for message examples to send with it." },
     ],
   },
   anniversary: {
