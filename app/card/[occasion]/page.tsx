@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { notFound } from "next/navigation";
 
 import { decodeCard } from "@/modules/cards/share";
-import { DEFAULT_CARD, OCCASIONS, hasSite } from "@/modules/cards/types";
+import { OCCASIONS, hasSite } from "@/modules/cards/types";
 import { ogImageUrl } from "@/lib/og";
 import { CardStage } from "@/modules/cards/components/card-stage";
 import { InvitationPanel } from "@/modules/cards/components/invitation-panel";
@@ -14,7 +14,9 @@ type SearchParams = Promise<{ d?: string }>;
 
 export async function generateMetadata({ searchParams }: { searchParams: SearchParams }): Promise<Metadata> {
   const { d } = await searchParams;
-  const card = decodeCard(d) ?? DEFAULT_CARD;
+  // No card in the link: 404, rather than a page titled after a sample card.
+  const card = decodeCard(d);
+  if (!card) notFound();
   const occ = OCCASIONS[card.occasion];
   const title = occ.title(card.to);
   const description = card.message.slice(0, 150);
@@ -43,24 +45,7 @@ export default async function Page({ searchParams }: { searchParams: SearchParam
   const { d } = await searchParams;
   const card = decodeCard(d);
 
-  if (!card) {
-    return (
-      <main className="grid min-h-[100dvh] place-items-center bg-background p-8 text-center">
-        <div className="max-w-sm">
-          <h1 className="font-heading text-2xl font-semibold">This card link looks incomplete</h1>
-          <p className="mt-2 text-muted-foreground">
-            Create your own animated card or invitation in minutes — free, no sign-up.
-          </p>
-          <Link
-            href="/create/birthday"
-            className="mt-5 inline-flex rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90"
-          >
-            Make your own
-          </Link>
-        </div>
-      </main>
-    );
-  }
+  if (!card) notFound();
 
   const site = hasSite(card);
   return (
