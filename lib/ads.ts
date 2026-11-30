@@ -5,7 +5,7 @@
  * (/create/<occasion>), the host's account, admin, sign-in, pricing and
  * checkout, /preview, or the 404 page. The privacy policy describes this list.
  */
-const EXACT = new Set(["/", "/create", "/designs", "/about", "/contact", "/privacy", "/terms", "/refunds"]);
+const EXACT = new Set(["/", "/create", "/designs", "/about", "/contact", "/privacy", "/terms", "/refunds", "/wedding-invitation-website"]);
 const PREFIXES = ["/designs/", "/guides/"];
 
 export function adsAllowed(pathname: string | null | undefined): boolean {

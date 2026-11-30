@@ -39,6 +39,10 @@ export function GET() {
   }
   push("");
 
+  push("## Invitation website (Premium)");
+  push(`- [Wedding invitation website](${SITE_URL}/wedding-invitation-website): the animated invitation opens first, then one page with a countdown, your story, a schedule of up to 8 functions, a gallery of up to 12 photos, RSVP with meal choices, contacts and your own music. For weddings, engagements, save-the-dates, anniversaries and baby showers.`);
+  push("");
+
   push("## Designs");
   push(`- [All designs](${SITE_URL}/designs): filter by occasion, style and free/Premium; previews play live.`);
   for (const st of DESIGN_STYLES) {

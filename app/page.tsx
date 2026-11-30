@@ -343,7 +343,10 @@ export default function HomePage() {
             <p className="mx-auto mt-3 max-w-xl text-white/85">
               A full invitation website — your story, countdown, schedule, photo gallery, your own music and RSVP — plus no watermark and video download. One payment per event, nothing renews.
             </p>
-            <Button size="lg" variant="secondary" className="mt-6" render={<Link href="/pricing" />}>See Premium</Button>
+            <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <Button size="lg" variant="secondary" render={<Link href="/pricing" />}>See Premium</Button>
+              <Link href="/wedding-invitation-website" className="text-sm font-medium text-white underline underline-offset-4">How the invitation website works</Link>
+            </div>
           </div>
         </section>
       </main>

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { OCCASIONS, isEventOccasion, type Occasion } from "@/modules/cards/types";
+import { OCCASIONS, SITE_OCCASIONS, isEventOccasion, type Occasion } from "@/modules/cards/types";
 import { CardEditor } from "@/modules/cards/components/card-editor";
 import { SiteHeader } from "@/modules/marketing/components/site-header";
 import { SiteFooter } from "@/modules/marketing/components/site-footer";
@@ -87,6 +88,13 @@ export default async function CreateOccasionPage({ params }: { params: Params })
             ))}
           </div>
         </section>
+
+        {SITE_OCCASIONS.includes(o.id as Occasion) && (
+          <p className="mx-auto mt-10 max-w-3xl rounded-2xl border border-primary/20 bg-primary/5 px-5 py-4 text-sm leading-relaxed">
+            Want a countdown, your story, the schedule for every function and a photo gallery behind the same link?{" "}
+            <Link href="/wedding-invitation-website" className="font-medium text-primary underline underline-offset-2">See the invitation website</Link>.
+          </p>
+        )}
 
         <CustomDesignCta className="mt-16" />
 

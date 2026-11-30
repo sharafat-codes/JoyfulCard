@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { adsAllowed } from "@/lib/ads";
 
 test("ads may load on public content pages", () => {
-  for (const p of ["/", "/create", "/designs", "/designs/nikah", "/designs/", "/about", "/contact", "/privacy", "/terms", "/refunds", "/guides/whatsapp-invitation"]) {
+  for (const p of ["/", "/create", "/designs", "/designs/nikah", "/designs/", "/about", "/contact", "/privacy", "/terms", "/refunds", "/guides/whatsapp-invitation", "/wedding-invitation-website"]) {
     assert.equal(adsAllowed(p), true, p);
   }
 });

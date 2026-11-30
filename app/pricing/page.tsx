@@ -60,7 +60,10 @@ export default function PricingPage() {
                 <li key={f} className="flex gap-2"><CheckIcon className="mt-0.5 size-4 shrink-0 text-primary" />{f}</li>
               ))}
             </ul>
-            <PremiumCta className="mt-6 w-full" />
+            <p className="mt-4 text-sm">
+              <Link href="/wedding-invitation-website" className="text-primary underline underline-offset-2">See what the invitation website looks like</Link>
+            </p>
+            <PremiumCta className="mt-4 w-full" />
             <p className="mt-3 text-center text-xs text-muted-foreground">
               Your invitation, website and guest list keep working forever. Premium editing and downloads stay open for {PASS_DAYS} days — long enough for the whole event. <Link href="/refunds" className="underline">14-day refund</Link>.
             </p>

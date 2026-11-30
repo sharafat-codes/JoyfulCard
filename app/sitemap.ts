@@ -15,6 +15,7 @@ const DATES = {
   pricing: "2026-11-04",
   contact: "2026-11-04",
   about: "2026-11-30",
+  website: "2026-11-30",
   privacy: "2026-11-30",
   legal: "2026-10-29",
 } as const;
@@ -32,6 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/create", 0.9, DATES.occasions),
     ...FEATURED_OCCASIONS.map((o) => page(`/create/${o.id}`, 0.8, DATES.occasions)),
     ...DESIGNS.map((d) => page(`/designs/${d.id}`, 0.7, "2026-11-07", "monthly")),
+    page("/wedding-invitation-website", 0.8, DATES.website),
     page("/pricing", 0.6, DATES.pricing, "monthly"),
     page("/about", 0.4, DATES.about, "monthly"),
     page("/contact", 0.4, DATES.contact, "monthly"),
