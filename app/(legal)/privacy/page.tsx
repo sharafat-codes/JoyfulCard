@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "What Invitify stores about you and your guests, and why.",
+  description:
+    "What Invitify stores about you and your guests, which cookies it uses, how advertising works on the site, and how to delete your data.",
   alternates: { canonical: "/privacy" },
 };
 
@@ -14,12 +16,12 @@ export default function PrivacyPage() {
   return (
     <article>
       <h1 className="font-heading text-3xl font-semibold tracking-tight">Privacy Policy</h1>
-      <p className="mt-2 text-sm text-muted-foreground">Last updated: October 29, 2026</p>
+      <p className="mt-2 text-sm text-muted-foreground">Last updated: November 30, 2026</p>
 
       <p className="mt-6">
         This policy explains what {siteConfig.name} (&quot;we&quot;, &quot;us&quot;) stores when you make an invitation
-        at <a href={siteConfig.url}>invitifycard.com</a>, what we store about the guests who open it, and what we do with
-        it. It is written to be read, so it is short.
+        at <a href={siteConfig.url}>invitifycard.com</a>, what we store about the guests who open it, which cookies the
+        site uses, and how advertising works here. It is written to be read, so it is short.
       </p>
 
       <h2>What we store about you</h2>
@@ -29,6 +31,7 @@ export default function PrivacyPage() {
         <li><strong>Opens</strong> — for each saved invitation we count how many times it has been opened and when it was last opened. We do not record who opened it.</li>
         <li><strong>Billing</strong> — payments are handled by Paddle.com, our Merchant of Record, under <a href="https://www.paddle.com/legal/privacy" target="_blank" rel="noopener">Paddle&apos;s privacy policy</a>. Paddle sends us the amount, currency, a transaction reference and what was bought. We never see your card details.</li>
         <li><strong>Email you give us for notifications</strong> — if you ask to be told when a card is opened, we store that email for that purpose. If you also tick the optional box, we may send occasional product updates; every such email has an unsubscribe link.</li>
+        <li><strong>Messages to us</strong> — what you write in the contact form, and the email address to reply to.</li>
       </ul>
 
       <h2>What we store about guests</h2>
@@ -40,42 +43,85 @@ export default function PrivacyPage() {
         delete their reply.
       </p>
 
+      <h2>Who can see an invitation</h2>
+      <p>
+        An invitation is shared by its link. Anyone who has the link can open it, and messaging apps show a preview of
+        it (the occasion, the names and the start of your message) when the link is pasted. Invitations are kept out of
+        search engines and are never shown with advertising. Treat the link as you would a paper invitation: private, but
+        not secret.
+      </p>
+
       <h2>Cards shared without an account</h2>
       <p>
-        A basic card can be shared without signing up. Its content is encoded into the link itself. When you choose a
-        short link or RSVPs, we store the card so the link works — you can ask us to remove it at any time.
+        A basic card can be shared without signing up. Its content can be encoded into the link itself, in which case we
+        store nothing. When you share with a short link or turn on RSVPs, we store the card so the link works — you can
+        ask us to remove it at any time.
       </p>
 
       <h2>How we use this information</h2>
       <ul>
         <li>To show your invitation to the people you share it with and to collect their replies for you.</li>
         <li>To run your account, process payments and send account emails (verification, password reset, RSVP notifications, Premium reminders).</li>
-        <li>To keep the service secure and to find and fix problems.</li>
+        <li>To keep the service secure, to find and fix problems, and to answer you when you ask for help.</li>
         <li>To understand, in aggregate, which occasions and designs people use, so we know what to build next.</li>
       </ul>
-      <p>We do not sell personal data, and we do not show advertising.</p>
-
-      <h2>Cookies</h2>
       <p>
-        We set a strictly necessary cookie to keep you signed in, and store a small note in your browser remembering
-        that you were signed in so pages load correctly. We do not set cross-site tracking cookies. If we add
-        aggregate analytics in future, this policy will say so.
+        We do not sell personal data. Nothing you or your guests write in an invitation or an RSVP is used for
+        advertising.
       </p>
+
+      <h2 id="advertising" className="scroll-mt-20">Advertising</h2>
+      <p>
+        We use Google AdSense to show ads on some public pages of this website, such as the home page and the design
+        pages. Ads are never shown on the invitations your guests open, in the invitation editor, in your account, at
+        checkout or on sign-in pages.
+      </p>
+      <p>
+        Google and its advertising partners, which are third-party vendors, use cookies to serve ads based on your
+        previous visits to this website and other websites. Google&apos;s use of advertising cookies enables it and its
+        partners to serve ads to you based on those visits. You can read{" "}
+        <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses
+        information from sites that use its services</a>.
+      </p>
+      <p>You can turn off personalised advertising at any time:</p>
+      <ul>
+        <li>For Google: <a href="https://myadcenter.google.com/" target="_blank" rel="noopener">My Ad Center</a> (Google&apos;s ad settings).</li>
+        <li>For other vendors: <a href="https://www.aboutads.info/choices" target="_blank" rel="noopener">aboutads.info</a>, or in Europe <a href="https://www.youronlinechoices.eu/" target="_blank" rel="noopener">youronlinechoices.eu</a>.</li>
+      </ul>
+      <p>
+        If you are in the European Economic Area, the United Kingdom or Switzerland, we ask for your consent before
+        advertising cookies are used, through Google&apos;s consent tool. You can change your choice at any time with{" "}
+        <strong>Privacy &amp; cookie settings</strong> at the bottom of every page.
+      </p>
+
+      <h2 id="cookies" className="scroll-mt-20">Cookies and browser storage</h2>
+      <ul>
+        <li><strong>Sign-in</strong> (strictly necessary) — a cookie that keeps you signed in. Set only when you sign in.</li>
+        <li><strong>Preferences on this device</strong> (strictly necessary) — small notes in your browser&apos;s local storage: that you are signed in so pages show the right buttons, an unsaved draft of the invitation you are editing, the light or dark theme, and when you last opened an invitation so one visit is not counted twice. They never leave your device.</li>
+        <li><strong>Checkout</strong> — Paddle sets its own cookies when you open the payment window.</li>
+        <li><strong>Advertising</strong> — on pages that show ads, Google and its partners may set cookies as described above, subject to your consent where the law requires it.</li>
+      </ul>
+      <p>We do not use other analytics or tracking tools today. If we add one, this policy will say so first.</p>
 
       <h2>Service providers</h2>
       <ul>
         <li><strong>Hostinger</strong> — application hosting, database and file storage for uploaded photos and music.</li>
         <li><strong>Paddle.com</strong> — our Merchant of Record: processes payments, issues receipts and handles refunds.</li>
         <li><strong>Resend</strong> — delivery of transactional email.</li>
-        <li><strong>Google</strong> — optional Google sign-in.</li>
+        <li><strong>Google</strong> — optional Google sign-in, and advertising through AdSense as described above.</li>
       </ul>
       <p>Each provider processes data only as needed to deliver its service, under its own terms and security commitments.</p>
 
       <h2>Retention and deletion</h2>
       <p>
         We keep your account and saved invitations while your account exists. You can delete any invitation from your
-        dashboard — this also deletes its RSVP replies and stops its link working. To delete your whole account, email
-        us. Some payment records may be kept where accounting or legal rules require it.
+        dashboard — this also deletes its RSVP replies and the photos and music uploaded for it, and stops its link
+        working. To delete your whole account, email us; everything above is deleted with it. Some payment records may be
+        kept where accounting or legal rules require it.
+      </p>
+      <p>
+        We may look at an account or an invitation when you ask us for help, or to investigate abuse of the service. We
+        do not look otherwise.
       </p>
 
       <h2>International transfers</h2>
@@ -90,7 +136,8 @@ export default function PrivacyPage() {
       <h2>Your rights</h2>
       <p>
         Depending on where you live, you may have the right to access, correct, export, restrict or delete your personal
-        data, and to object to certain processing. Email us and we will respond within a reasonable time.
+        data, to object to certain processing, and to withdraw consent you have given. Email us and we will respond within
+        a reasonable time.
       </p>
 
       <h2>Changes</h2>
@@ -98,7 +145,7 @@ export default function PrivacyPage() {
 
       <h2>Contact</h2>
       <p>
-        <a href={`mailto:${CONTACT}`}>{CONTACT}</a> · <a href="/contact">contact page</a>
+        <a href={`mailto:${CONTACT}`}>{CONTACT}</a> · <Link href="/contact">contact page</Link>
       </p>
     </article>
   );
