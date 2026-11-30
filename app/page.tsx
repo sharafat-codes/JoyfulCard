@@ -146,7 +146,9 @@ export default function HomePage() {
           />
           <div className="mx-auto w-full max-w-6xl px-4 pt-16 text-center sm:px-6 sm:pt-24">
             <h1 className="font-heading text-4xl font-semibold leading-[1.1] tracking-tight sm:text-6xl">
-              Create your own
+              {/* The space matters: the span below is a block, so without it
+                 the heading's text reads "Create your ownwedding invitation". */}
+              Create your own{" "}
               <span className="mt-1 block bg-clip-text text-transparent" style={{ backgroundImage: `linear-gradient(90deg, ${from}, ${to})` }}>
                 wedding invitation
               </span>
