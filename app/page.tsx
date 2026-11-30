@@ -122,8 +122,10 @@ export default function HomePage() {
         hasPart: WALKTHROUGH.chapters.map((c) => ({
           "@type": "Clip",
           name: c.name,
-          startOffset: c.start,
-          endOffset: c.end,
+          // Google requires whole seconds here; round outward so each clip
+          // still covers its whole chapter.
+          startOffset: Math.floor(c.start),
+          endOffset: Math.ceil(c.end),
           url: `${SITE_URL}/?t=${Math.floor(c.start)}#how-it-works`,
         })),
       },
