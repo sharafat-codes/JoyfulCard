@@ -13,7 +13,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-30 border-b border-border/60 bg-background/80 backdrop-blur">
       <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6">
         <Logo />
-        <nav className="flex items-center gap-0.5 sm:gap-2">
+        <nav aria-label="Main" className="flex items-center gap-0.5 sm:gap-2">
           <Button variant="ghost" size="sm" className="px-2 sm:px-2.5" render={<Link href="/designs" />}>
             Designs
           </Button>

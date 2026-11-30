@@ -1229,22 +1229,36 @@ ${await trackedUrl()}`;
 function Section({ icon: Icon, label, children }: { icon: typeof TypeIcon; label: string; children: React.ReactNode }) {
   return (
     <section className="flex flex-col gap-4">
-      <h3 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+      {/* h2: the page's H1 is directly above the editor. */}
+      <h2 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
         <Icon className="size-3.5" /> {label}
-      </h3>
+      </h2>
       {children}
     </section>
   );
 }
 
+/** Form controls a Field can label directly. */
+const LABELLABLE = new Set(["input", "select", "textarea"]);
+
 function Field({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
+  const autoId = React.useId();
+  // When the field holds exactly one input, select or textarea (beside any
+  // hint text), tie the label to it so screen readers announce it and tapping
+  // the label focuses it. Fields with several controls keep a plain caption.
+  const isControl = (c: React.ReactNode): c is React.ReactElement<{ id?: string }> =>
+    React.isValidElement(c) && typeof c.type === "string" && LABELLABLE.has(c.type);
+  // Indexes as Children.map counts them, so the second pass can find the control.
+  const at = (React.Children.map(children, (c, i) => (isControl(c) ? i : -1)) ?? []).filter((i) => i >= 0);
+  const only = at.length === 1 ? (React.Children.toArray(children).find(isControl) ?? null) : null;
+  const id = only?.props.id ?? autoId;
   return (
     <div className="flex flex-col gap-1.5">
       <div className="flex items-center justify-between">
-        <span className="text-sm font-medium">{label}</span>
+        {only ? <label htmlFor={id} className="text-sm font-medium">{label}</label> : <span className="text-sm font-medium">{label}</span>}
         {hint && <span className="text-xs text-muted-foreground">{hint}</span>}
       </div>
-      {children}
+      {only ? React.Children.map(children, (c, i) => (i === at[0] && isControl(c) ? React.cloneElement(c, { id }) : c)) : children}
     </div>
   );
 }
@@ -1256,16 +1270,17 @@ function ToggleRow({ label, hint, checked, onChange, disabled }: { label: string
         <div className="text-sm font-medium">{label}</div>
         {hint && <div className="text-xs text-muted-foreground">{hint}</div>}
       </div>
-      <Switch checked={checked} onChange={onChange} disabled={disabled} />
+      <Switch checked={checked} onChange={onChange} disabled={disabled} label={label} />
     </div>
   );
 }
 
-function Switch({ checked, onChange, disabled }: { checked: boolean; onChange: (v: boolean) => void; disabled?: boolean }) {
+function Switch({ checked, onChange, disabled, label }: { checked: boolean; onChange: (v: boolean) => void; disabled?: boolean; label: string }) {
   return (
     <button
       type="button"
       role="switch"
+      aria-label={label}
       aria-checked={checked}
       disabled={disabled}
       onClick={() => onChange(!checked)}
