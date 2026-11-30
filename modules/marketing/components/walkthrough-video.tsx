@@ -13,12 +13,33 @@ type Step = { title: string; body: string };
  * tapping one seeks the video there, and the step whose chapter is playing
  * is highlighted. `?t=<seconds>` in the URL seeks on load, which is what
  * Google's key-moment links use.
+ *
+ * The file is ~5 MB, so it never loads with the page: `preload="none"`, no
+ * `autoPlay`, and it starts (muted) only once it scrolls into view, pausing
+ * again when it leaves. Visitors who prefer reduced motion get the poster
+ * and press play themselves.
  */
 export function WalkthroughVideo({ steps, children }: { steps: readonly Step[]; children?: React.ReactNode }) {
   const ref = React.useRef<HTMLVideoElement>(null);
   const [active, setActive] = React.useState(0);
-  const [playing, setPlaying] = React.useState(true);
+  const [playing, setPlaying] = React.useState(false);
   const chapters = WALKTHROUGH.chapters;
+
+  // Play while on screen, pause when scrolled away.
+  React.useEffect(() => {
+    const v = ref.current;
+    if (!v || !("IntersectionObserver" in window)) return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) void v.play().catch(() => {});
+        else v.pause();
+      },
+      { threshold: 0.35 },
+    );
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
 
   React.useEffect(() => {
     const v = ref.current;
@@ -68,10 +89,9 @@ export function WalkthroughVideo({ steps, children }: { steps: readonly Step[]; 
               src={WALKTHROUGH.src}
               poster={WALKTHROUGH.poster}
               muted
-              autoPlay
               loop
               playsInline
-              preload="metadata"
+              preload="none"
               onTimeUpdate={onTime}
               onPlay={() => setPlaying(true)}
               onPause={() => setPlaying(false)}
