@@ -72,10 +72,19 @@ export function previewImage(id: TemplateId, occasion: Occasion) {
   return `/previews/${occasion}/${id}.jpg`;
 }
 
+/** Festivals are proper nouns; the rest read lower-case mid-sentence. */
+const PROPER: readonly Occasion[] = ["eid", "diwali", "christmas", "newyear", "valentine"];
+
+/** An occasion's name as it reads inside a sentence: "wedding", but "Eid", "New Year". */
+export function occasionInSentence(o: Occasion): string {
+  const label = OCCASIONS[o].label;
+  return PROPER.includes(o) ? label : label.toLowerCase();
+}
+
 /** Alt text that says what the picture is, in the words people search with. */
 export function previewAlt(d: Design, occasion: Occasion) {
   const kind = ["eid", "diwali", "christmas", "newyear", "valentine"].includes(occasion) ? "card" : "invitation";
-  return `${d.name} — animated ${OCCASIONS[occasion].label.toLowerCase()} ${kind} design: ${d.blurb}`;
+  return `${d.name} — animated ${occasionInSentence(occasion)} ${kind} design: ${d.blurb}`;
 }
 
 /** A representative card for previewing a design — the first occasion that uses it. */

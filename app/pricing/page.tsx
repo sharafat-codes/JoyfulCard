@@ -11,7 +11,7 @@ import { PASS_DAYS, PASS_PRICE } from "@/lib/pro-pass";
 import { ogImageUrl } from "@/lib/og";
 
 export const metadata: Metadata = {
-  title: "Premium",
+  title: PASS_PRICE ? `Premium — ${PASS_PRICE} Once Per Event, Nothing Renews` : "Premium — One Payment Per Event, Nothing Renews",
   description: "Almost every design is free to share. Premium adds the photo designs, the invitation website, no watermark, video download and RSVP guest lists.",
   alternates: { canonical: "/pricing" },
   openGraph: { images: [{ url: ogImageUrl({ eyebrow: "Premium", title: "Pay for the event, not every month", subtitle: "The invitation website, no watermark, downloads and the RSVP guest list." }), width: 1200, height: 630 }] },

@@ -6,7 +6,7 @@ import { SiteFooter } from "@/modules/marketing/components/site-footer";
 import { FEATURED_OCCASIONS } from "@/modules/marketing/occasions";
 
 export const metadata: Metadata = {
-  title: "Create an invitation",
+  title: "Make an Invitation Online — Choose the Occasion",
   description: "Pick the occasion, choose a design, and share one link. Weddings, engagements, birthdays, baby showers and more.",
   alternates: { canonical: "/create" },
 };

@@ -5,7 +5,7 @@ import { ContactForm, CUSTOM_TOPIC } from "@/modules/marketing/components/contac
 import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: "Contact — Help, Custom Designs and Premium",
   description: "Get help with an invitation, request a custom design, ask about Premium, or tell us what you need. Write in any language.",
   alternates: { canonical: "/contact" },
 };

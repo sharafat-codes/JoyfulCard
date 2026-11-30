@@ -8,7 +8,7 @@ import { SiteFooter } from "@/modules/marketing/components/site-footer";
 import { CustomDesignCta } from "@/modules/marketing/components/custom-design-cta";
 import { DesignPreview, DesignShare } from "@/modules/marketing/components/design-page-client";
 import { DesignTile } from "@/modules/cards/components/design-tile";
-import { DESIGNS, DESIGN_STYLES, previewAlt, previewCard, previewImage } from "@/modules/marketing/designs";
+import { DESIGNS, DESIGN_STYLES, occasionInSentence, previewAlt, previewCard, previewImage } from "@/modules/marketing/designs";
 import { DESIGN_COPY } from "@/modules/marketing/design-copy";
 import { FEATURED_OCCASIONS } from "@/modules/marketing/occasions";
 import { OCCASIONS, isEventOccasion, type TemplateId } from "@/modules/cards/types";
@@ -41,8 +41,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   if (!d) return {};
   const copy = DESIGN_COPY[d.id];
   const first = primaryOf(d);
-  const primary = OCCASIONS[first].label.toLowerCase();
-  const title = `${d.name} — animated ${primary} ${kindFor(d.id, first)} design`;
+  const primary = occasionInSentence(first);
+  // "template" is the word searchers use; the page itself says "design".
+  const title = `${d.name} — animated ${primary} ${kindFor(d.id, first)} template`;
   const description = `${copy.intro.split(". ")[0]}. ${copy.suits}`.slice(0, 158);
   return {
     title,

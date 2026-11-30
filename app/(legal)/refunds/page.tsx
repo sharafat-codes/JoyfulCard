@@ -4,7 +4,7 @@ import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Refund Policy",
-  description: "Refunds for Invitify Premium.",
+  description: "Invitify Premium has a 14-day refund, no questions asked. What is covered, what happens after 14 days, and how to ask.",
   alternates: { canonical: "/refunds" },
 };
 

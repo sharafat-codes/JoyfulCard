@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRightIcon, MailOpenIcon, SmartphoneIcon, MusicIcon, UsersIcon, MessageCircleQuestionIcon, PlusIcon,
@@ -16,6 +17,14 @@ import { WalkthroughVideo } from "@/modules/marketing/components/walkthrough-vid
 import { WALKTHROUGH, isoDuration } from "@/modules/marketing/walkthrough";
 import { siteConfig, SITE_URL } from "@/lib/site";
 import { cn } from "@/lib/utils";
+
+// What searchers type ("animated invitation maker", "...with RSVP", WhatsApp)
+// rather than the brand line; the root layout keeps the brand title as the
+// fallback for other pages.
+export const metadata: Metadata = {
+  title: { absolute: "Animated Invitation Maker for WhatsApp, with RSVP · Invitify" },
+  alternates: { canonical: "/" },
+};
 
 /** A preview card for a design, worded for the occasion. */
 function card(id: TemplateId, occasion: Occasion) {

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRightIcon, LockIcon, PenLineIcon } from "lucide-react";
 
-import { DESIGNS, previewAlt, previewImage } from "@/modules/marketing/designs";
+import { DESIGNS, occasionInSentence, previewAlt, previewImage } from "@/modules/marketing/designs";
 import { OCCASION_SEO } from "@/modules/marketing/occasion-seo";
 import { OCCASIONS, isEventOccasion, type Occasion } from "@/modules/cards/types";
 import { SITE_URL } from "@/lib/site";
@@ -69,7 +69,7 @@ export function occasionDesignsLd(occasion: Occasion) {
  */
 export function OccasionWording({ occasion }: { occasion: Occasion }) {
   const seo = OCCASION_SEO[occasion];
-  const label = OCCASIONS[occasion].label.toLowerCase();
+  const label = occasionInSentence(occasion);
   const kind = isEventOccasion(occasion) ? "invitation" : "card";
   return (
     <section className="mx-auto mt-16 max-w-3xl">
