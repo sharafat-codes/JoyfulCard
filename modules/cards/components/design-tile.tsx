@@ -13,9 +13,11 @@ const STAGE_W = 360;
 const STAGE_H = 640;
 
 /**
- * A live, animated preview of a card in a phone-shaped tile. The stage only
- * mounts once the tile scrolls into view: seventeen animated designs at once
- * would stall a mid-range phone, and most are below the fold.
+ * A live, animated preview of a card in a phone-shaped tile. The stage is
+ * mounted only while the tile is on (or near) the screen, and unmounted again
+ * once it scrolls away, leaving the static poster: thirty animated designs at
+ * once would stall a mid-range phone, and a long gallery would otherwise end
+ * up running every design it had scrolled past.
  */
 export function DesignTile({ card, className, poster, alt, priority = false }: { card: CardData; className?: string; poster?: string; alt?: string; /** Above the fold: load the poster now, at high priority (it is the LCP image). */ priority?: boolean }) {
   const ref = React.useRef<HTMLDivElement>(null);
@@ -32,17 +34,13 @@ export function DesignTile({ card, className, poster, alt, priority = false }: {
     let io: IntersectionObserver | null = null;
     if ("IntersectionObserver" in window) {
       io = new IntersectionObserver(
-        (entries) => {
-          if (entries.some((e) => e.isIntersecting)) {
-            setLive(true);
-            io?.disconnect();
-          }
-        },
+        (entries) => setLive(entries[entries.length - 1].isIntersecting),
         { rootMargin: "200px" },
       );
       io.observe(el);
     } else {
-      setLive(true);
+      // No IntersectionObserver (very old browsers): just play.
+      requestAnimationFrame(() => setLive(true));
     }
     return () => {
       ro.disconnect();
