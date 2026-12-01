@@ -1,4 +1,4 @@
-import { ArrowUpRightIcon, SignpostIcon, CameraIcon, GiftIcon, MailIcon, PackageIcon } from "lucide-react";
+import { ArrowUpRightIcon, SignpostIcon, BookOpenIcon, GiftIcon, MailIcon, PackageIcon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -12,7 +12,7 @@ import {
 
 const ICON: Record<EssentialCategory, typeof GiftIcon> = {
   registry: GiftIcon,
-  "guest-book": CameraIcon,
+  "guest-book": BookOpenIcon,
   decor: SignpostIcon,
   stationery: MailIcon,
   favors: PackageIcon,

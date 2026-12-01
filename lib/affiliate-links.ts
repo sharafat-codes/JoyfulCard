@@ -2,7 +2,7 @@ import type { Occasion } from "@/modules/cards/types";
 
 /**
  * Amazon Associates links for the "Event essentials & gift registry" section.
- * Paste SiteStripe links (amazon.com/... with your tag, or amzn.to/...) into
+ * Paste SiteStripe links (amazon.com/... with your tag, or link.amazon/... / amzn.to/...) into
  * `url`. An item with an empty or non-Amazon url is not shown, and the section
  * and footer disclosure only appear once at least one link is live — so a
  * placeholder never reaches visitors.
@@ -36,43 +36,49 @@ export const EVENT_ESSENTIALS: readonly EventEssential[] = [
     badge: "Free Gift List",
     ctaText: "Create Registry",
     category: "registry",
-    url: "", // SiteStripe link to amazon.com/wedding
+    url: "https://link.amazon/B0hrOcODj", // SiteStripe short link to amazon.com/wedding
   },
   {
     id: "guest-book",
-    title: "Polaroid / Keepsake Wedding Guest Book Set",
-    subtitle: "Guests leave a photo and a few words, and you keep the book.",
+    title: "Linen Wedding Guest Book",
+    subtitle: "A linen hardcover with 144 blank pages for guests' messages, to keep after the day.",
     badge: "Reception Must-Have",
     ctaText: "View on Amazon",
     category: "guest-book",
-    url: "",
+    // Kunitsa Co. "Wedding Guest Book - Blank Sign in Book, Oat Linen Cover" (Amazon's Choice, 4.8★, 307 ratings, 2026-12-01).
+    // Lamare photo guest book rejected: SiteStripe flagged it "Frequently Returned Item".
+    url: "https://link.amazon/B0eCu4Pyr",
   },
   {
     id: "welcome-sign",
     title: "Custom Acrylic Wedding Welcome Sign",
-    subtitle: "Your names and date at the entrance, to match the invitation.",
+    subtitle: "A 16 × 24 in. greenery sign printed on acrylic with your names and date, for the entrance.",
     badge: "Venue Decor",
     ctaText: "View on Amazon",
     category: "decor",
-    url: "",
+    // Andaz Press "Custom Large Wedding Acrylic Signs, 16 x 24 Inches, Happily Ever After" (4.7★, 577 ratings, 2026-12-01)
+    url: "https://link.amazon/B061vFOvb",
   },
   {
     id: "thank-you-cards",
     title: "Gold Foil Thank-You Cards & Envelopes (Bulk)",
-    subtitle: "For the notes after the day, in one box for every guest.",
+    subtitle: "100 Hallmark cards in gold foil script, with envelopes, for the notes after the day.",
     badge: "Post-Event",
     ctaText: "View on Amazon",
     category: "stationery",
-    url: "",
+    // Hallmark "Bulk Thank You Cards with Envelopes, 100-Pack (Gold Foil Script)" (Overall Pick, 4.8★, 1.6K ratings, 2026-12-01)
+    url: "https://link.amazon/B02SIQXjx",
   },
   {
     id: "favor-boxes",
     title: "Bridal & Mehndi Party Favor Boxes",
-    subtitle: "Small boxes for mithai, henna cones or a keepsake for each guest.",
+    subtitle: "100 small gold boxes with ribbons, sized for sweets, mithai or a keepsake for each guest.",
     badge: "Guest Favors",
     ctaText: "View on Amazon",
     category: "favors",
-    url: "",
+    // COTOPHER "100pcs Small Gift Boxes, 2x2 in Paper Gift Boxes with Ribbons", gold (4.6★, 3.4K ratings, 1% Health & Household, 2026-12-01).
+    // Rejected: "100 Pack Favor Boxes 2x2x2 Gold" (Frequently Returned Item).
+    url: "https://link.amazon/B02SQwnZj",
   },
 ];
 
@@ -82,7 +88,7 @@ export const ESSENTIALS_OCCASIONS: readonly Occasion[] = ["wedding", "engagement
 /** The rel every affiliate link must carry. */
 export const AFFILIATE_REL = "nofollow sponsored noopener noreferrer";
 
-/** True for an https link to an Amazon storefront or Amazon's short links. */
+/** True for an https link to an Amazon storefront or Amazon's short links (amzn.to, link.amazon). */
 export function isAffiliateUrl(url: string): boolean {
   let u: URL;
   try {
@@ -92,7 +98,7 @@ export function isAffiliateUrl(url: string): boolean {
   }
   if (u.protocol !== "https:") return false;
   const h = u.hostname.toLowerCase();
-  return h === "amzn.to" || /^(www\.)?amazon\.(com|co\.uk|ca|com\.au|in|ae|sa|de)$/.test(h);
+  return h === "amzn.to" || h === "link.amazon" || /^(www\.)?amazon\.(com|co\.uk|ca|com\.au|in|ae|sa|de)$/.test(h);
 }
 
 /** Items with a real link, in display order. */

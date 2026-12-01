@@ -14,10 +14,10 @@ test("disclosure is Amazon's exact wording", () => {
 });
 
 test("only https Amazon links count as live", () => {
-  for (const ok of ["https://amzn.to/3abcDEF", "https://www.amazon.com/wedding?tag=x-20", "https://amazon.co.uk/dp/B000?tag=x-21"]) {
+  for (const ok of ["https://amzn.to/3abcDEF", "https://link.amazon/B0hrOcODj", "https://www.amazon.com/wedding?tag=x-20", "https://amazon.co.uk/dp/B000?tag=x-21"]) {
     assert.ok(isAffiliateUrl(ok), ok);
   }
-  for (const bad of ["", "#", "http://amzn.to/3abc", "https://amazon.com.evil.example/x", "https://example.com/amazon.com", "javascript:alert(1)"]) {
+  for (const bad of ["", "#", "http://amzn.to/3abc", "https://amazon.com.evil.example/x", "https://example.com/amazon.com", "javascript:alert(1)", "https://link.amazon.evil.example/x"]) {
     assert.ok(!isAffiliateUrl(bad), bad);
   }
 });
