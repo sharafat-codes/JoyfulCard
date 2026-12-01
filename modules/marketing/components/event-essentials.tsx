@@ -76,24 +76,38 @@ export function EventEssentialsSection({ className, items }: { className?: strin
           {rest.map((item) => {
             const Icon = ICON[item.category];
             return (
-              <li key={item.id} className="flex flex-col rounded-2xl border border-border/70 bg-card p-4 shadow-sm">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="grid size-9 place-items-center rounded-lg bg-muted text-foreground/80">
-                    <Icon className="size-4" />
-                  </span>
-                  <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground">{item.badge}</span>
+              <li key={item.id} className="flex flex-col overflow-hidden rounded-2xl border border-border/70 bg-card shadow-sm">
+                {item.image ? (
+                  // Decorative and not a link: only "View on Amazon" opens Amazon.
+                  <div className="relative aspect-[3/2] bg-muted">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={item.image} alt="" width={768} height={512} loading="lazy" decoding="async" className="size-full object-cover" />
+                    <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2 py-0.5 text-[11px] font-medium text-neutral-700 shadow-sm">{item.badge}</span>
+                  </div>
+                ) : (
+                  <div className="flex items-center justify-between gap-2 px-4 pt-4">
+                    <span className="grid size-9 place-items-center rounded-lg bg-muted text-foreground/80">
+                      <Icon className="size-4" />
+                    </span>
+                    <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground">{item.badge}</span>
+                  </div>
+                )}
+                <div className="flex flex-1 flex-col px-4 pb-4 pt-3">
+                  <h3 className="text-sm font-semibold leading-snug">{item.title}</h3>
+                  <p className="mt-1 flex-1 text-xs leading-relaxed text-muted-foreground">
+                    {item.subtitle}
+                    {item.image && item.imageNote && <span className="mt-1 block italic">{item.imageNote}</span>}
+                  </p>
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel={AFFILIATE_REL}
+                    className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
+                  >
+                    {item.ctaText} <ArrowUpRightIcon className="size-3.5" />
+                    <span className="sr-only"> (opens Amazon in a new tab)</span>
+                  </a>
                 </div>
-                <h3 className="mt-3 text-sm font-semibold leading-snug">{item.title}</h3>
-                <p className="mt-1 flex-1 text-xs leading-relaxed text-muted-foreground">{item.subtitle}</p>
-                <a
-                  href={item.url}
-                  target="_blank"
-                  rel={AFFILIATE_REL}
-                  className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
-                >
-                  {item.ctaText} <ArrowUpRightIcon className="size-3.5" />
-                  <span className="sr-only"> (opens Amazon in a new tab)</span>
-                </a>
               </li>
             );
           })}

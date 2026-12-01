@@ -26,6 +26,13 @@ export type EventEssential = {
   category: EssentialCategory;
   /** Amazon SiteStripe link. Empty = hidden. */
   url: string;
+  /**
+   * Our own artwork for the card (never a copied Amazon product photo). It must
+   * look like the linked product; `imageNote` says what the picture shows that
+   * the product does not include.
+   */
+  image?: string;
+  imageNote?: string;
 };
 
 export const EVENT_ESSENTIALS: readonly EventEssential[] = [
@@ -45,6 +52,7 @@ export const EVENT_ESSENTIALS: readonly EventEssential[] = [
     badge: "Reception Must-Have",
     ctaText: "View on Amazon",
     category: "guest-book",
+    image: "/affiliate/guest-book.webp",
     // Kunitsa Co. "Wedding Guest Book - Blank Sign in Book, Oat Linen Cover" (Amazon's Choice, 4.8★, 307 ratings, 2026-12-01).
     // Lamare photo guest book rejected: SiteStripe flagged it "Frequently Returned Item".
     url: "https://link.amazon/B0eCu4Pyr",
@@ -56,6 +64,8 @@ export const EVENT_ESSENTIALS: readonly EventEssential[] = [
     badge: "Venue Decor",
     ctaText: "View on Amazon",
     category: "decor",
+    image: "/affiliate/welcome-sign.webp",
+    imageNote: "Easel shown for display.",
     // Andaz Press "Custom Large Wedding Acrylic Signs, 16 x 24 Inches, Happily Ever After" (4.7★, 577 ratings, 2026-12-01)
     url: "https://link.amazon/B061vFOvb",
   },
@@ -66,6 +76,7 @@ export const EVENT_ESSENTIALS: readonly EventEssential[] = [
     badge: "Post-Event",
     ctaText: "View on Amazon",
     category: "stationery",
+    image: "/affiliate/thank-you-cards.webp",
     // Hallmark "Bulk Thank You Cards with Envelopes, 100-Pack (Gold Foil Script)" (Overall Pick, 4.8★, 1.6K ratings, 2026-12-01)
     url: "https://link.amazon/B02SIQXjx",
   },
@@ -76,6 +87,7 @@ export const EVENT_ESSENTIALS: readonly EventEssential[] = [
     badge: "Guest Favors",
     ctaText: "View on Amazon",
     category: "favors",
+    image: "/affiliate/favor-boxes.webp",
     // COTOPHER "100pcs Small Gift Boxes, 2x2 in Paper Gift Boxes with Ribbons", gold (4.6★, 3.4K ratings, 1% Health & Household, 2026-12-01).
     // Rejected: "100 Pack Favor Boxes 2x2x2 Gold" (Frequently Returned Item).
     url: "https://link.amazon/B02SQwnZj",
