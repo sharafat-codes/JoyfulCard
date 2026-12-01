@@ -31,7 +31,7 @@ export function EventEssentialsSection({ className, items }: { className?: strin
   const rest = live.filter((i) => i !== registry);
 
   return (
-    <section aria-labelledby="event-essentials" className={cn("mx-auto w-full max-w-5xl", className)}>
+    <section aria-labelledby="event-essentials" className={cn("w-full", className)}>
       <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Planning the day</p>
       <h2 id="event-essentials" className="mt-2 font-heading text-2xl font-semibold tracking-tight sm:text-3xl">
         Event essentials &amp; gift registry

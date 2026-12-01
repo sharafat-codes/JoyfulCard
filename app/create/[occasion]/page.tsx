@@ -87,7 +87,7 @@ export default async function CreateOccasionPage({ params }: { params: Params })
         )}
         <OccasionWording occasion={o.id as Occasion} />
 
-        <section className="mx-auto mt-16 max-w-3xl">
+        <section className="mt-16 max-w-3xl">
           <h2 className="font-heading text-2xl font-semibold tracking-tight">{content.heading}</h2>
           {content.body.map((p, i) => (
             <p key={i} className="mt-4 leading-relaxed text-muted-foreground">{p}</p>
@@ -104,7 +104,7 @@ export default async function CreateOccasionPage({ params }: { params: Params })
         </section>
 
         {SITE_OCCASIONS.includes(o.id as Occasion) && (
-          <p className="mx-auto mt-10 max-w-3xl rounded-2xl border border-primary/20 bg-primary/5 px-5 py-4 text-sm leading-relaxed">
+          <p className="mt-10 max-w-3xl rounded-2xl border border-primary/20 bg-primary/5 px-5 py-4 text-sm leading-relaxed">
             Want a countdown, your story, the schedule for every function and a photo gallery behind the same link?{" "}
             <Link href="/wedding-invitation-website" className="font-medium text-primary underline underline-offset-2">See the invitation website</Link>.
           </p>
