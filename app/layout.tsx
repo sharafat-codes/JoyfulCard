@@ -62,7 +62,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {/* Impact.com site verification (public by design: it only proves we own
            the site). Impact reads `value`, not `content`, which metadata.other
            can't emit, so the tag is written by hand — same as on OhoTool. */}
-        <meta name="impact-site-verification" {...{ value: "aa47817a-97bb-4171-8207-1cb38a2207fc" }} />
+        <meta name="impact-site-verification" {...{ value: "228ec729-26bb-4679-9791-9e444fa1d0b9" }} />
       </head>
       <body suppressHydrationWarning className="min-h-full flex flex-col">
         {/* Applies the last known sign-in state to <html> before first paint, so
