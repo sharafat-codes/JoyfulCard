@@ -58,6 +58,12 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning className={`${inter.variable} ${playfair.variable} ${outfit.variable} h-full antialiased`}>
+      <head>
+        {/* Impact.com site verification (public by design: it only proves we own
+           the site). Impact reads `value`, not `content`, which metadata.other
+           can't emit, so the tag is written by hand — same as on OhoTool. */}
+        <meta name="impact-site-verification" {...{ value: "aa47817a-97bb-4171-8207-1cb38a2207fc" }} />
+      </head>
       <body suppressHydrationWarning className="min-h-full flex flex-col">
         {/* Applies the last known sign-in state to <html> before first paint, so
            a cached page never shows "Log in" to someone who is signed in. The
