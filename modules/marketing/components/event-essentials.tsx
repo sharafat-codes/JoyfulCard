@@ -39,23 +39,35 @@ export function EventEssentialsSection({ className, items }: { className?: strin
       <p className="mt-2 text-xs text-muted-foreground">{AMAZON_ASSOCIATE_DISCLOSURE}</p>
 
       {registry && (
-        <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-primary/25 bg-gradient-to-br from-primary/[0.09] via-primary/[0.03] to-transparent p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-          <div className="flex gap-4">
-            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
-              <GiftIcon className="size-5" />
+        // Light artwork in both themes, so the text on it keeps fixed dark colours.
+        // The image is decoration only: just the button links out, so a stray tap
+        // on the picture never opens Amazon.
+        <div className="relative mt-6 overflow-hidden rounded-2xl border border-primary/25 bg-[#faede6]">
+          {/* Static, pre-sized WebP with srcset; next/image's optimizer adds nothing here. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/affiliate/registry-gifts-768.webp"
+            srcSet="/affiliate/registry-gifts-768.webp 768w, /affiliate/registry-gifts.webp 1536w"
+            sizes="(min-width: 1024px) 1024px, 100vw"
+            alt=""
+            width={1536}
+            height={1024}
+            loading="lazy"
+            decoding="async"
+            className="h-44 w-full object-cover object-[78%_60%] sm:absolute sm:inset-0 sm:h-full sm:object-right"
+          />
+          <div aria-hidden className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-[#faede6] via-[#faede6]/85 to-transparent sm:block sm:w-[70%] lg:w-[58%]" />
+          <div className="relative p-5 sm:max-w-[56%] sm:py-10 sm:pl-8 lg:max-w-[46%]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-rose-700">
+              <GiftIcon className="size-3.5" /> {registry.badge}
             </span>
-            <div>
-              <span className="inline-block rounded-full bg-primary/10 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">
-                {registry.badge}
-              </span>
-              <h3 className="mt-2 font-heading text-lg font-semibold">{registry.title}</h3>
-              <p className="mt-1 max-w-xl text-sm leading-relaxed text-muted-foreground">{registry.subtitle}</p>
-            </div>
+            <h3 className="mt-3 font-heading text-xl font-semibold leading-snug text-neutral-900 sm:text-2xl">{registry.title}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-neutral-600">{registry.subtitle}</p>
+            <Button size="lg" className="mt-5" render={<a href={registry.url} target="_blank" rel={AFFILIATE_REL} />}>
+              {registry.ctaText} <ArrowUpRightIcon className="size-4" />
+              <span className="sr-only"> (opens Amazon in a new tab)</span>
+            </Button>
           </div>
-          <Button size="lg" className="shrink-0" render={<a href={registry.url} target="_blank" rel={AFFILIATE_REL} />}>
-            {registry.ctaText} <ArrowUpRightIcon className="size-4" />
-            <span className="sr-only"> (opens Amazon in a new tab)</span>
-          </Button>
         </div>
       )}
 
