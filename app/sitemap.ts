@@ -17,7 +17,7 @@ const DATES = {
   about: "2026-11-30",
   website: "2026-11-30",
   guides: "2026-11-30",
-  privacy: "2026-11-30",
+  privacy: "2026-12-01",
   legal: "2026-10-29",
 } as const;
 

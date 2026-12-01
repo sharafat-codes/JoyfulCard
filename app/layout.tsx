@@ -12,6 +12,8 @@ import { JsonLd } from "@/components/json-ld";
 import { CARD_LANGS } from "@/modules/cards/i18n";
 import { isLiveSite } from "@/lib/env";
 import { AdSense } from "@/components/adsense";
+import { GoogleAnalytics } from "@/components/google-analytics";
+import { analyticsBootstrap, GA_MEASUREMENT_ID } from "@/lib/analytics";
 
 const defaultOg = ogImageUrl({ eyebrow: "Invitations & cards", title: "Invitations your guests will open twice", subtitle: siteConfig.tagline });
 
@@ -64,6 +66,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Script id="auth-hint" strategy="beforeInteractive">
           {`try{var v=localStorage.getItem('oho-auth');var a=!!(v&&JSON.parse(v).authed);document.documentElement.setAttribute('data-authed',a?'1':'0');}catch(e){}`}
         </Script>
+        {/* Consent defaults + GA config, before any Google script (AdSense
+           included) so they apply from the first request. See lib/analytics.ts. */}
+        {isLiveSite && (
+          <Script id="ga-bootstrap" strategy="beforeInteractive">
+            {analyticsBootstrap()}
+          </Script>
+        )}
         <JsonLd
           data={{
             "@context": "https://schema.org",
@@ -106,6 +115,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <ImpersonationBanner />
           {/* Live site only, and only on the pages lib/ads.ts allows. */}
           {isLiveSite && <AdSense client={siteConfig.adsenseClient} />}
+          {/* Analytics on every page, with invitation details stripped. */}
+          {isLiveSite && <GoogleAnalytics id={GA_MEASUREMENT_ID} />}
         </ThemeProvider>
       </body>
     </html>

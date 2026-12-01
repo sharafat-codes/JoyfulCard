@@ -6,7 +6,7 @@ import { siteConfig } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "What Invitify stores about you and your guests, which cookies it uses, how advertising works on the site, and how to delete your data.",
+    "What Invitify stores about you and your guests, which cookies it uses, how analytics and advertising work on the site, and how to delete your data.",
   alternates: { canonical: "/privacy" },
 };
 
@@ -16,7 +16,7 @@ export default function PrivacyPage() {
   return (
     <article>
       <h1 className="font-heading text-3xl font-semibold tracking-tight">Privacy Policy</h1>
-      <p className="mt-2 text-sm text-muted-foreground">Last updated: November 30, 2026</p>
+      <p className="mt-2 text-sm text-muted-foreground">Last updated: December 1, 2026</p>
 
       <p className="mt-6">
         This policy explains what {siteConfig.name} (&quot;we&quot;, &quot;us&quot;) stores when you make an invitation
@@ -94,21 +94,42 @@ export default function PrivacyPage() {
         <strong>Privacy &amp; cookie settings</strong> at the bottom of every page.
       </p>
 
+      <h2 id="analytics" className="scroll-mt-20">Analytics</h2>
+      <p>
+        We use <strong>Google Analytics</strong> to count visits and see which pages and links people use, so we know
+        what to improve. It records the pages viewed, how you arrived (for example from a search or a shared link),
+        approximate country, device and browser type, and clicks and scrolling. It does not receive your name or email.
+      </p>
+      <p>
+        Invitations are kept out of it: on an invitation page Google Analytics only learns that <em>an</em> invitation
+        was opened and for which occasion. It never receives the invitation&apos;s link code, the names, message,
+        address or phone numbers in it, or its page title. Links that carry a password-reset or unsubscribe token are
+        recorded without the token.
+      </p>
+      <p>
+        If you are in the European Economic Area, the United Kingdom or Switzerland, analytics cookies stay off unless
+        you accept them in Google&apos;s consent message; until then Google Analytics only receives cookieless,
+        anonymous signals. Elsewhere they are on by default. You can block them with{" "}
+        <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google&apos;s opt-out add-on</a>{" "}
+        or your browser&apos;s settings.
+      </p>
+
       <h2 id="cookies" className="scroll-mt-20">Cookies and browser storage</h2>
       <ul>
         <li><strong>Sign-in</strong> (strictly necessary) — a cookie that keeps you signed in. Set only when you sign in.</li>
         <li><strong>Preferences on this device</strong> (strictly necessary) — small notes in your browser&apos;s local storage: that you are signed in so pages show the right buttons, an unsaved draft of the invitation you are editing, the light or dark theme, and when you last opened an invitation so one visit is not counted twice. They never leave your device.</li>
         <li><strong>Checkout</strong> — Paddle sets its own cookies when you open the payment window.</li>
         <li><strong>Advertising</strong> — on pages that show ads, Google and its partners may set cookies as described above, subject to your consent where the law requires it.</li>
+        <li><strong>Analytics</strong> — Google Analytics cookies (named <code>_ga</code> and <code>_ga_…</code>) that tell visits apart, as described under Analytics.</li>
       </ul>
-      <p>We do not use other analytics or tracking tools today. If we add one, this policy will say so first.</p>
+      <p>We use no other analytics or tracking tools. If we add one, this policy will say so first.</p>
 
       <h2>Service providers</h2>
       <ul>
         <li><strong>Hostinger</strong> — application hosting, database and file storage for uploaded photos and music.</li>
         <li><strong>Paddle.com</strong> — our Merchant of Record: processes payments, issues receipts and handles refunds.</li>
         <li><strong>Resend</strong> — delivery of transactional email.</li>
-        <li><strong>Google</strong> — optional Google sign-in, and advertising through AdSense as described above.</li>
+        <li><strong>Google</strong> — optional Google sign-in, advertising through AdSense, and Google Analytics, as described above.</li>
       </ul>
       <p>Each provider processes data only as needed to deliver its service, under its own terms and security commitments.</p>
 
