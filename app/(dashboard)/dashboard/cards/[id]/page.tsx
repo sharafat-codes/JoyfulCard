@@ -9,6 +9,8 @@ import { isPro } from "@/lib/plans";
 import { normalizeCard } from "@/modules/cards/types";
 import { CardEditor } from "@/modules/cards/components/card-editor";
 import { RsvpExport } from "@/modules/cards/components/rsvp-export";
+import { EventEssentialsSection } from "@/modules/marketing/components/event-essentials";
+import { ESSENTIALS_OCCASIONS } from "@/lib/affiliate-links";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -136,6 +138,8 @@ export default async function EditCardPage({ params }: { params: Promise<{ id: s
       )}
 
       <CardEditor occasion={data.occasion} initialCard={data} cardId={row.id} initialShortCode={row.shortCode ?? undefined} advanced />
+
+      {ESSENTIALS_OCCASIONS.includes(data.occasion) && <EventEssentialsSection className="mt-14" />}
     </div>
   );
 }

@@ -1,0 +1,92 @@
+import { ArrowUpRightIcon, SignpostIcon, CameraIcon, GiftIcon, MailIcon, PackageIcon } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import {
+  AFFILIATE_REL,
+  AMAZON_ASSOCIATE_DISCLOSURE,
+  liveEssentials,
+  type EssentialCategory,
+  type EventEssential,
+} from "@/lib/affiliate-links";
+
+const ICON: Record<EssentialCategory, typeof GiftIcon> = {
+  registry: GiftIcon,
+  "guest-book": CameraIcon,
+  decor: SignpostIcon,
+  stationery: MailIcon,
+  favors: PackageIcon,
+};
+
+/**
+ * Amazon affiliate picks for hosts planning a wedding: the registry as a
+ * banner, then a grid of physical essentials. Renders nothing until at least
+ * one link in lib/affiliate-links.ts is filled in. No prices or ratings, by
+ * Associates rules; every link is rel="nofollow sponsored" in a new tab.
+ */
+export function EventEssentialsSection({ className, items }: { className?: string; items?: readonly EventEssential[] }) {
+  const live = liveEssentials(items);
+  if (live.length === 0) return null;
+  const registry = live.find((i) => i.category === "registry");
+  const rest = live.filter((i) => i !== registry);
+
+  return (
+    <section aria-labelledby="event-essentials" className={cn("mx-auto w-full max-w-5xl", className)}>
+      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Planning the day</p>
+      <h2 id="event-essentials" className="mt-2 font-heading text-2xl font-semibold tracking-tight sm:text-3xl">
+        Event essentials &amp; gift registry
+      </h2>
+      <p className="mt-2 text-xs text-muted-foreground">{AMAZON_ASSOCIATE_DISCLOSURE}</p>
+
+      {registry && (
+        <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-primary/25 bg-gradient-to-br from-primary/[0.09] via-primary/[0.03] to-transparent p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+          <div className="flex gap-4">
+            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
+              <GiftIcon className="size-5" />
+            </span>
+            <div>
+              <span className="inline-block rounded-full bg-primary/10 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">
+                {registry.badge}
+              </span>
+              <h3 className="mt-2 font-heading text-lg font-semibold">{registry.title}</h3>
+              <p className="mt-1 max-w-xl text-sm leading-relaxed text-muted-foreground">{registry.subtitle}</p>
+            </div>
+          </div>
+          <Button size="lg" className="shrink-0" render={<a href={registry.url} target="_blank" rel={AFFILIATE_REL} />}>
+            {registry.ctaText} <ArrowUpRightIcon className="size-4" />
+            <span className="sr-only"> (opens Amazon in a new tab)</span>
+          </Button>
+        </div>
+      )}
+
+      {rest.length > 0 && (
+        <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {rest.map((item) => {
+            const Icon = ICON[item.category];
+            return (
+              <li key={item.id} className="flex flex-col rounded-2xl border border-border/70 bg-card p-4 shadow-sm">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="grid size-9 place-items-center rounded-lg bg-muted text-foreground/80">
+                    <Icon className="size-4" />
+                  </span>
+                  <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground">{item.badge}</span>
+                </div>
+                <h3 className="mt-3 text-sm font-semibold leading-snug">{item.title}</h3>
+                <p className="mt-1 flex-1 text-xs leading-relaxed text-muted-foreground">{item.subtitle}</p>
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel={AFFILIATE_REL}
+                  className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
+                >
+                  {item.ctaText} <ArrowUpRightIcon className="size-3.5" />
+                  <span className="sr-only"> (opens Amazon in a new tab)</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </section>
+  );
+}

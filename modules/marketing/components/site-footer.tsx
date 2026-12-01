@@ -5,6 +5,7 @@ import { siteConfig } from "@/lib/site";
 import { FEATURED_OCCASIONS } from "@/modules/marketing/occasions";
 import { isEventOccasion } from "@/modules/cards/types";
 import { CookieSettingsButton } from "@/components/cookie-settings-button";
+import { AFFILIATE_LINKS_LIVE, AMAZON_ASSOCIATE_DISCLOSURE } from "@/lib/affiliate-links";
 
 export function SiteFooter() {
   return (
@@ -48,6 +49,7 @@ export function SiteFooter() {
         <Link href="/refunds" className="hover:text-foreground">Refunds</Link>
         <span className="mx-2">·</span>
         <CookieSettingsButton className="hover:text-foreground" />
+        {AFFILIATE_LINKS_LIVE && <p className="mt-2 w-full">{AMAZON_ASSOCIATE_DISCLOSURE}</p>}
       </div>
     </footer>
   );

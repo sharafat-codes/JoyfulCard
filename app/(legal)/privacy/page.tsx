@@ -93,6 +93,13 @@ export default function PrivacyPage() {
         advertising cookies are used, through Google&apos;s consent tool. You can change your choice at any time with{" "}
         <strong>Privacy &amp; cookie settings</strong> at the bottom of every page.
       </p>
+      <p>
+        Some planning pages link to products and the wedding registry on Amazon. As an Amazon Associate we earn from
+        qualifying purchases made after following those links, at no cost to you. These are ordinary links: Amazon
+        only sets its own cookies if you open one, on Amazon&apos;s site, under{" "}
+        <a href="https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ" target="_blank" rel="noopener">Amazon&apos;s privacy notice</a>.
+        We never put these links into the invitations your guests receive.
+      </p>
 
       <h2 id="analytics" className="scroll-mt-20">Analytics</h2>
       <p>

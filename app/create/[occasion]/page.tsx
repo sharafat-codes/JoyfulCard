@@ -14,6 +14,8 @@ import { JsonLd } from "@/components/json-ld";
 import { OCCASION_CONTENT } from "@/modules/marketing/occasion-content";
 import { OCCASION_SEO } from "@/modules/marketing/occasion-seo";
 import { OccasionDesigns, OccasionWording, occasionDesignsLd } from "@/modules/marketing/components/occasion-sections";
+import { EventEssentialsSection } from "@/modules/marketing/components/event-essentials";
+import { ESSENTIALS_OCCASIONS } from "@/lib/affiliate-links";
 
 type Params = Promise<{ occasion: string }>;
 
@@ -69,6 +71,9 @@ export default async function CreateOccasionPage({ params }: { params: Params })
         <div id="editor" className="scroll-mt-20">
           <CardEditor occasion={o.id} />
         </div>
+
+        {/* Below the share actions, outside the editor itself. Renders nothing until a link is set. */}
+        {ESSENTIALS_OCCASIONS.includes(o.id as Occasion) && <EventEssentialsSection className="mt-14" />}
 
         <OccasionDesigns occasion={o.id as Occasion} />
 
