@@ -80,9 +80,12 @@ export default async function CreateOccasionPage({ params }: { params: Params })
 
         {o.id === "wedding" && (
           <p className="mt-6 text-sm text-muted-foreground">
-            Planning the functions separately? See{" "}
-            <Link href="/nikah-invitation" className="font-medium text-primary underline underline-offset-2">Nikah invitations</Link> and{" "}
-            <Link href="/mehndi-invitation" className="font-medium text-primary underline underline-offset-2">Mehndi invitations</Link>,
+            Planning the functions separately? See invitations for the{" "}
+            <Link href="/dholki-invitation" className="font-medium text-primary underline underline-offset-2">Dholki</Link>,{" "}
+            <Link href="/mehndi-invitation" className="font-medium text-primary underline underline-offset-2">Mehndi</Link>,{" "}
+            <Link href="/nikah-invitation" className="font-medium text-primary underline underline-offset-2">Nikah</Link>,{" "}
+            <Link href="/baraat-invitation" className="font-medium text-primary underline underline-offset-2">Baraat</Link> and{" "}
+            <Link href="/walima-invitation" className="font-medium text-primary underline underline-offset-2">Walima</Link>,
             with wording in English and Urdu.
           </p>
         )}

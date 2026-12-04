@@ -42,6 +42,9 @@ export function GET() {
   push("## Wedding functions");
   push(`- [Nikah invitation cards](${SITE_URL}/nikah-invitation): the emerald and gold Nikah design, what a Nikah card says, wording in English and Urdu.`);
   push(`- [Mehndi invitation cards](${SITE_URL}/mehndi-invitation): the Mehndi Nights design, what to put on a Mehndi card, wording in English and Urdu.`);
+  push(`- [Walima invitation cards](${SITE_URL}/walima-invitation): the Dawat-e-Walima card from the groom's family, Marble & Gold and other designs, wording in English and Urdu.`);
+  push(`- [Baraat invitation cards](${SITE_URL}/baraat-invitation): the main wedding-day card, with Baraat arrival and Rukhsati times, the Shaadi design, wording for the bride's and the groom's side in English and Urdu.`);
+  push(`- [Dholki invitation cards](${SITE_URL}/dholki-invitation): an informal card for the singing nights before the wedding, one card for several nights, wording in English and Urdu.`);
   push("");
 
   push("## Invitation website (Premium)");

@@ -26,7 +26,7 @@ export type CulturalPage = {
   faqs: { q: string; a: string }[];
 };
 
-export const CULTURAL_PAGES: Record<"nikah" | "mehndi", CulturalPage> = {
+export const CULTURAL_PAGES: Record<"nikah" | "mehndi" | "walima" | "baraat" | "dholki", CulturalPage> = {
   nikah: {
     slug: "nikah-invitation",
     title: "Nikah Invitation Card Maker, Animated, in Urdu or English",
@@ -150,6 +150,196 @@ export const CULTURAL_PAGES: Record<"nikah" | "mehndi", CulturalPage> = {
       { q: "Can the groom's side use it too?", a: "Yes. Put the groom's name in the names line and his family in the From line; the design works for either side." },
       { q: "Will the card play music?", a: "Yes, a wedding melody plays when the guest taps to open it. You can switch it off, or with Premium use your own song." },
       { q: "How do I tell guests the dress code?", a: "Write it in the message, for example \"Dress code: yellow and green\". The message holds up to 400 characters." },
+    ],
+  },
+
+  walima: {
+    slug: "walima-invitation",
+    title: "Walima Card Maker — Free, in Urdu or English",
+    description:
+      "Make an animated Walima invitation card online for free: marble and gold or emerald designs, Dawat-e-Walima wording in Urdu or English, a map and RSVPs.",
+    eyebrow: "Walima",
+    h1: "Walima invitation cards for the Dawat-e-Walima, animated and free",
+    intro: [
+      "The Walima is the reception the groom's family gives after the Nikah, usually the day after the Rukhsati or soon after it. It is often the largest dinner of the wedding, and its card comes from the groom's parents: the couple's names, the date, the hall, and the time dinner is served.",
+      "Here the Walima card is a link that opens on the guest's phone with the names drawing in over marble and gold, the venue one tap from a map and the date one tap from their calendar. Guests reply on the card, so the family knows the headcount before they confirm it with the caterer.",
+    ],
+    designs: [
+      { id: "marble", why: "White marble and gold foil. Formal, like the banquet hall itself." },
+      { id: "nikah", why: "Ivory, emerald and a gold mihrab arch, to match the Nikah card." },
+      { id: "shaadi", why: "Crimson and gold with marigold garlands, for a festive Walima." },
+      { id: "elegant", why: "Dark and understated, for a simple Walima dinner." },
+    ],
+    includeHeading: "What a Walima card usually says",
+    include: [
+      "Bismillah, or Dawat-e-Walima, at the top. Put it at the start of your message.",
+      "Who is inviting: the groom's parents, or both families. That goes in the From line.",
+      "The couple's names, usually as \"Bilal & Aisha\". They go in the names line.",
+      "The date, the time and the venue with its address, in the event details, so guests get a map and a calendar button. Many cards give the time dinner is served as well as the arrival time; write that in the message.",
+      "A line asking guests to reply. Turn on RSVPs, and add meal choices if you are offering them.",
+    ],
+    wording: [
+      {
+        lang: "en",
+        label: "Formal",
+        text: "In the name of Allah, the Most Gracious, the Most Merciful. Mr and Mrs Ahmed request the pleasure of your company at the Walima reception of their son Bilal with Aisha. Dinner will be served at 9 pm.",
+      },
+      {
+        lang: "en",
+        label: "Warm",
+        text: "Alhamdulillah, Bilal and Aisha are married! Please join us for their Walima dinner and share in our happiness. Your presence and your duas mean the world to us.",
+      },
+      {
+        lang: "ur",
+        label: "اردو — رسمی",
+        text: "بسم اللہ الرحمٰن الرحیم۔ اللہ تعالیٰ کے فضل و کرم سے ہمارے بیٹے بلال کی دعوتِ ولیمہ میں آپ کو اہلِ خانہ سمیت شرکت کی دعوت دی جاتی ہے۔ آپ کی آمد ہمارے لیے باعثِ مسرت ہوگی۔",
+      },
+      {
+        lang: "ur",
+        label: "اردو — مختصر",
+        text: "بلال اور عائشہ کی دعوتِ ولیمہ میں آپ کی شرکت ہمارے لیے باعثِ عزت ہوگی۔ کھانا رات نو بجے پیش کیا جائے گا۔",
+      },
+    ],
+    more: {
+      heading: "Walima for guests abroad, and the other functions",
+      body: [
+        "Walima cards often travel furthest: to relatives in the UK, the US, Canada and the Gulf who may not make it to the Nikah but want to be there for the reception, or to send their duas. A link reaches them the moment you share it and opens in any phone browser. Write the venue's local time in the message for anyone in another time zone.",
+        "If you are also sending Nikah, Mehndi or Baraat cards, make each one in its own design; each gets its own link and its own replies. With Premium, one invitation website can hold every function in a single schedule, each with its own date, time and venue.",
+      ],
+    },
+    faqs: [
+      { q: "Who sends the Walima invitation?", a: "Traditionally the groom's family, since they host the Walima. Put the groom's parents or the family name in the From line; some couples now send it themselves." },
+      { q: "When is the Walima held?", a: "Usually the day after the Rukhsati, though families often hold it a few days later or on the same day as the Nikah. Put the date and time in the event details so guests have them on a calendar." },
+      { q: "Is the Walima card free?", a: "Yes. Making and sharing it is free, RSVPs included, with a small Invitify credit on the card. Premium removes the credit and adds the invitation website and downloads." },
+      { q: "Can I write the card in Urdu?", a: "Yes. Write the names and message in Urdu and set the card language to Urdu; the text lays out right-to-left on its own." },
+      { q: "Can I send it to family abroad?", a: "Yes. It is a link, so it arrives instantly anywhere and opens in any phone browser, with no app to install." },
+      { q: "Can I turn the music off?", a: "Yes. Music is a switch in the editor and is off unless you turn it on." },
+    ],
+  },
+
+  baraat: {
+    slug: "baraat-invitation",
+    title: "Baraat Card Maker — Free, in Urdu or English",
+    description:
+      "Make an animated Baraat (Barat) invitation card online for free: crimson and gold designs, wording in Urdu or English, the arrival time, a map and RSVPs.",
+    eyebrow: "Baraat",
+    h1: "Baraat invitation cards, animated and sent as one link",
+    intro: [
+      "The Baraat, often written Barat, is the wedding day itself in many Pakistani and Indian families: the groom's party arrives at the bride's venue, the ceremony takes place, and in Pakistani weddings the evening ends with the Rukhsati. Its card is the main wedding card, and it needs the most exact details: the date, the venue, and the time the Baraat arrives.",
+      "Shaadi was made for it: crimson and gold, with marigold garlands that swing in from the top. Send the card as a link and guests get the hall on a map, the date in their calendar, and a way to reply, instead of a photo of a printed card they have to zoom into.",
+    ],
+    designs: [
+      { id: "shaadi", why: "Crimson and gold with marigold garlands. The Baraat card." },
+      { id: "luxe", why: "Black and gold foil, for an evening Baraat in a hotel." },
+      { id: "deco", why: "Navy and gold, 1920s ballroom lines. Formal without being red." },
+      { id: "nikah", why: "Ivory, emerald and gold, when the Nikah is on the same day." },
+    ],
+    includeHeading: "What a Baraat card usually says",
+    include: [
+      "Bismillah, or a short dua, at the top. Put it at the start of your message.",
+      "Who is inviting: on the bride's side, her parents; on the groom's side, his parents, inviting guests to join the Baraat. That goes in the From line.",
+      "The couple's names in the names line, often with the parents' names in the message.",
+      "The date, the venue and its address in the event details. In the message, give the Baraat's arrival time, and the Rukhsati time if you want guests to stay for it.",
+      "For the groom's side: where the Baraat gathers and when it leaves, so guests can travel together.",
+    ],
+    wording: [
+      {
+        lang: "en",
+        label: "Bride's family",
+        text: "In the name of Allah, the Most Gracious, the Most Merciful. Mr and Mrs Khan request the honour of your presence at the wedding of their daughter Aisha with Bilal. Baraat arrives at 8 pm; Rukhsati at 11 pm.",
+      },
+      {
+        lang: "en",
+        label: "Groom's family",
+        text: "Join us as we take Bilal's Baraat to bring Aisha home! We gather at our house at 7 pm and leave for the hall together at 7:30 pm. Your duas and your company mean everything to us.",
+      },
+      {
+        lang: "ur",
+        label: "اردو — دلہن کی طرف سے",
+        text: "بسم اللہ الرحمٰن الرحیم۔ ہماری بیٹی عائشہ کی شادی کی پُرمسرت تقریب میں آپ کو اہلِ خانہ سمیت شرکت کی دعوت دی جاتی ہے۔ بارات کی آمد رات آٹھ بجے اور رخصتی رات گیارہ بجے ہوگی۔",
+      },
+      {
+        lang: "ur",
+        label: "اردو — دولہا کی طرف سے",
+        text: "بلال کی بارات میں شرکت کے لیے شام سات بجے ہمارے گھر تشریف لائیں۔ بارات ساڑھے سات بجے روانہ ہوگی۔",
+      },
+    ],
+    more: {
+      heading: "Two Baraat cards, one for each side",
+      body: [
+        "In many families both sides send a card for the same day. The bride's family invites guests to the wedding and gives the arrival and Rukhsati times; the groom's family invites relatives to join the Baraat and says where it sets off. Make one card for each, each in its own design; they have separate links and separate replies.",
+        "For guests coming from abroad, a link is easier to forward than a photo of a printed card, and the map works wherever they land. With Premium, one invitation website can list the Mehndi, Nikah, Baraat and Walima in a single schedule.",
+      ],
+    },
+    faqs: [
+      { q: "Is it Baraat or Barat?", a: "Both spellings are used for the same function; Barat is common in Pakistan and Baraat in India and abroad. Use whichever your family uses on the card." },
+      { q: "Is the Shaadi design free?", a: "Yes. Making and sharing it is free, RSVPs included, with a small Invitify credit on the card. Premium removes the credit and adds the invitation website and downloads." },
+      { q: "Where do I put the arrival and Rukhsati times?", a: "Put the start time in the event details, which gives guests a calendar button, and write the Baraat arrival and Rukhsati times in the message." },
+      { q: "Can I write the card in Urdu or Hindi?", a: "Yes. Write the names and message in Urdu or Hindi and set the card language to match, so the heading is in the same script." },
+      { q: "Can guests reply that they are coming?", a: "Yes. Turn on RSVPs: guests reply on the card with how many are coming, and you see the replies in your dashboard." },
+    ],
+  },
+
+  dholki: {
+    slug: "dholki-invitation",
+    title: "Dholki Invitation Card Maker — Free & Animated",
+    description:
+      "Make an animated Dholki invitation card for free: henna-green and marigold designs, wording in English or Urdu, the nights and the address. One link.",
+    eyebrow: "Dholki",
+    h1: "Dholki invitation cards for the singing nights before the wedding",
+    intro: [
+      "Dholki nights are the evenings before a wedding when family and friends gather at home around the dholak to sing, clap and practise for the Mehndi. They are informal, often several nights in a row, and the invitation is almost always a WhatsApp message to the family group.",
+      "A Dholki card should feel like that: bright, quick to read, and easy to forward. Mehndi Nights puts gold henna patterns over deep green, and the card opens with them drawing in from the edges. Add the address and the start time, and guests can tap straight through to a map.",
+    ],
+    designs: [
+      { id: "mehndi", why: "Gold henna, paisleys and vines on deep green." },
+      { id: "shaadi", why: "Crimson, gold and marigold garlands, for a louder night." },
+      { id: "stringlights", why: "Warm bulbs over a night sky, for a Dholki in the courtyard or on the roof." },
+      { id: "blush", why: "Pastels, butterflies and petals, for a softer, daytime gathering." },
+    ],
+    includeHeading: "What to put on a Dholki card",
+    include: [
+      "Whose wedding it is: the bride's or the groom's name in the names line.",
+      "Who is hosting: usually the family, sometimes the cousins. That goes in the From line.",
+      "The first night's date, the start time and the address in the event details, so guests get a map and a calendar button. List the other nights in the message, for example \"every evening from the 10th to the 14th\".",
+      "What to bring and wear, if anything: a colour for the night, your best tappay, or just your voice.",
+      "Whether it is women only or for everyone, and whether children are welcome.",
+    ],
+    wording: [
+      {
+        lang: "en",
+        label: "Lively",
+        text: "The dholak is out! Join us for Aisha's Dholki nights: songs, tappay and a lot of laughter. Every evening from the 10th to the 14th, from 8 pm. Bring your voice!",
+      },
+      {
+        lang: "en",
+        label: "Simple",
+        text: "We are starting the wedding celebrations with a Dholki at home. Please join us for an evening of music, food and family before Bilal's wedding.",
+      },
+      {
+        lang: "ur",
+        label: "اردو — دوستانہ",
+        text: "عائشہ کی ڈھولکی کی رونق بڑھانے کے لیے ضرور تشریف لائیں! گیت، ٹپے اور ڈھیر ساری خوشیاں۔ ہر شام آٹھ بجے سے۔",
+      },
+      {
+        lang: "ur",
+        label: "اردو — خاندان",
+        text: "بلال کی شادی کی خوشی میں ہمارے گھر ڈھولکی کا اہتمام کیا گیا ہے۔ آپ کو اہلِ خانہ سمیت شرکت کی دعوت دی جاتی ہے۔",
+      },
+    ],
+    more: {
+      heading: "One card for several nights",
+      body: [
+        "Dholki usually runs over more than one evening. Put the first night in the event details and list the rest in the message; when plans change, edit the card and the same link shows the new dates to everyone who already has it.",
+        "The Dholki leads into the Mehndi, the Nikah, the Baraat and the Walima. Make a card for each in its own design, or with Premium put every function on one invitation website with a schedule.",
+      ],
+    },
+    faqs: [
+      { q: "What is a Dholki?", a: "A gathering in the days before a Pakistani or North Indian wedding where family and friends sing wedding songs around the dholak, a hand drum. It is informal and usually held at home." },
+      { q: "Is the Dholki card free?", a: "Yes. Making and sharing it is free, RSVPs included, with a small Invitify credit on the card." },
+      { q: "Can one card cover several nights?", a: "Yes. Put the first night in the event details and the other dates in the message. You can edit the card later and the same link updates for everyone." },
+      { q: "Can I write it in Urdu?", a: "Yes. Write the names and message in Urdu and set the card language to Urdu; the text lays out right-to-left on its own." },
+      { q: "Will the card play music?", a: "Only if you switch it on. With Premium you can upload your own song, such as a recording from your first Dholki night." },
     ],
   },
 };

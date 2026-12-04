@@ -7,7 +7,7 @@ import { CustomDesignCta } from "@/modules/marketing/components/custom-design-ct
 import { Button } from "@/components/ui/button";
 import { JsonLd } from "@/components/json-ld";
 import { DESIGNS, previewAlt, previewImage } from "@/modules/marketing/designs";
-import type { CulturalPage } from "@/modules/marketing/cultural-pages";
+import { CULTURAL_PAGES, type CulturalPage } from "@/modules/marketing/cultural-pages";
 import { SITE_URL, siteConfig } from "@/lib/site";
 import { PreviewImg } from "@/modules/cards/components/preview-img";
 
@@ -104,6 +104,19 @@ export function CulturalInvitationPage({ page }: { page: CulturalPage }) {
             <span className="mx-2 text-muted-foreground">·</span>
             <Link href="/guides/whatsapp-invitation" className="text-sm font-medium text-primary underline underline-offset-2">Sending it on WhatsApp</Link>
           </p>
+
+          <nav aria-label="Other wedding functions" className="mt-8 rounded-2xl border border-border/70 bg-card px-5 py-4">
+            <p className="text-sm font-semibold">Cards for the other functions</p>
+            <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+              {Object.values(CULTURAL_PAGES)
+                .filter((p) => p.slug !== page.slug)
+                .map((p) => (
+                  <li key={p.slug}>
+                    <Link href={`/${p.slug}`} className="font-medium text-primary hover:underline">{p.eyebrow} invitation</Link>
+                  </li>
+                ))}
+            </ul>
+          </nav>
 
           <h2 className="mt-14 font-heading text-2xl font-semibold tracking-tight">Questions</h2>
           <div className="mt-4 flex flex-col gap-3">

@@ -25,6 +25,7 @@ type Params = Promise<{ id: string }>;
 const FUNCTION_PAGE: Partial<Record<string, { href: string; label: string }>> = {
   nikah: { href: "/nikah-invitation", label: "Nikah invitations: what to write, in English and Urdu" },
   mehndi: { href: "/mehndi-invitation", label: "Mehndi invitations: what to write, in English and Urdu" },
+  shaadi: { href: "/baraat-invitation", label: "Baraat invitations: what to write, in English and Urdu" },
 };
 
 const EMOJI = Object.fromEntries(FEATURED_OCCASIONS.map((o) => [o.id, o.emoji]));
