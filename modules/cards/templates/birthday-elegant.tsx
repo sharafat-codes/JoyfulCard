@@ -53,7 +53,7 @@ const CSS = `
 .be-content{position:relative; z-index:10; padding:24px; max-width:90%; overflow-wrap:break-word;}
 .be-photo{display:block; margin:0 auto 1em; width:clamp(90px,24cqw,130px); height:clamp(90px,24cqw,130px); border-radius:50%; object-fit:cover;
   border:2px solid var(--accent); box-shadow:0 0 0 6px color-mix(in srgb, var(--accent) 20%, transparent), 0 10px 40px rgba(0,0,0,.5); animation:be-in 1s .1s both;}
-.be-eyebrow{font-size:clamp(.8rem,2.6cqw,1rem); letter-spacing:.35em; text-transform:uppercase; color:var(--accent); font-weight:600; animation:be-in .9s .2s both;}
+.be-eyebrow{font-size:clamp(.6rem,2.6cqw,1rem); letter-spacing:.35em; text-transform:uppercase; color:var(--accent); font-weight:600; animation:be-in .9s .2s both;}
 .be-name{margin:.25em 0; font-family:Georgia,'Times New Roman',serif; font-weight:700; font-size:clamp(2.8rem,11cqw,5.5rem); line-height:1.05;
   text-shadow:0 4px 30px rgba(0,0,0,.4); animation:be-rise .9s .35s both;}
 .be-rule{width:70px; height:2px; margin:.4em auto 1em; background:linear-gradient(90deg, transparent, var(--accent), transparent); animation:be-in 1s .55s both;}

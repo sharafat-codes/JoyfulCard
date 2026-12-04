@@ -43,12 +43,20 @@ export const OCCASION_CONTENT: Record<Occasion, OccasionContent> = {
   "save-the-date": {
     heading: "Save the date, months before the invitation",
     body: [
-      "A save-the-date goes out early — often months ahead — so guests can book travel and hold the day. It needs to be short: your names, the date, the city, and a way to put it straight into a calendar. This card does exactly that, with an optional countdown so the date stays in mind.",
-      "Because save-the-date uses the same twenty-five designs as the wedding, the later invitation can look like a continuation of this one rather than a new card. You can also turn on RSVPs if you want an early idea of who plans to come.",
+      "A save-the-date goes out early, often six to twelve months ahead, so guests can book flights, ask for leave and hold the day. It should be short: your names, the date, the city, and a way to put it straight into a calendar. Add the date and place in the event details and the card shows an Add to calendar button and a map link.",
+      "You do not need the venue or the times yet. The city, or the city and country for guests coming from abroad, is enough at this stage. Use the message, up to 400 characters, for the rest: \"formal invitation to follow\", a note for travelling guests, or a hashtag. It takes any language, and Urdu or Arabic text lays out right-to-left on its own.",
+      "Save the date uses the same twenty-five designs as the wedding maker, so the invitation that follows can be in the same design and look like the next chapter rather than a new card. Blush Garden, Botanical and Porcelain are soft and light. Noir, Art Deco and Golden Luxe are dark and formal. Nikah, Shaadi and Mehndi Nights carry South Asian patterns, and Polaroid shows a photo of the two of you as a taped instant print.",
+      "To make your engagement photo the whole card, Portrait fills the screen with it and Arch Portrait frames it in a tall arch; both are Premium designs. Every other design is free and can carry a smaller photo.",
+      "A digital save the date costs nothing to send, reaches family abroad the moment you share it, and cannot get lost in the post. If some relatives would rather have paper, Premium downloads the card as an image you can print, or as a short video.",
+      "RSVPs are optional. Turn them on if an early idea of numbers would help, for example while you are still choosing between venues of different sizes. With Premium the card opens into a full invitation website: a countdown to the day, your story, a photo gallery and who to call, all behind the same link.",
     ],
     faqs: [
-      { q: "How early should a save-the-date go out?", a: "Commonly six to eight months before the wedding, and earlier for a destination wedding or when many guests travel from abroad." },
+      { q: "How early should a save-the-date go out?", a: "Commonly six to eight months before the wedding, and nine to twelve months for a destination wedding or when many guests travel from abroad." },
+      { q: "What should a save the date say?", a: "Your names, the date, the city, and that a formal invitation will follow. The venue, times and RSVP can wait for the invitation." },
       { q: "Can guests add it to their calendar?", a: "Yes. Add the date and time and the card shows an Add to calendar button; with a venue or address it also shows a map link." },
+      { q: "Is a digital save the date OK to send?", a: "Yes. It reaches everyone at once, including family abroad, and guests can save the date to their calendar in one tap. For anyone who prefers paper, Premium lets you download the card as an image to print." },
+      { q: "Does a save the date need an RSVP?", a: "Usually not; RSVPs belong on the invitation. Turn them on here only if you want an early headcount." },
+      { q: "Is the save the date maker free?", a: "Yes. Twenty-three of the twenty-five designs, sharing, the calendar button and RSVPs are free, with a small Invitify credit on the card. Portrait and Arch Portrait, built around your own photo, are Premium designs." },
     ],
   },
   birthday: {
@@ -105,13 +113,19 @@ export const OCCASION_CONTENT: Record<Occasion, OccasionContent> = {
     heading: "Graduation cards and party invitations",
     body: [
       "Graduation is two moments: congratulating the graduate, and inviting people to celebrate. This card does both. Write a message for the graduate with their photo, or add a date and venue to invite family and friends to the party, with Pomp and Circumstance playing as it opens.",
-      "There are twelve graduation designs, all free to share. A Premium download turns the card into an image or a short video for social media.",
-      "For a graduation party, add the date, time and venue and the card gains an \"Event details\" button with add-to-calendar and a map link. Turn on RSVPs and you will know how many are coming before you order the food. The same link works for family abroad who want to send their congratulations but cannot attend.",
+      "An announcement shares the news: the graduate's name, the school, the degree or class year. An invitation adds when and where. Put the graduate in the name field, the school and degree in the message, up to 400 characters, and whoever is sending it, often the parents, in the From line. Leave the event details empty and the card is an announcement; fill them in and it becomes an invitation.",
+      "For a graduation party, add the date, time and venue and the card gains an \"Event details\" button with add-to-calendar and a map link. Turn on RSVPs and guests say whether they are coming and how many, so you know the headcount before you order the food. If it is an open house, say so in the message along with the hours, so guests know they can drop in.",
+      "There are twelve graduation designs, and eleven are free to share. For a formal look, Noir sets the name in huge black-and-white capitals, Editorial reads like a magazine cover, and Golden Luxe and Art Deco are black and gold. Coral Sunset and Classic are brighter, Neon Glow suits an evening party, and Polaroid shows the graduate's photo as a taped instant print.",
+      "Portrait, which fills the whole card with the graduate's photo, is a Premium design. Premium also downloads any card as an image or a short video, for social media or to print.",
+      "The same link works for family abroad who want to send their congratulations but cannot attend: it opens in any phone browser, with no app to install.",
     ],
     faqs: [
-      { q: "Can I send it to someone abroad?", a: "Yes. It is a link, so it arrives instantly anywhere and opens in any phone browser without an app." },
+      { q: "Is the graduation invitation maker free?", a: "Yes. Eleven of the twelve designs, sharing and RSVPs are free, with a small Invitify credit on the card. Portrait, built around the graduate's photo, is a Premium design." },
+      { q: "Can I make a graduation announcement instead of an invitation?", a: "Yes. Leave the event details empty and the card is an announcement or a congratulations card; add a date and venue and it becomes a party invitation." },
+      { q: "What should a graduation party invitation say?", a: "The graduate's name, the school and degree or class year, the date and start time, and the address. Add whether it is an open house, and anything guests should know about food or gifts." },
       { q: "Can I use it as a party invitation with RSVP?", a: "Yes. Add the event details and switch on RSVPs; guests reply inside the card and you see the list in your dashboard." },
-      { q: "Which design suits a graduation?", a: "Noir and Editorial are the formal ones; Coral Sunset and Classic are brighter. Every preview plays live, so pick by watching them." },
+      { q: "Does it play music?", a: "Yes, Pomp and Circumstance when the card opens. Phones only allow sound after a tap, so it starts when the guest taps to open the card. You can turn the music off in the editor." },
+      { q: "Can I send it to someone abroad?", a: "Yes. It is a link, so it arrives instantly anywhere and opens in any phone browser without an app." },
     ],
   },
   valentine: {

@@ -63,9 +63,10 @@ export default async function CreateOccasionPage({ params }: { params: Params })
           <p className="text-xs font-medium uppercase tracking-[0.18em] text-primary">{occ.eyebrow}</p>
           <h1 className="mt-1 font-heading text-3xl font-semibold tracking-tight">{seo.h1}</h1>
           <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-            {event
-              ? "Fill in the details, pick a design, and share the link. Guests tap it and the card opens with music and motion."
-              : "Write your wishes, pick a design, and share the link. Whoever opens it sees an animated card with music."}
+            {seo.intro ??
+              (event
+                ? "Fill in the details, pick a design, and share the link. Guests tap it and the card opens with music and motion."
+                : "Write your wishes, pick a design, and share the link. Whoever opens it sees an animated card with music.")}
           </p>
         </div>
         <div id="editor" className="scroll-mt-20">

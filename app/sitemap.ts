@@ -21,6 +21,13 @@ const DATES = {
   legal: "2026-10-29",
 } as const;
 
+// Maker pages rewritten since DATES.occasions.
+const OCCASION_DATES: Partial<Record<string, string>> = {
+  "save-the-date": "2026-12-04",
+  "baby-shower": "2026-12-04",
+  graduation: "2026-12-04",
+};
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const page = (path: string, priority: number, date: string, changeFrequency: "weekly" | "monthly" = "weekly"): MetadataRoute.Sitemap[number] => ({
     url: `${SITE_URL}${path}`,
@@ -32,7 +39,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/", 1, DATES.home),
     page("/designs", 0.9, DATES.designs),
     page("/create", 0.9, DATES.occasions),
-    ...FEATURED_OCCASIONS.map((o) => page(`/create/${o.id}`, 0.8, DATES.occasions)),
+    ...FEATURED_OCCASIONS.map((o) => page(`/create/${o.id}`, 0.8, OCCASION_DATES[o.id] ?? DATES.occasions)),
     ...DESIGNS.map((d) => page(`/designs/${d.id}`, 0.7, "2026-11-07", "monthly")),
     page("/wedding-invitation-website", 0.8, DATES.website),
     page("/guides/whatsapp-invitation", 0.7, DATES.guides, "monthly"),

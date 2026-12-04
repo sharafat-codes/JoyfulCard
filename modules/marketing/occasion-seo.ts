@@ -13,6 +13,8 @@ export type OccasionSeo = {
   title: string;
   h1: string;
   description: string;
+  /** The answer-first line under the H1. Falls back to a generic sentence. */
+  intro?: string;
   wording: { label: string; text: string }[];
 };
 
@@ -38,9 +40,10 @@ export const OCCASION_SEO: Record<Occasion, OccasionSeo> = {
     ],
   },
   "save-the-date": {
-    title: "Free Online Save the Date Maker, Animated",
-    h1: "Free online save-the-date maker — animated, with a calendar button",
-    description: "Make an animated save-the-date online for free and share it on WhatsApp. Guests tap to add the date to their calendar; the formal invitation follows later.",
+    title: "Save the Date Maker — Free, Digital & Animated",
+    h1: "Save the date maker — free digital cards with an add-to-calendar button",
+    description: "Create a digital save the date online for free: 23 free animated designs, an Add to calendar button and a map. Share one link on WhatsApp or by text.",
+    intro: "Add your names, the date and the city, pick a design, and share the link. Guests tap it, the card opens with the Bridal Chorus, and one more tap puts your date in their calendar. Free to make and share; guests need no app.",
     wording: [
       { label: "Classic", text: "Save the date! Aisha and Bilal are getting married. Formal invitation to follow — we hope you can celebrate with us." },
       { label: "Playful", text: "Clear your calendar — we’re tying the knot! Details to come, but we wanted you to know first." },
@@ -58,9 +61,10 @@ export const OCCASION_SEO: Record<Occasion, OccasionSeo> = {
     ],
   },
   "baby-shower": {
-    title: "Baby Shower Invitation Maker Online — Free",
-    h1: "Baby shower invitation maker online — free, animated, with RSVP",
-    description: "Make an animated baby shower invitation online for free. Soft designs, a photo, music and RSVPs so you know how many are coming. One WhatsApp link.",
+    title: "Baby Shower Invitation Maker — Free, with RSVPs",
+    h1: "Make your own baby shower invitations — free, animated, with RSVP",
+    description: "Create a baby shower invitation online for free: soft animated designs, a photo, Twinkle Twinkle and RSVPs so you know the headcount. One link to share.",
+    intro: "Add who the shower is for, the date and the place, pick one of ten soft designs, and share the link on WhatsApp or by text. Guests RSVP on the card itself, so you know how many are coming. Free to make and share; guests need no app.",
     wording: [
       { label: "Classic", text: "A little one is on the way! Please join us for a baby shower honouring Emma. Let’s celebrate before the bundle of joy arrives." },
       { label: "Couples", text: "Oh baby! Join us to shower Emma and Jack with love before their little one arrives. Brunch, games and gifts for baby." },
@@ -78,9 +82,10 @@ export const OCCASION_SEO: Record<Occasion, OccasionSeo> = {
     ],
   },
   graduation: {
-    title: "Graduation Party Invitation Maker — Free",
-    h1: "Graduation party invitation maker — free and animated",
-    description: "Make an animated graduation announcement or party invitation online for free. Add the graduate’s photo, share one link on WhatsApp, and collect RSVPs.",
+    title: "Graduation Invitation Maker — Free, with RSVPs",
+    h1: "Create your own graduation invitations — free, animated, with RSVP",
+    description: "Create a graduation party invitation or announcement online for free: 11 free animated designs, the graduate’s photo, Pomp and Circumstance and RSVPs.",
+    intro: "Add the graduate’s name and photo, pick a design, and share the link. Without a date it is a congratulations card or announcement; add the party’s date and place and it becomes an invitation with RSVPs. Free to make and share; guests need no app.",
     wording: [
       { label: "Party", text: "The tassel was worth the hassle! Join us to celebrate Sarah’s graduation with food, music and friends." },
       { label: "Announcement", text: "Proudly announcing that Sarah has graduated with a Bachelor of Science. Thank you to everyone who helped her get here." },
