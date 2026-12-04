@@ -73,7 +73,7 @@ export function previewImage(id: TemplateId, occasion: Occasion) {
 }
 
 /** Festivals are proper nouns; the rest read lower-case mid-sentence. */
-const PROPER: readonly Occasion[] = ["eid", "diwali", "christmas", "newyear", "valentine"];
+const PROPER: readonly Occasion[] = ["eid", "diwali", "christmas", "newyear", "valentine", "iftar"];
 
 /** An occasion's name as it reads inside a sentence: "wedding", but "Eid", "New Year". */
 export function occasionInSentence(o: Occasion): string {

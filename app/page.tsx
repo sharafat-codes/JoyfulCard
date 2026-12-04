@@ -247,13 +247,14 @@ export default function HomePage() {
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Browse by occasion</p>
             <h2 className="mt-3 font-heading text-3xl font-semibold tracking-tight sm:text-4xl">Invitations for every occasion</h2>
           </div>
-          <ul className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          {/* Wrapped and centred rather than a grid, so an odd last row sits in the middle. */}
+          <ul className="mt-10 flex flex-wrap justify-center gap-3">
             {FEATURED_OCCASIONS.map((o) => {
               const pal = tilePalette(o.id);
               const n = OCCASIONS[o.id].templates.length;
               const light = pal.ink === "light";
               return (
-                <li key={o.id}>
+                <li key={o.id} className="w-[calc((100%-0.75rem)/2)] sm:w-[calc((100%-1.5rem)/3)] lg:w-[calc((100%-3.75rem)/6)]">
                   <Link
                     href={`/create/${o.id}`}
                     className="group relative flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-2xl p-4 ring-1 ring-black/5 transition-transform duration-300 hover:-translate-y-1"

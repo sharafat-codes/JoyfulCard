@@ -26,6 +26,7 @@ const OCCASION_DATES: Partial<Record<string, string>> = {
   "save-the-date": "2026-12-04",
   "baby-shower": "2026-12-04",
   graduation: "2026-12-04",
+  iftar: "2026-12-04",
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {

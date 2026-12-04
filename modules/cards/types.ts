@@ -116,7 +116,7 @@ export function elemStyle(data: CardData, el: StyleElement): CSSProperties | und
 
 export type Occasion =
   | "birthday" | "wedding" | "engagement" | "anniversary" | "eid" | "diwali" | "christmas" | "newyear"
-  | "valentine" | "baby-shower" | "graduation" | "save-the-date";
+  | "valentine" | "baby-shower" | "graduation" | "save-the-date" | "iftar";
 
 export const OCCASIONS: Record<Occasion, {
   label: string;
@@ -282,6 +282,21 @@ export const OCCASIONS: Record<Occasion, {
     toLabel: "Couple's names",
     toPlaceholder: "Aisha & Bilal",
   },
+  // Last on purpose: a design's representative occasion is the first one that
+  // offers it, and Iftar should not take that from Eid or a wedding.
+  iftar: {
+    label: "Iftar",
+    eyebrow: "Join us for Iftar",
+    title: (to) => `Iftar with ${to}`,
+    message:
+      "Ramadan Mubarak! Please join us to break the fast together. Iftar is at sunset, followed by dinner. We would love to have you with us. 🌙",
+    effect: "stars",
+    theme: "emerald",
+    template: "festival",
+    templates: ["festival", "nikah", "celestial", "darkfloral", "marble", "stringlights", "luxe", "deco", "glass", "elegant"],
+    toLabel: "Hosted by",
+    toPlaceholder: "The Khan Family",
+  },
 };
 
 export type CardData = {
@@ -385,7 +400,7 @@ export const SITE_OCCASIONS: readonly Occasion[] = ["wedding", "engagement", "sa
  * RSVP. The rest (Eid, Diwali, Christmas, New Year, Valentine’s) are greetings:
  * there is nothing to attend, so the editor hides those fields for them.
  */
-export const EVENT_OCCASIONS: readonly Occasion[] = ["wedding", "engagement", "save-the-date", "anniversary", "baby-shower", "birthday", "graduation"];
+export const EVENT_OCCASIONS: readonly Occasion[] = ["wedding", "engagement", "save-the-date", "anniversary", "baby-shower", "birthday", "graduation", "iftar"];
 export const isEventOccasion = (o: Occasion) => EVENT_OCCASIONS.includes(o);
 
 /** The photo a template should show: the full-size upload when there is one. */
@@ -543,6 +558,7 @@ const DEFAULT_TO: Record<Occasion, string> = {
   "baby-shower": "Emma & Jack",
   graduation: "Sarah",
   "save-the-date": "Aisha & Bilal",
+  iftar: "The Khan Family",
 };
 
 export function defaultCard(occasion: Occasion = "birthday"): CardData {
@@ -563,7 +579,7 @@ export const DEFAULT_CARD: CardData = defaultCard("birthday");
 
 const TEMPLATE_IDS = CARD_TEMPLATES.map((t) => t.id) as readonly string[];
 const EFFECTS: readonly string[] = ["confetti", "hearts", "stars"];
-const OCCASION_IDS: readonly string[] = ["birthday", "wedding", "engagement", "anniversary", "eid", "diwali", "christmas", "newyear", "valentine", "baby-shower", "graduation", "save-the-date"];
+const OCCASION_IDS: readonly string[] = ["birthday", "wedding", "engagement", "anniversary", "eid", "diwali", "christmas", "newyear", "valentine", "baby-shower", "graduation", "save-the-date", "iftar"];
 
 export function normalizeCard(input: Partial<CardData> | null | undefined): CardData {
   const d = input ?? {};

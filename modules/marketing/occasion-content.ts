@@ -141,6 +141,26 @@ export const OCCASION_CONTENT: Record<Occasion, OccasionContent> = {
       { q: "Is a Valentine's card free?", a: "Yes. Making and sharing is free with a small Invitify credit on the card. Premium removes the credit and adds downloads." },
     ],
   },
+  iftar: {
+    heading: "Iftar invitations for Ramadan",
+    body: [
+      "In Ramadan the fast is broken at sunset, and sharing that meal with family, friends and neighbours is one of the month's best traditions. An iftar invitation has a simple job: who is hosting, which day, what time iftar is, and where. This card carries all of it, and opens on the guest's phone with lanterns swaying and a crescent moon over the names.",
+      "The time matters more than for most invitations, because sunset moves a minute or two each day through Ramadan. Write the iftar time for that day in your city, and ask guests to arrive ten or fifteen minutes early so nobody breaks their fast in traffic. If Maghrib prayer, Taraweeh or a late dinner follows, or there is space set aside for prayer, say so in the message.",
+      "Put the host in the name line, for example the family's name, and the date, time and address in the event details. Guests then get an Add to calendar button and a map link, which helps when the iftar is somewhere new to them: a hall, a mosque or an office.",
+      "Turn on RSVPs and guests reply on the card itself, saying whether they are coming and how many. You can also offer up to six meal choices, such as vegetarian, so you know how much food to prepare. The headcount shows in your dashboard.",
+      "Festival is the Ramadan design: hanging lanterns, a crescent moon and a soft glow on deep green. Nikah draws a gold mihrab arch on ivory and emerald, and Celestial is a midnight sky with a crescent in the corner. For a formal dinner, Marble & Gold, Golden Luxe and Art Deco are the dressier ones, and Midnight Garden sets the names among dark florals. String Lights suits an iftar in the garden or on a rooftop.",
+      "Many iftars in the UK, the US and Canada include colleagues, neighbours and friends who are not fasting. One line explaining what iftar is, and that they are welcome whether or not they fast, makes the invitation easy to accept. The same link can go in a family WhatsApp group, an office chat or an email.",
+      "The message takes up to 400 characters in any language, and Urdu or Arabic text lays out right-to-left on its own. The heading above the names can be set to دعوتِ افطار in Urdu or دعوة إفطار in Arabic. Music is off unless you turn it on, so the card stays quiet by default.",
+    ],
+    faqs: [
+      { q: "What should an iftar invitation say?", a: "Who is hosting, the date, the iftar time and the address. Add whether dinner or Taraweeh follows, whether children are welcome, and a line asking guests to reply." },
+      { q: "What time should I put on an iftar invitation?", a: "The sunset (Maghrib) time for that day in your city, since it changes through Ramadan. Many hosts ask guests to arrive ten or fifteen minutes before, so everyone can break the fast on time." },
+      { q: "Can I invite friends who are not Muslim?", a: "Yes. Many hosts invite colleagues, neighbours and friends of other faiths. A line such as \"whether or not you are fasting, come and share dates and dinner with us\" tells them they are welcome." },
+      { q: "Can I write the invitation in Urdu or Arabic?", a: "Yes. The message takes any language and lays out right-to-left on its own, and the heading can be set to دعوتِ افطار in Urdu or دعوة إفطار in Arabic." },
+      { q: "Is the iftar invitation maker free?", a: "Yes. All ten iftar designs, sharing and RSVPs are free, with a small Invitify credit on the card. Premium removes the credit and adds the full guest list and downloads." },
+      { q: "Does the card play music?", a: "Only if you turn it on, and then it is a short celebration chime, not a nasheed or recitation. It is off by default." },
+    ],
+  },
   eid: {
     heading: "Eid Mubarak cards for family and friends",
     body: [

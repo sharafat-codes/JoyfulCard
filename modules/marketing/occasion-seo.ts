@@ -102,6 +102,17 @@ export const OCCASION_SEO: Record<Occasion, OccasionSeo> = {
       { label: "Long distance", text: "Miles apart but never far from my heart. Counting the days until I see you again. Happy Valentine’s Day." },
     ],
   },
+  iftar: {
+    title: "Iftar & Ramadan Invitation Maker — Free, RSVP",
+    h1: "Iftar invitation maker — free animated Ramadan invitations with RSVP",
+    description: "Make an iftar invitation online for free: lanterns, a crescent moon, the date and iftar time, a map and RSVPs. Share one link on WhatsApp or by text.",
+    intro: "Add who is hosting, the date, the iftar time and the address, pick a design, and share the link. Guests see lanterns and a crescent moon, tap for the map, and reply on the card so you know how many places to set. Free to make and share; guests need no app.",
+    wording: [
+      { label: "Family", text: "Ramadan Mubarak! Please join us to break the fast together at our home. Iftar is at sunset, followed by dinner. We would love to have you with us." },
+      { label: "Friends & colleagues", text: "This Ramadan we are hosting an iftar, and we would love you to join us whether or not you are fasting. Come at sunset to share dates, dinner and good company." },
+      { label: "Formal", text: "With the blessings of Allah, we invite you to an iftar dinner at our home. Your presence would be an honour for us. Kindly let us know if you can join." },
+    ],
+  },
   eid: {
     title: "Free Animated Eid Mubarak Card Maker",
     h1: "Free animated Eid Mubarak card maker — Urdu, Arabic and English",

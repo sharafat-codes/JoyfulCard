@@ -29,7 +29,8 @@ export function CardFestival({ data, fireKey = 0 }: { data: CardData; fireKey?: 
   const t = resolveTheme(data);
   const occ = OCCASIONS[data.occasion];
   const occId = data.occasion;
-  const isEid = occId === "eid";
+  // Iftar shares Eid's crescent and lanterns: both are Ramadan.
+  const isEid = occId === "eid" || occId === "iftar";
   const isDiwali = occId === "diwali";
   const isChristmas = occId === "christmas";
   const isNewYear = occId === "newyear";

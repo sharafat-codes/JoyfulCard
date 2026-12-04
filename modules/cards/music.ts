@@ -82,6 +82,7 @@ const BY_OCCASION: Record<Occasion, Note[]> = {
   "baby-shower": TWINKLE,
   eid: CELEBRATION,
   diwali: CELEBRATION,
+  iftar: CELEBRATION,
 };
 
 /** Human label for the tune an occasion plays, for UI hints. */
@@ -98,6 +99,7 @@ export const MUSIC_LABEL: Record<Occasion, string> = {
   "baby-shower": "Twinkle, Twinkle, Little Star",
   eid: "a celebration chime",
   diwali: "a celebration chime",
+  iftar: "a celebration chime",
 };
 
 const BEAT = 0.42; // seconds per beat
