@@ -43,7 +43,7 @@ export const EVENT_ESSENTIALS: readonly EventEssential[] = [
     badge: "Free Gift List",
     ctaText: "Create Registry",
     category: "registry",
-    url: "https://link.amazon/B0hrOcODj", // SiteStripe short link to amazon.com/wedding
+    url: "https://link.amazon/B0bkY0Nus", // SiteStripe short link to amazon.com/wedding (tracking ID invitify-20)
   },
   {
     id: "guest-book",
@@ -55,7 +55,7 @@ export const EVENT_ESSENTIALS: readonly EventEssential[] = [
     image: "/affiliate/guest-book.webp",
     // Kunitsa Co. "Wedding Guest Book - Blank Sign in Book, Oat Linen Cover" (Amazon's Choice, 4.8★, 307 ratings, 2026-12-01).
     // Lamare photo guest book rejected: SiteStripe flagged it "Frequently Returned Item".
-    url: "https://link.amazon/B0eCu4Pyr",
+    url: "https://link.amazon/B0bPSyzOV",
   },
   {
     id: "welcome-sign",
@@ -67,7 +67,7 @@ export const EVENT_ESSENTIALS: readonly EventEssential[] = [
     image: "/affiliate/welcome-sign.webp",
     imageNote: "Easel shown for display.",
     // Andaz Press "Custom Large Wedding Acrylic Signs, 16 x 24 Inches, Happily Ever After" (4.7★, 577 ratings, 2026-12-01)
-    url: "https://link.amazon/B061vFOvb",
+    url: "https://link.amazon/B0gp6aaXq",
   },
   {
     id: "thank-you-cards",
@@ -78,7 +78,7 @@ export const EVENT_ESSENTIALS: readonly EventEssential[] = [
     category: "stationery",
     image: "/affiliate/thank-you-cards.webp",
     // Hallmark "Bulk Thank You Cards with Envelopes, 100-Pack (Gold Foil Script)" (Overall Pick, 4.8★, 1.6K ratings, 2026-12-01)
-    url: "https://link.amazon/B02SIQXjx",
+    url: "https://link.amazon/B0aw6cALj",
   },
   {
     id: "favor-boxes",
@@ -90,7 +90,7 @@ export const EVENT_ESSENTIALS: readonly EventEssential[] = [
     image: "/affiliate/favor-boxes.webp",
     // COTOPHER "100pcs Small Gift Boxes, 2x2 in Paper Gift Boxes with Ribbons", gold (4.6★, 3.4K ratings, 1% Health & Household, 2026-12-01).
     // Rejected: "100 Pack Favor Boxes 2x2x2 Gold" (Frequently Returned Item).
-    url: "https://link.amazon/B02SQwnZj",
+    url: "https://link.amazon/B02GTDG8R",
   },
 ];
 
