@@ -63,10 +63,10 @@ export const auth = betterAuth({
     sendResetPassword: async ({ user, url }) => {
       await sendEmail({
         to: user.email,
-        subject: "Reset your Invitify password",
+        subject: "Reset your InvitifyCard password",
         html: renderActionEmail({
           heading: "Reset your password",
-          body: "We received a request to reset your Invitify password. Click the button below to choose a new one. This link expires in 1 hour.",
+          body: "We received a request to reset your InvitifyCard password. Click the button below to choose a new one. This link expires in 1 hour.",
           buttonLabel: "Reset password",
           buttonUrl: url,
           footnote: "If you didn't request a password reset, you can safely ignore this email.",
@@ -81,13 +81,13 @@ export const auth = betterAuth({
     sendVerificationEmail: async ({ user, url }) => {
       await sendEmail({
         to: user.email,
-        subject: "Verify your email for Invitify",
+        subject: "Verify your email for InvitifyCard",
         html: renderActionEmail({
           heading: "Confirm your email",
-          body: "Welcome to Invitify! Please confirm your email address to secure your account.",
+          body: "Welcome to InvitifyCard! Please confirm your email address to secure your account.",
           buttonLabel: "Verify email",
           buttonUrl: url,
-          footnote: "If you didn't create a Invitify account, you can ignore this email.",
+          footnote: "If you didn't create an InvitifyCard account, you can ignore this email.",
         }),
       });
     },
@@ -126,7 +126,7 @@ export const auth = betterAuth({
             await sendMarketingEmail({
               userId: user.id,
               to: user.email,
-              subject: "Welcome to Invitify 🎉",
+              subject: "Welcome to InvitifyCard 🎉",
               heading: `Welcome, ${firstName}!`,
               intro: "Your invitations now have a home. A few things you can do right away:",
               bullets: [

@@ -5,7 +5,7 @@ import { SiteFooter } from "@/modules/marketing/components/site-footer";
 import { Button } from "@/components/ui/button";
 
 // Branded 404 — a guest who mistypes or opens a deleted invitation link lands
-// somewhere that still looks like Invitify and offers a way forward.
+// somewhere that still looks like InvitifyCard and offers a way forward.
 export default function NotFound() {
   return (
     <>

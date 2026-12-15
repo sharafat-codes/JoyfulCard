@@ -56,7 +56,7 @@ export function LoginForm({
     <Card>
       <CardHeader>
         <CardTitle as="h1" className="text-lg">Welcome back</CardTitle>
-        <CardDescription>Log in to your Invitify account.</CardDescription>
+        <CardDescription>Log in to your InvitifyCard account.</CardDescription>
       </CardHeader>
       <CardContent>
         <SocialAuth enabled={googleEnabled} redirectTo={redirectTo} />

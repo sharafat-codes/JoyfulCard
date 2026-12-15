@@ -4,7 +4,7 @@ import type { Occasion } from "@/modules/cards/types";
  * Search-facing words for each maker page, written the way people type the
  * search: "online anniversary invitation card maker", "graduation party
  * invitation maker", "baby shower invitation maker online". Titles are kept
- * under 48 characters so they still fit once the layout adds " · Invitify".
+ * under 48 characters; with the layout's " · InvitifyCard" they land near 60.
  *
  * `wording` are real example texts a host can put straight on the card; the
  * page offers them with a one-tap "Use this wording" link.

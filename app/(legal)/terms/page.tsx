@@ -4,7 +4,7 @@ import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
-  description: "The terms for using Invitify: accounts, your invitations and your guests' replies, acceptable use, Free and Premium, refunds and liability.",
+  description: "The terms for using InvitifyCard: accounts, your invitations and your guests' replies, acceptable use, Free and Premium, refunds and liability.",
   alternates: { canonical: "/terms" },
 };
 

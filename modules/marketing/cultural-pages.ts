@@ -29,7 +29,7 @@ export type CulturalPage = {
 export const CULTURAL_PAGES: Record<"nikah" | "mehndi" | "walima" | "baraat" | "dholki", CulturalPage> = {
   nikah: {
     slug: "nikah-invitation",
-    title: "Nikah Invitation Card Maker, Animated, in Urdu or English",
+    title: "Nikah Invitation Card Maker — Urdu or English",
     description:
       "Make an animated Nikah invitation card online for free: an emerald and gold mihrab design, wording in Urdu or English, and RSVPs. Share one link on WhatsApp.",
     eyebrow: "Nikah",
@@ -82,7 +82,7 @@ export const CULTURAL_PAGES: Record<"nikah" | "mehndi" | "walima" | "baraat" | "
       ],
     },
     faqs: [
-      { q: "Is the Nikah design free?", a: "Yes. Making and sharing it is free, RSVPs included, with a small Invitify credit on the card. Premium removes the credit and adds the invitation website and downloads." },
+      { q: "Is the Nikah design free?", a: "Yes. Making and sharing it is free, RSVPs included, with a small InvitifyCard credit on the card. Premium removes the credit and adds the invitation website and downloads." },
       { q: "Can I write the card in Urdu?", a: "Yes. Write the names and message in Urdu and set the card language to Urdu, so the heading reads آپ مدعو ہیں. Arabic works the same way." },
       { q: "Can I turn the music off for a Nikah?", a: "Yes. Music is a switch in the editor; with it off, the card opens in silence." },
       { q: "Where do both families' names go?", a: "Put the bride's and groom's names in the names line, the families in the From line, and the parents' names in the message if you want them on the card." },
@@ -145,7 +145,7 @@ export const CULTURAL_PAGES: Record<"nikah" | "mehndi" | "walima" | "baraat" | "
       ],
     },
     faqs: [
-      { q: "Is the Mehndi Nights design free?", a: "Yes. Making and sharing it is free, RSVPs included, with a small Invitify credit on the card." },
+      { q: "Is the Mehndi Nights design free?", a: "Yes. Making and sharing it is free, RSVPs included, with a small InvitifyCard credit on the card." },
       { q: "Can I write the card in Urdu or Hindi?", a: "Yes. Write the names and message in Urdu or Hindi and set the card language to match, so the heading is in the same script." },
       { q: "Can the groom's side use it too?", a: "Yes. Put the groom's name in the names line and his family in the From line; the design works for either side." },
       { q: "Will the card play music?", a: "Yes, a wedding melody plays when the guest taps to open it. You can switch it off, or with Premium use your own song." },
@@ -210,7 +210,7 @@ export const CULTURAL_PAGES: Record<"nikah" | "mehndi" | "walima" | "baraat" | "
     faqs: [
       { q: "Who sends the Walima invitation?", a: "Traditionally the groom's family, since they host the Walima. Put the groom's parents or the family name in the From line; some couples now send it themselves." },
       { q: "When is the Walima held?", a: "Usually the day after the Rukhsati, though families often hold it a few days later or on the same day as the Nikah. Put the date and time in the event details so guests have them on a calendar." },
-      { q: "Is the Walima card free?", a: "Yes. Making and sharing it is free, RSVPs included, with a small Invitify credit on the card. Premium removes the credit and adds the invitation website and downloads." },
+      { q: "Is the Walima card free?", a: "Yes. Making and sharing it is free, RSVPs included, with a small InvitifyCard credit on the card. Premium removes the credit and adds the invitation website and downloads." },
       { q: "Can I write the card in Urdu?", a: "Yes. Write the names and message in Urdu and set the card language to Urdu; the text lays out right-to-left on its own." },
       { q: "Can I send it to family abroad?", a: "Yes. It is a link, so it arrives instantly anywhere and opens in any phone browser, with no app to install." },
       { q: "Can I turn the music off?", a: "Yes. Music is a switch in the editor and is off unless you turn it on." },
@@ -273,7 +273,7 @@ export const CULTURAL_PAGES: Record<"nikah" | "mehndi" | "walima" | "baraat" | "
     },
     faqs: [
       { q: "Is it Baraat or Barat?", a: "Both spellings are used for the same function; Barat is common in Pakistan and Baraat in India and abroad. Use whichever your family uses on the card." },
-      { q: "Is the Shaadi design free?", a: "Yes. Making and sharing it is free, RSVPs included, with a small Invitify credit on the card. Premium removes the credit and adds the invitation website and downloads." },
+      { q: "Is the Shaadi design free?", a: "Yes. Making and sharing it is free, RSVPs included, with a small InvitifyCard credit on the card. Premium removes the credit and adds the invitation website and downloads." },
       { q: "Where do I put the arrival and Rukhsati times?", a: "Put the start time in the event details, which gives guests a calendar button, and write the Baraat arrival and Rukhsati times in the message." },
       { q: "Can I write the card in Urdu or Hindi?", a: "Yes. Write the names and message in Urdu or Hindi and set the card language to match, so the heading is in the same script." },
       { q: "Can guests reply that they are coming?", a: "Yes. Turn on RSVPs: guests reply on the card with how many are coming, and you see the replies in your dashboard." },
@@ -336,7 +336,7 @@ export const CULTURAL_PAGES: Record<"nikah" | "mehndi" | "walima" | "baraat" | "
     },
     faqs: [
       { q: "What is a Dholki?", a: "A gathering in the days before a Pakistani or North Indian wedding where family and friends sing wedding songs around the dholak, a hand drum. It is informal and usually held at home." },
-      { q: "Is the Dholki card free?", a: "Yes. Making and sharing it is free, RSVPs included, with a small Invitify credit on the card." },
+      { q: "Is the Dholki card free?", a: "Yes. Making and sharing it is free, RSVPs included, with a small InvitifyCard credit on the card." },
       { q: "Can one card cover several nights?", a: "Yes. Put the first night in the event details and the other dates in the message. You can edit the card later and the same link updates for everyone." },
       { q: "Can I write it in Urdu?", a: "Yes. Write the names and message in Urdu and set the card language to Urdu; the text lays out right-to-left on its own." },
       { q: "Will the card play music?", a: "Only if you switch it on. With Premium you can upload your own song, such as a recording from your first Dholki night." },

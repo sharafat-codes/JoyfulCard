@@ -6,7 +6,7 @@ import { siteConfig } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "What Invitify stores about you and your guests, which cookies it uses, how analytics and advertising work on the site, and how to delete your data.",
+    "What InvitifyCard stores about you and your guests, which cookies it uses, how analytics and advertising work on the site, and how to delete your data.",
   alternates: { canonical: "/privacy" },
 };
 

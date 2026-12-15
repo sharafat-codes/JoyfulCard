@@ -9,10 +9,10 @@ import { FEATURED_OCCASIONS } from "@/modules/marketing/occasions";
 import { CARD_LANGS } from "@/modules/cards/i18n";
 
 export const metadata: Metadata = {
-  // Absolute: the layout's " · Invitify" suffix would repeat the name.
-  title: { absolute: "About Invitify — Who Makes It and Why" },
+  // Absolute: the layout's " · InvitifyCard" suffix would repeat the name.
+  title: { absolute: "About InvitifyCard — Who Makes It and Why" },
   description:
-    "Who makes Invitify, why its invitations are built for the phone and WhatsApp, how the designs are made, and how guests' information is treated.",
+    "Who makes InvitifyCard, why its invitations are built for the phone and WhatsApp, how the designs are made, and how guests' information is treated.",
   alternates: { canonical: "/about" },
 };
 

@@ -56,7 +56,7 @@ export const OCCASION_CONTENT: Record<Occasion, OccasionContent> = {
       { q: "Can guests add it to their calendar?", a: "Yes. Add the date and time and the card shows an Add to calendar button; with a venue or address it also shows a map link." },
       { q: "Is a digital save the date OK to send?", a: "Yes. It reaches everyone at once, including family abroad, and guests can save the date to their calendar in one tap. For anyone who prefers paper, Premium lets you download the card as an image to print." },
       { q: "Does a save the date need an RSVP?", a: "Usually not; RSVPs belong on the invitation. Turn them on here only if you want an early headcount." },
-      { q: "Is the save the date maker free?", a: "Yes. Twenty-three of the twenty-five designs, sharing, the calendar button and RSVPs are free, with a small Invitify credit on the card. Portrait and Arch Portrait, built around your own photo, are Premium designs." },
+      { q: "Is the save the date maker free?", a: "Yes. Twenty-three of the twenty-five designs, sharing, the calendar button and RSVPs are free, with a small InvitifyCard credit on the card. Portrait and Arch Portrait, built around your own photo, are Premium designs." },
     ],
   },
   birthday: {
@@ -75,7 +75,7 @@ export const OCCASION_CONTENT: Record<Occasion, OccasionContent> = {
       { q: "Does it play Happy Birthday?", a: "Yes, when the card opens. Phones only allow sound after a tap, so it starts when the guest taps to open the card. You can turn the music off in the editor." },
       { q: "Can parents RSVP for their children?", a: "Yes. The RSVP asks how many are coming, including the person replying, and can also ask for the names of everyone they bring." },
       { q: "Can I put it on my WhatsApp status?", a: "The link can be shared anywhere for free. To post the card itself as a status, Premium lets you download it as an image or an MP4 video." },
-      { q: "Is the birthday maker free?", a: "Yes. Thirteen of the fourteen birthday designs, sharing and RSVPs are free, with a small Invitify credit on the card. Portrait, which fills the card with your own photo, is a Premium design." },
+      { q: "Is the birthday maker free?", a: "Yes. Thirteen of the fourteen birthday designs, sharing and RSVPs are free, with a small InvitifyCard credit on the card. Portrait, which fills the card with your own photo, is a Premium design." },
     ],
   },
   "baby-shower": {
@@ -90,7 +90,7 @@ export const OCCASION_CONTENT: Record<Occasion, OccasionContent> = {
       "With Premium the card opens into a small website: a story section called Our little one with a few lines and a photo, a gallery of up to twelve photos, a countdown to the shower and a list of contacts, all behind the same link you shared.",
     ],
     faqs: [
-      { q: "Are the baby shower designs free?", a: "Yes. Nine of the ten baby shower designs are free to make and share, RSVPs included, with a small Invitify credit on the card. Arch Portrait, built around your own photo, is a Premium design." },
+      { q: "Are the baby shower designs free?", a: "Yes. Nine of the ten baby shower designs are free to make and share, RSVPs included, with a small InvitifyCard credit on the card. Arch Portrait, built around your own photo, is a Premium design." },
       { q: "Can I collect RSVPs?", a: "Yes. Save the invitation with RSVPs on and guests reply on the card; you see the count in your dashboard." },
       { q: "Who usually sends the baby shower invitation?", a: "Often a close friend or relative hosts and sends it, though many parents-to-be now send their own. Put the host in the From line so guests know who to ask." },
       { q: "When should baby shower invitations go out?", a: "Commonly four to six weeks before the shower, and earlier if guests are travelling. A link can go out the same day you make it." },
@@ -120,7 +120,7 @@ export const OCCASION_CONTENT: Record<Occasion, OccasionContent> = {
       "The same link works for family abroad who want to send their congratulations but cannot attend: it opens in any phone browser, with no app to install.",
     ],
     faqs: [
-      { q: "Is the graduation invitation maker free?", a: "Yes. Eleven of the twelve designs, sharing and RSVPs are free, with a small Invitify credit on the card. Portrait, built around the graduate's photo, is a Premium design." },
+      { q: "Is the graduation invitation maker free?", a: "Yes. Eleven of the twelve designs, sharing and RSVPs are free, with a small InvitifyCard credit on the card. Portrait, built around the graduate's photo, is a Premium design." },
       { q: "Can I make a graduation announcement instead of an invitation?", a: "Yes. Leave the event details empty and the card is an announcement or a congratulations card; add a date and venue and it becomes a party invitation." },
       { q: "What should a graduation party invitation say?", a: "The graduate's name, the school and degree or class year, the date and start time, and the address. Add whether it is an open house, and anything guests should know about food or gifts." },
       { q: "Can I use it as a party invitation with RSVP?", a: "Yes. Add the event details and switch on RSVPs; guests reply inside the card and you see the list in your dashboard." },
@@ -138,7 +138,7 @@ export const OCCASION_CONTENT: Record<Occasion, OccasionContent> = {
     faqs: [
       { q: "Will they see who sent it?", a: "Only if you add your name in the From field. You can leave it blank." },
       { q: "Can I send it on WhatsApp?", a: "Yes. One tap puts the link in WhatsApp with your message. The card opens full-screen in their browser, no app needed." },
-      { q: "Is a Valentine's card free?", a: "Yes. Making and sharing is free with a small Invitify credit on the card. Premium removes the credit and adds downloads." },
+      { q: "Is a Valentine's card free?", a: "Yes. Making and sharing is free with a small InvitifyCard credit on the card. Premium removes the credit and adds downloads." },
     ],
   },
   iftar: {
@@ -157,7 +157,7 @@ export const OCCASION_CONTENT: Record<Occasion, OccasionContent> = {
       { q: "What time should I put on an iftar invitation?", a: "The sunset (Maghrib) time for that day in your city, since it changes through Ramadan. Many hosts ask guests to arrive ten or fifteen minutes before, so everyone can break the fast on time." },
       { q: "Can I invite friends who are not Muslim?", a: "Yes. Many hosts invite colleagues, neighbours and friends of other faiths. A line such as \"whether or not you are fasting, come and share dates and dinner with us\" tells them they are welcome." },
       { q: "Can I write the invitation in Urdu or Arabic?", a: "Yes. The message takes any language and lays out right-to-left on its own, and the heading can be set to دعوتِ افطار in Urdu or دعوة إفطار in Arabic." },
-      { q: "Is the iftar invitation maker free?", a: "Yes. All ten iftar designs, sharing and RSVPs are free, with a small Invitify credit on the card. Premium removes the credit and adds the full guest list and downloads." },
+      { q: "Is the iftar invitation maker free?", a: "Yes. All ten iftar designs, sharing and RSVPs are free, with a small InvitifyCard credit on the card. Premium removes the credit and adds the full guest list and downloads." },
       { q: "Does the card play music?", a: "Only if you turn it on, and then it is a short celebration chime, not a nasheed or recitation. It is off by default." },
     ],
   },
@@ -206,7 +206,7 @@ export const OCCASION_CONTENT: Record<Occasion, OccasionContent> = {
     ],
     faqs: [
       { q: "Can I schedule it to send at midnight?", a: "Not automatically — but the card is ready the moment you share the link, so you can send it on the stroke of midnight yourself." },
-      { q: "Can a business send it?", a: "Yes. Put the company name in From, keep the message short, and share the link. Premium removes the Invitify credit." },
+      { q: "Can a business send it?", a: "Yes. Put the company name in From, keep the message short, and share the link. Premium removes the InvitifyCard credit." },
     ],
   },
 };

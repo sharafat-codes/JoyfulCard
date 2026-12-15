@@ -27,10 +27,10 @@ export const DESIGN_COPY: Record<TemplateId, DesignCopy> = {
     faq: { q: "Does Festival look the same for every festival?", a: "No. The lanterns, diyas, snow or fireworks, the colours and the music are chosen by the occasion you pick, so an Eid card and a Diwali card made with Festival look different." },
   },
   romantic: {
-    intro: "Soft hearts float up through a rose-to-purple gradient while the names appear in a script heading. It is gentle rather than glittery, and it is the design most couples on Invitify start with. The message sits on a translucent panel so it stays readable over the motion.",
+    intro: "Soft hearts float up through a rose-to-purple gradient while the names appear in a script heading. It is gentle rather than glittery, and it is the design most couples on InvitifyCard start with. The message sits on a translucent panel so it stays readable over the motion.",
     suits: "Weddings, engagements, anniversaries and Valentine’s cards; it also works for a baby shower.",
     tip: "Hearts is the default falling effect here; switch to Stars for something quieter.",
-    faq: { q: "Is Romantic free?", a: "Yes. Make it, share it and collect RSVPs for free with a small Invitify credit on the card. Premium removes the credit and adds downloads and the invitation website." },
+    faq: { q: "Is Romantic free?", a: "Yes. Make it, share it and collect RSVPs for free with a small InvitifyCard credit on the card. Premium removes the credit and adds downloads and the invitation website." },
   },
   blush: {
     intro: "Ivory washed with blush, lavender and sage, translucent butterflies drifting across, petals falling through warm light and a sprig swaying in each corner. The names are set in handwriting. It was built from a guest’s brief — romantic, peaceful, whimsical, not luxurious or glittery — and that is exactly what it is.",

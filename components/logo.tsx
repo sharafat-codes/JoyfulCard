@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 import { siteConfig } from "@/lib/site";
 
 /**
- * Invitify brand mark — a card caught mid-open, with a sparkle escaping it.
+ * InvitifyCard brand mark — a card caught mid-open, with a sparkle escaping it.
  * Drawn inline so it is crisp at every size and needs no asset; app/icon.svg
  * and public/logo.png are the same drawing. Colors come from lib/site.ts.
  */
@@ -60,7 +60,13 @@ export function Logo({
       className={cn("flex items-center gap-2 text-foreground", s.text, className)}
     >
       <LogoMark className={cn(s.mark, markClassName)} />
-      {wordmark && <span className="font-semibold tracking-[-0.01em] [font-family:var(--font-outfit)]">{siteConfig.name}</span>}
+      {wordmark && (
+        // "Invitify" + "Card" in the brand colour: matches the domain and stays
+        // readable as one word at header size.
+        <span className="font-semibold tracking-[-0.01em] [font-family:var(--font-outfit)]">
+          Invitify<span className="text-primary">Card</span>
+        </span>
+      )}
     </Link>
   );
 }

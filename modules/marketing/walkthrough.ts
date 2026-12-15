@@ -11,7 +11,7 @@ export const WALKTHROUGH = {
   duration: 84,
   /** Full ISO 8601 with a timezone: Google flags a bare date as invalid. */
   uploadDate: "2026-11-07T15:18:00+05:00",
-  name: "How to make a wedding invitation on Invitify",
+  name: "How to make a wedding invitation on InvitifyCard",
   description:
     "A real walkthrough on a phone: choose a design, write the names and message, add your photo, set the date, venue and RSVP, share one link on WhatsApp, and see the invitation open for a guest.",
   chapters: [

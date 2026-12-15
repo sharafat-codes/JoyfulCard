@@ -22,7 +22,7 @@ import { cn } from "@/lib/utils";
 // rather than the brand line; the root layout keeps the brand title as the
 // fallback for other pages.
 export const metadata: Metadata = {
-  title: { absolute: "Animated Invitation Maker for WhatsApp, with RSVP · Invitify" },
+  title: { absolute: "Animated Invitation Maker for WhatsApp, with RSVP · InvitifyCard" },
   alternates: { canonical: "/" },
 };
 
@@ -93,11 +93,11 @@ function tilePalette(o: Occasion) {
 }
 
 const FAQS = [
-  { q: "How do I make a digital invitation with Invitify?", a: "Choose a design, write the names and your message, add the date, venue, a photo and music if you like, and share the link. It takes about five minutes, needs no app and no design skills, and making and sharing is free." },
+  { q: "How do I make a digital invitation with InvitifyCard?", a: "Choose a design, write the names and your message, add the date, venue, a photo and music if you like, and share the link. It takes about five minutes, needs no app and no design skills, and making and sharing is free." },
   { q: "Can I send the invitation on WhatsApp?", a: "Yes — that's what it's made for. One tap puts the link and your message into WhatsApp. The same link works in any messenger, email or SMS, and opens in the guest's browser." },
-  { q: "Does Invitify collect RSVPs?", a: "Yes. Turn on RSVPs and guests reply inside the invitation. You see who's coming in your dashboard; Premium adds the full guest list with meal choices and a CSV export you keep." },
+  { q: "Does InvitifyCard collect RSVPs?", a: "Yes. Turn on RSVPs and guests reply inside the invitation. You see who's coming in your dashboard; Premium adds the full guest list with meal choices and a CSV export you keep." },
   { q: "Can I edit the invitation after I share it?", a: "Yes. Save the card to your account and its link stays the same when you edit, so guests always open the latest version." },
-  { q: "Is Invitify free?", a: "Yes. Every design, sharing and RSVPs are free, with a small Invitify credit on the card. Premium is one payment per event: it removes the credit, adds the invitation website, downloads and the full guest list." },
+  { q: "Is InvitifyCard free?", a: "Yes. Every design, sharing and RSVPs are free, with a small InvitifyCard credit on the card. Premium is one payment per event: it removes the credit, adds the invitation website, downloads and the full guest list." },
   { q: "Can I add a map and a countdown?", a: "Add the venue and the card gets a map link and add-to-calendar button. With Premium, the invitation becomes a website with your story, a countdown, the schedule for every function and a photo gallery." },
   { q: "Can I write in Urdu, Arabic, Hindi, Russian or Uzbek?", a: "Yes. Write the names and message in any language and the text is laid out correctly, including right-to-left. The heading on the card (\"You're invited\") can be set to each of those languages too." },
   { q: "How long does the invitation link stay online?", a: "It keeps working — invitations, websites and guest lists don't expire, even after a Premium pass ends." },

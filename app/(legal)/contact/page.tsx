@@ -62,13 +62,13 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
 
       <h2>Quick answers</h2>
       <h3>Is it free?</h3>
-      <p>Yes. Make and share a card in any design for free, with a small Invitify credit on it. Premium adds the invitation website, no watermark, downloads and the full RSVP guest list — one payment per event, nothing renews.</p>
+      <p>Yes. Make and share a card in any design for free, with a small InvitifyCard credit on it. Premium adds the invitation website, no watermark, downloads and the full RSVP guest list — one payment per event, nothing renews.</p>
       <h3>Do my guests need an app?</h3>
       <p>No. They tap the link on WhatsApp and the invitation opens in their browser, with music and motion.</p>
       <h3>Can I get a custom design?</h3>
       <p>Yes — from {siteConfig.custom.from}, with Premium for your event included, ready in about {siteConfig.custom.days} days. Send a picture or a description of what you have in mind and we reply with a quote; you pay only once you approve it. Several designs in the gallery started this way.</p>
       <h3>How soon will I hear back?</h3>
-      <p>Invitify is run by one person, so replies can take a few hours — but every message is read.</p>
+      <p>InvitifyCard is run by one person, so replies can take a few hours — but every message is read.</p>
     </article>
   );
 }

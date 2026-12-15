@@ -12,13 +12,13 @@ import { ogImageUrl } from "@/lib/og";
 /**
  * How to send an invitation on WhatsApp — written for the searches around it
  * ("whatsapp invitation message for marriage", "whatsapp invitation card").
- * What the page says Invitify does was checked against the editor: the
+ * What the page says InvitifyCard does was checked against the editor: the
  * WhatsApp button opens WhatsApp with the invitation's title, the first 160
  * characters of the message and the link; the preview image is the real /og
  * render for a sample wedding invitation.
  */
 
-const TITLE = "How to Send an Invitation on WhatsApp, with Message Examples";
+const TITLE = "How to Send a WhatsApp Invitation, with Examples";
 const DESCRIPTION =
   "Send a wedding, birthday or Eid invitation on WhatsApp as one link guests tap to open: what they see, groups vs one by one, reminders, and messages to copy.";
 

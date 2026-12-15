@@ -19,7 +19,7 @@ export function GET() {
     `${siteConfig.name} (${SITE_URL}) makes animated invitations and cards for weddings, engagements, Eid, birthdays and more. ` +
       "The host picks a design, writes the names and message, and shares one link — on WhatsApp or anywhere. " +
       "Guests tap the link and the invitation opens full-screen in their phone browser with motion and music; no app and no account. " +
-      "Guests can RSVP inside the invitation. Making and sharing a card is free, with a small Invitify credit on it.",
+      "Guests can RSVP inside the invitation. Making and sharing a card is free, with a small InvitifyCard credit on it.",
     "",
     "Key facts:",
     `- ${DESIGNS.length} animated designs across ${FEATURED_OCCASIONS.length} occasions; every preview in the gallery plays live.`,
@@ -83,7 +83,7 @@ export function GET() {
   push("");
 
   push("## Optional");
-  push(`- [About Invitify](${SITE_URL}/about)`, `- [Pricing](${SITE_URL}/pricing)`, `- [Custom design request](${SITE_URL}/contact?topic=custom)`, `- [Contact](${SITE_URL}/contact)`, `- [Terms](${SITE_URL}/terms)`, `- [Privacy](${SITE_URL}/privacy)`, `- [Refunds](${SITE_URL}/refunds)`);
+  push(`- [About InvitifyCard](${SITE_URL}/about)`, `- [Pricing](${SITE_URL}/pricing)`, `- [Custom design request](${SITE_URL}/contact?topic=custom)`, `- [Contact](${SITE_URL}/contact)`, `- [Terms](${SITE_URL}/terms)`, `- [Privacy](${SITE_URL}/privacy)`, `- [Refunds](${SITE_URL}/refunds)`);
   push("");
 
   return new Response(L.join("\n"), { headers: { "content-type": "text/plain; charset=utf-8" } });

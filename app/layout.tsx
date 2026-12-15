@@ -23,7 +23,7 @@ const inter = Inter({ variable: "--font-inter", subsets: ["latin", "latin-ext", 
 // Headings and the wordmark — the elegance the product sells.
 const playfair = Playfair_Display({ variable: "--font-playfair", subsets: ["latin", "latin-ext", "cyrillic"] });
 
-// The wordmark only — a clean geometric sans for the "Invitify" lockup.
+// The wordmark only — a clean geometric sans for the "InvitifyCard" lockup.
 const outfit = Outfit({ variable: "--font-outfit", subsets: ["latin"], weight: ["600"] });
 
 export const metadata: Metadata = {
@@ -87,6 +87,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                 "@type": "Organization",
                 "@id": `${SITE_URL}/#org`,
                 name: siteConfig.name,
+                alternateName: [...siteConfig.alternateNames],
                 url: SITE_URL,
                 // Google: logo at least 112x112px, in a Google Images format.
                 logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png`, width: 512, height: 512 },
@@ -110,7 +111,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                 ],
                 knowsAbout: ["Wedding invitations", "Nikah and Mehndi invitations", "Engagement invitations", "Eid cards", "Digital invitations with RSVP", "Invitation websites"],
               },
-              { "@type": "WebSite", "@id": `${SITE_URL}/#site`, name: siteConfig.name, url: SITE_URL, inLanguage: "en", publisher: { "@id": `${SITE_URL}/#org` } },
+              { "@type": "WebSite", "@id": `${SITE_URL}/#site`, name: siteConfig.name, alternateName: [...siteConfig.alternateNames], url: SITE_URL, inLanguage: "en", publisher: { "@id": `${SITE_URL}/#org` } },
             ],
           }}
         />

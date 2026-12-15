@@ -51,7 +51,7 @@ export default async function UnsubscribePage({
               <CheckCircle2Icon className="mx-auto size-10 text-emerald-600 dark:text-emerald-500" />
               <h1 className="mt-4 font-heading text-xl font-semibold tracking-tight">You&rsquo;re unsubscribed</h1>
               <p className="mt-2 text-sm text-muted-foreground">
-                You won&rsquo;t receive Invitify updates (new designs and features) anymore. You&rsquo;ll still get essential account emails
+                You won&rsquo;t receive InvitifyCard updates (new designs and features) anymore. You&rsquo;ll still get essential account emails
                 like password resets.
               </p>
             </>
@@ -69,7 +69,7 @@ export default async function UnsubscribePage({
             href="/"
             className="mt-6 inline-flex items-center text-sm font-medium text-primary hover:underline"
           >
-            Back to Invitify
+            Back to InvitifyCard
           </Link>
         </div>
       </div>

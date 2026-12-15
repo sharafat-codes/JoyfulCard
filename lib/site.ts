@@ -3,11 +3,13 @@
 // and Open Graph URLs can never resolve to localhost by accident.
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://invitifycard.com").replace(/\/+$/, "");
 
-export const SITE_NAME = "Invitify";
+export const SITE_NAME = "InvitifyCard";
 
 /** Central brand config — the one place site-wide values live. */
 export const siteConfig = {
   name: SITE_NAME,
+  /** Earlier and spaced spellings, so search engines tie them to this site. */
+  alternateNames: ["Invitify", "Invitify Card"],
   url: SITE_URL,
   tagline: "Beautiful invitations your guests will remember.",
   description:
