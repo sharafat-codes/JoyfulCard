@@ -40,8 +40,8 @@ export const OCCASION_SEO: Record<Occasion, OccasionSeo> = {
     ],
   },
   "save-the-date": {
-    title: "Save the Date Maker — Free, Digital & Animated",
-    h1: "Save the date maker — free digital cards with an add-to-calendar button",
+    title: "Save the Date Card Maker Online — Free",
+    h1: "Save the date card maker online — free, animated, add to calendar",
     description: "Create a digital save the date online for free: 23 free animated designs, an Add to calendar button and a map. Share one link on WhatsApp or by text.",
     intro: "Add your names, the date and the city, pick a design, and share the link. Guests tap it, the card opens with the Bridal Chorus, and one more tap puts your date in their calendar. Free to make and share; guests need no app.",
     wording: [
@@ -61,8 +61,8 @@ export const OCCASION_SEO: Record<Occasion, OccasionSeo> = {
     ],
   },
   "baby-shower": {
-    title: "Baby Shower Invitation Maker — Free, with RSVPs",
-    h1: "Make your own baby shower invitations — free, animated, with RSVP",
+    title: "Baby Shower Invitation Maker Online — Free",
+    h1: "Baby shower invitation maker online — free, animated, with RSVP",
     description: "Create a baby shower invitation online for free: soft animated designs, a photo, Twinkle Twinkle and RSVPs so you know the headcount. One link to share.",
     intro: "Add who the shower is for, the date and the place, pick one of ten soft designs, and share the link on WhatsApp or by text. Guests RSVP on the card itself, so you know how many are coming. Free to make and share; guests need no app.",
     wording: [
@@ -82,8 +82,8 @@ export const OCCASION_SEO: Record<Occasion, OccasionSeo> = {
     ],
   },
   graduation: {
-    title: "Graduation Invitation Maker — Free, with RSVPs",
-    h1: "Create your own graduation invitations — free, animated, with RSVP",
+    title: "Graduation Party Invitation Maker Online — Free",
+    h1: "Graduation party invitation maker online — free, animated, with RSVP",
     description: "Create a graduation party invitation or announcement online for free: 11 free animated designs, the graduate’s photo, Pomp and Circumstance and RSVPs.",
     intro: "Add the graduate’s name and photo, pick a design, and share the link. Without a date it is a congratulations card or announcement; add the party’s date and place and it becomes an invitation with RSVPs. Free to make and share; guests need no app.",
     wording: [
