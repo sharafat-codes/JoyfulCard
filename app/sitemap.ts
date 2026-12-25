@@ -3,6 +3,7 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 import { FEATURED_OCCASIONS } from "@/modules/marketing/occasions";
 import { DESIGNS } from "@/modules/marketing/designs";
+import { GUIDES } from "@/modules/marketing/guides";
 
 // Public, indexable pages only. Invitations themselves (/c, /card) are
 // personal and noindex; the host area, admin and auth pages are excluded.
@@ -43,7 +44,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...FEATURED_OCCASIONS.map((o) => page(`/create/${o.id}`, 0.8, OCCASION_DATES[o.id] ?? DATES.occasions)),
     ...DESIGNS.map((d) => page(`/designs/${d.id}`, 0.7, "2026-11-07", "monthly")),
     page("/wedding-invitation-website", 0.8, DATES.website),
-    page("/guides/whatsapp-invitation", 0.7, DATES.guides, "monthly"),
+    page("/guides", 0.6, GUIDES[0].updated, "monthly"),
+    ...GUIDES.map((g) => page(`/guides/${g.slug}`, 0.7, g.updated, "monthly")),
     page("/nikah-invitation", 0.8, DATES.guides),
     page("/mehndi-invitation", 0.8, DATES.guides),
     page("/walima-invitation", 0.8, "2026-12-04"),

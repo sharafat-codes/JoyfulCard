@@ -64,6 +64,7 @@ export function GET() {
   push("");
 
   push("## Guides");
+  push(`- [Iftar party ideas: how to host an iftar at home](${SITE_URL}/guides/iftar-party-ideas): the order of the evening (dates and water at sunset, Maghrib, dinner, chai), a menu, food amounts for 10, 20 or 50 guests, prayer space, decor, and guests who are not fasting.`);
   push(`- [How to send an invitation on WhatsApp](${SITE_URL}/guides/whatsapp-invitation): what guests see, groups vs one by one, reminders, and message examples for weddings, engagements, birthdays, baby showers and Eid.`);
   for (const o of FEATURED_OCCASIONS) {
     const c = OCCASION_CONTENT[o.id];
