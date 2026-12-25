@@ -16,7 +16,7 @@ export default function PrivacyPage() {
   return (
     <article>
       <h1 className="font-heading text-3xl font-semibold tracking-tight">Privacy Policy</h1>
-      <p className="mt-2 text-sm text-muted-foreground">Last updated: December 1, 2026</p>
+      <p className="mt-2 text-sm text-muted-foreground">Last updated: December 25, 2026</p>
 
       <p className="mt-6">
         This policy explains what {siteConfig.name} (&quot;we&quot;, &quot;us&quot;) stores when you make an invitation
@@ -72,9 +72,9 @@ export default function PrivacyPage() {
 
       <h2 id="advertising" className="scroll-mt-20">Advertising</h2>
       <p>
-        We use Google AdSense to show ads on some public pages of this website, such as the home page and the design
-        pages. Ads are never shown on the invitations your guests open, in the invitation editor, in your account, at
-        checkout or on sign-in pages.
+        We use Google AdSense to show ads on some public reading pages of this website: the home page, the guides and
+        the occasion pages (such as Nikah or Mehndi invitations). Ads are never shown on the invitations your guests
+        open, in the invitation editor, on the design pages, in your account, at checkout or on sign-in pages.
       </p>
       <p>
         Google and its advertising partners, which are third-party vendors, use cookies to serve ads based on your

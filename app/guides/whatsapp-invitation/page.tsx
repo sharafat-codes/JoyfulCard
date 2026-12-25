@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { JsonLd } from "@/components/json-ld";
 import { SITE_URL, siteConfig } from "@/lib/site";
 import { ogImageUrl } from "@/lib/og";
+import { GuideByline } from "@/modules/marketing/components/guide-byline";
 
 /**
  * How to send an invitation on WhatsApp — written for the searches around it
@@ -136,6 +137,7 @@ export default function WhatsAppInvitationGuide() {
 
         <article className="mt-6">
           <h1 className="font-heading text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">How to send an invitation on WhatsApp</h1>
+          <GuideByline updated="2026-11-30" />
           <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
             Most invitations now arrive in a chat. The best way to send one on WhatsApp is as a link: guests tap it and the
             whole invitation opens on their phone, with the date, the venue, a map and a way to reply. This guide covers
@@ -268,7 +270,7 @@ export default function WhatsAppInvitationGuide() {
                 datePublished: "2026-11-30",
                 dateModified: "2026-11-30",
                 inLanguage: "en",
-                author: { "@id": `${SITE_URL}/#org` },
+                author: { "@type": "Person", name: siteConfig.founder, url: `${SITE_URL}/about`, sameAs: [siteConfig.social.linkedin] },
                 publisher: { "@id": `${SITE_URL}/#org` },
               },
               {
