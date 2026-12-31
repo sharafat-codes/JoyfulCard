@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { useSession } from "@/components/plan-provider";
 import { PADDLE_PRICE_PASS, usePaddleCheckout } from "@/components/paddle-upgrade-button";
 import { isPro } from "@/lib/plans";
+import { siteConfig } from "@/lib/site";
 import { MUSIC_LABEL } from "@/modules/cards/music";
 import { PASS_DAYS, PASS_PRICE, isPaddlePassOffered } from "@/lib/pro-pass";
 import { saveCard, updateCard, watchCardOpens, mintShareLink } from "@/modules/cards/actions";
@@ -30,6 +31,7 @@ import {
   type CardSite, type SiteStory, storyHeading, PHOTO_TEMPLATES, type SiteEvent, type SiteContact,
 } from "@/modules/cards/types";
 import { cardShareUrl } from "@/modules/cards/share";
+import { ShareImageDialog } from "@/modules/cards/components/share-image-dialog";
 
 // A card lives only in this component's state until it is shared, so any
 // navigation away from the editor throws it away. Upgrading used to do
@@ -167,6 +169,7 @@ export function CardEditor({ occasion = "birthday", initialCard, cardId, initial
   const [shortCode, setShortCode] = React.useState<string | undefined>(initialShortCode);
   const [saveState, setSaveState] = React.useState<"idle" | "saving" | "saved">("idle");
   const [sharing, setSharing] = React.useState(false);
+  const [imageShareOpen, setImageShareOpen] = React.useState(false);
   const [canShare, setCanShare] = React.useState(false);
   const [styleTarget, setStyleTarget] = React.useState<"global" | StyleElement>("global");
   // "Notify me when opened" — optional email capture (also grows the list).
@@ -424,6 +427,17 @@ ${await trackedUrl()}`;
     } finally {
       setSharing(false);
     }
+  }
+
+  /** The card and its link, for the "Share as image" picture. */
+  async function prepareShareImage() {
+    const card = normalizeCard(data);
+    return {
+      data: card,
+      url: await trackedUrl(),
+      // Premium cards with the watermark off stay unbranded here too.
+      credit: pro && card.noWatermark ? undefined : `Made free with ${siteConfig.name}`,
+    };
   }
 
   function saveBlob(blob: Blob, filename: string) {
@@ -1145,6 +1159,9 @@ ${await trackedUrl()}`;
             <Button onClick={shareWhatsApp} disabled={!origin || sharing} className="w-full bg-[#25D366] text-white hover:bg-[#1fb857]">
               <WhatsAppIcon /> {sharing ? "Preparing link…" : "Share on WhatsApp"}
             </Button>
+            <Button variant="outline" onClick={() => setImageShareOpen(true)} disabled={!origin || sharing} className="w-full">
+              <ImageIcon className="size-4" /> Share as image
+            </Button>
             {canShare ? (
               <>
                 <Button onClick={share} disabled={!origin || sharing} className="w-full">
@@ -1178,8 +1195,15 @@ ${await trackedUrl()}`;
                       : "Save to my cards"}
             </Button>
             <p className="mt-1 text-center text-xs text-muted-foreground">
-              Share on WhatsApp or anywhere — opens as a full-screen animated card.
+              The link opens as a full-screen animated card. The image is a picture of it, with the link and a QR code.
             </p>
+            <ShareImageDialog
+              open={imageShareOpen}
+              onOpenChange={setImageShareOpen}
+              prepare={prepareShareImage}
+              title={occ.title(data.to)}
+              fileBase={`${data.occasion}-${(data.to || "card").replace(/[^a-z0-9]+/gi, "-").replace(/^-+|-+$/g, "").toLowerCase() || "card"}`}
+            />
 
             {/* Optional: get notified when the card is opened (grows the list). */}
             {notifyState === "done" ? (

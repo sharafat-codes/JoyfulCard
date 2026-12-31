@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: { images: [{ url: ogImageUrl({ eyebrow: "Premium", title: "Pay for the event, not every month", subtitle: "The invitation website, no watermark, downloads and the RSVP guest list." }), width: 1200, height: 630 }] },
 };
 
-const FREE = ["Every design except the photo designs", "Photo, music and effects", "Share as one link", "Event details and map"];
+const FREE = ["Every design except the photo designs", "Photo, music and effects", "Share as one link, or as an image with a QR code", "Event details and map"];
 const PREMIUM = [
   "Unlimited invitations — Mehndi, Nikah, Walima, all of them",
   "Photo designs — your own photo fills the card",

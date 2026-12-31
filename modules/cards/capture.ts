@@ -37,6 +37,11 @@ const SETTLE_MS = 1400;
 
 let seq = 0;
 
+function isWebKit(): boolean {
+  const ua = navigator.userAgent;
+  return /iP(hone|ad|od)/.test(ua) || (/Safari\//.test(ua) && !/Chrome\/|Chromium\/|Android/.test(ua));
+}
+
 export async function captureCard(
   data: CardData,
   width = EXPORT_W,
@@ -103,7 +108,7 @@ export async function captureCard(
       `#${id} canvas{display:none !important}`;
     host.appendChild(freeze);
 
-    return await toCanvas(host, {
+    const options = {
       width,
       height,
       pixelRatio: EXPORT_SCALE,
@@ -116,7 +121,15 @@ export async function captureCard(
       // The host is already at the origin, in flow and unscaled, so nothing
       // about its position needs correcting on the clone.
       style: { margin: "0" },
-    });
+    };
+
+    // WebKit decodes the images inside the SVG snapshot lazily, so the first
+    // capture can come back without the photo or the background. A throwaway
+    // capture first makes the real one complete. Every browser on iOS is
+    // WebKit, whatever it calls itself.
+    if (isWebKit()) await toCanvas(host, { ...options, pixelRatio: 1 }).catch(() => {});
+
+    return await toCanvas(host, options);
   } finally {
     root.unmount();
     clip.remove();
